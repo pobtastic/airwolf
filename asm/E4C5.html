@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at E4C5</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at E4C5. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at E4C5" />
+<meta property="og:description" content="Airwolf: Routine at E4C5. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/E4C5.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/E4C5.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at E4C5",
+"name": "Airwolf: Routine at E4C5",
+"description": "Airwolf: Routine at E4C5. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/E4C5.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E4C5"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/E4C5.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DFA9.html">DFA9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e4c5">Map</a></td>
+<td class="next">
+Next: <a href="E4DC.html">E4DC</a>
+</td>
+</tr>
+</table>
+<div class="description">E4C5: Read Controls</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="DFA9.html">Move_Helicopter</a>.
+</div>
+<div class="paragraph">
+Calls <a href="E6DC.html">Read_Joystick_And_Keys</a>, then reads the Z to SHIFT half-row of the keyboard into *<a href="EA60.html#ed2c">Parameter_Four</a>, though the value isn't used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls</td>
+<td class="address-2"><span id="e4c5"></span>E4C5</td>
+<td class="instruction">LD HL,$E6DC</td>
+<td class="comment-1" rowspan="3">Call <a href="E6DC.html">Read_Joystick_And_Keys</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4c8"></span>E4C8</td>
+<td class="instruction">CALL <a href="F4A9.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4cb"></span>E4CB</td>
+<td class="instruction">LD ($EBFC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4ce"></span>E4CE</td>
+<td class="instruction">LD HL,$FEFE</td>
+<td class="comment-1" rowspan="7">Write the byte read from port FEFE to *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4d1"></span>E4D1</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4d2"></span>E4D2</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4d3"></span>E4D3</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4d5"></span>E4D5</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4d6"></span>E4D6</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4d8"></span>E4D8</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4db"></span>E4DB</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DFA9.html">DFA9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e4c5">Map</a></td>
+<td class="next">
+Next: <a href="E4DC.html">E4DC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/58565.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

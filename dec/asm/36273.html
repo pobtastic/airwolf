@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 36273</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 36273. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 36273" />
+<meta property="og:description" content="Airwolf: Routine at 36273. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/36273.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/36273.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 36273",
+"name": "Airwolf: Routine at 36273",
+"description": "Airwolf: Routine at 36273. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/36273.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 36273"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/36273.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36049.html">36049</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36273">Map</a></td>
+<td class="next">
+Next: <a href="36455.html">36455</a>
+</td>
+</tr>
+</table>
+<div class="description">36273: Draw Sprite Pair</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="36049.html">Update_Sprite</a>.
+</div>
+<div class="paragraph">
+Draws the old frame of a sprite at its old position and the new frame at its new position, both using XOR, so the old one is removed. If *<a href="37343.html">Sprite_Single_Draw</a> is 1 only the new frame is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Pair</td>
+<td class="address-2"><span id="36273"></span>36273</td>
+<td class="instruction">LD HL,(37325)</td>
+<td class="comment-1" rowspan="2">Copy the width and height from *<a href="37316.html#37325">Sprite_Work_Width</a> to the counters at *<a href="37316.html#37323">Sprite_Work_Width_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36276"></span>36276</td>
+<td class="instruction">LD (37323),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36279"></span>36279</td>
+<td class="instruction">LD BC,(37331)</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8874.html">PIXEL_ADD</a> for the old position at *<a href="37316.html#37331">Sprite_Work_Old_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36283"></span>36283</td>
+<td class="instruction">CALL 8874</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36286"></span>36286</td>
+<td class="instruction">LD (37316),HL</td>
+<td class="comment-1" rowspan="2">Write the screen address to *<a href="37316.html">Sprite_Work</a> and the pixel offset to *<a href="37316.html#37318">Sprite_Work_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36289"></span>36289</td>
+<td class="instruction">LD (37318),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36292"></span>36292</td>
+<td class="instruction">LD BC,(37333)</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8874.html">PIXEL_ADD</a> for the new position at *<a href="37316.html#37333">Sprite_Work_New_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36296"></span>36296</td>
+<td class="instruction">CALL 8874</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36299"></span>36299</td>
+<td class="instruction">LD (37351),HL</td>
+<td class="comment-1" rowspan="2">Write the screen address to *<a href="37351.html">Sprite_New_Screen_Address</a> and the pixel offset to *<a href="37353.html">Sprite_New_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36302"></span>36302</td>
+<td class="instruction">LD (37353),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36305"></span>36305</td>
+<td class="instruction">JR <a href="36273.html#36329">Draw_Sprite_Pair_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36273.html#36329">Draw_Sprite_Pair_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36307"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="36489.html">Update_Helicopter</a>.
+</div>
+<div class="paragraph">
+Build the collision masks for the pixel offset held at *<a href="37316.html#37318">Sprite_Work_Shift</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_Masks</td>
+<td class="address-2"><span id="36307"></span>36307</td>
+<td class="instruction">LD A,(37318)</td>
+<td class="comment-1" rowspan="2">Fetch the pixel offset from *<a href="37316.html#37318">Sprite_Work_Shift</a> into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36310"></span>36310</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36311"></span>36311</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="3">Jump to <a href="36273.html#36321">Make_Masks_Store</a> if the pixel offset is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36313"></span>36313</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36314"></span>36314</td>
+<td class="instruction">JR Z,<a href="36273.html#36321">Make_Masks_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label">Make_Masks_Loop</td>
+<td class="address-2"><span id="36316"></span>36316</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="2">Shift a set bit in from the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36317"></span>36317</td>
+<td class="instruction">RR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36319"></span>36319</td>
+<td class="instruction">DJNZ <a href="36273.html#36316">Make_Masks_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel offset by one and loop back to <a href="36273.html#36316">Make_Masks_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label">Make_Masks_Store</td>
+<td class="address-2"><span id="36321"></span>36321</td>
+<td class="instruction">LD (37354),A</td>
+<td class="comment-1" rowspan="1">Write the mask to *<a href="37354.html">Collision_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36324"></span>36324</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="2">Write the inverted mask to *<a href="37355.html">Collision_Mask_Inverted</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36325"></span>36325</td>
+<td class="instruction">LD (37355),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36328"></span>36328</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36329"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one byte of each frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Pair_Loop</td>
+<td class="address-2"><span id="36329"></span>36329</td>
+<td class="instruction">LD A,(37343)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="36273.html#36358">Draw_Sprite_Pair_New</a> if *<a href="37343.html">Sprite_Single_Draw</a> is 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36332"></span>36332</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36334"></span>36334</td>
+<td class="instruction">JR Z,<a href="36273.html#36358">Draw_Sprite_Pair_New</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36336"></span>36336</td>
+<td class="instruction">LD HL,(37347)</td>
+<td class="comment-1" rowspan="3">Shift the next byte of the old frame at *<a href="37347.html">Sprite_Old_Frame_Pointer</a> by the old pixel offset at *<a href="37316.html#37318">Sprite_Work_Shift</a>, using <a href="37129.html">Shift_Graphic_Byte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36339"></span>36339</td>
+<td class="instruction">LD A,(37318)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36342"></span>36342</td>
+<td class="instruction">CALL <a href="37129.html">Shift_Graphic_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36345"></span>36345</td>
+<td class="instruction">LD HL,(37316)</td>
+<td class="comment-1" rowspan="8">Rub the old byte off the screen at *<a href="37316.html">Sprite_Work</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36348"></span>36348</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36349"></span>36349</td>
+<td class="instruction">XOR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36350"></span>36350</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36351"></span>36351</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36352"></span>36352</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36353"></span>36353</td>
+<td class="instruction">XOR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36354"></span>36354</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36355"></span>36355</td>
+<td class="instruction">LD (37316),HL</td>
+<td class="comment-1" rowspan="1">Move *<a href="37316.html">Sprite_Work</a> on.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Pair_New</td>
+<td class="address-2"><span id="36358"></span>36358</td>
+<td class="instruction">LD HL,(37349)</td>
+<td class="comment-1" rowspan="3">Shift the next byte of the new frame at *<a href="37349.html">Sprite_New_Frame_Pointer</a> by the new pixel offset at *<a href="37353.html">Sprite_New_Shift</a>, using <a href="37129.html">Shift_Graphic_Byte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36361"></span>36361</td>
+<td class="instruction">LD A,(37353)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36364"></span>36364</td>
+<td class="instruction">CALL <a href="37129.html">Shift_Graphic_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36367"></span>36367</td>
+<td class="instruction">LD HL,(37351)</td>
+<td class="comment-1" rowspan="8">Draw the new byte on the screen at *<a href="37351.html">Sprite_New_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36370"></span>36370</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36371"></span>36371</td>
+<td class="instruction">XOR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36372"></span>36372</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36373"></span>36373</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36374"></span>36374</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36375"></span>36375</td>
+<td class="instruction">XOR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36376"></span>36376</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36377"></span>36377</td>
+<td class="instruction">LD (37351),HL</td>
+<td class="comment-1" rowspan="1">Move *<a href="37351.html">Sprite_New_Screen_Address</a> on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36380"></span>36380</td>
+<td class="instruction">LD HL,(37347)</td>
+<td class="comment-1" rowspan="6">Move both graphic pointers, *<a href="37347.html">Sprite_Old_Frame_Pointer</a> and *<a href="37349.html">Sprite_New_Frame_Pointer</a>, on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36383"></span>36383</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36384"></span>36384</td>
+<td class="instruction">LD (37347),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36387"></span>36387</td>
+<td class="instruction">LD HL,(37349)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36390"></span>36390</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36391"></span>36391</td>
+<td class="instruction">LD (37349),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36394"></span>36394</td>
+<td class="instruction">LD HL,37323</td>
+<td class="comment-1" rowspan="2">Decrease the width counter at *<a href="37316.html#37323">Sprite_Work_Width_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36397"></span>36397</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36398"></span>36398</td>
+<td class="instruction">JR Z,<a href="36273.html#36402">Draw_Sprite_Pair_Row</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36273.html#36402">Draw_Sprite_Pair_Row</a> if the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36400"></span>36400</td>
+<td class="instruction">JR <a href="36273.html#36329">Draw_Sprite_Pair_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36273.html#36329">Draw_Sprite_Pair_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36402"></span>
+<div class="comments">
+<div class="paragraph">
+A row of both frames is finished, so move down to the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Pair_Row</td>
+<td class="address-2"><span id="36402"></span>36402</td>
+<td class="instruction">LD A,(37325)</td>
+<td class="comment-1" rowspan="2">Reset the width counter at *<a href="37316.html#37323">Sprite_Work_Width_Counter</a> from the width at *<a href="37316.html#37325">Sprite_Work_Width</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36405"></span>36405</td>
+<td class="instruction">LD (37323),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36408"></span>36408</td>
+<td class="instruction">LD HL,37324</td>
+<td class="comment-1" rowspan="2">Decrease the height counter at *<a href="37316.html#37324">Sprite_Work_Height_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36411"></span>36411</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36412"></span>36412</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if the sprite is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36413"></span>36413</td>
+<td class="instruction">LD HL,(37316)</td>
+<td class="comment-1" rowspan="5">Take the width counter at *<a href="37316.html#37323">Sprite_Work_Width_Counter</a> away from *<a href="37316.html">Sprite_Work</a>, to move it back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36416"></span>36416</td>
+<td class="instruction">LD DE,(37323)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36420"></span>36420</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36422"></span>36422</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36424"></span>36424</td>
+<td class="instruction">LD (37316),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36427"></span>36427</td>
+<td class="instruction">LD HL,(37351)</td>
+<td class="comment-1" rowspan="3">Move *<a href="37351.html">Sprite_New_Screen_Address</a> back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36430"></span>36430</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36432"></span>36432</td>
+<td class="instruction">LD (37351),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36435"></span>36435</td>
+<td class="instruction">LD HL,(37316)</td>
+<td class="comment-1" rowspan="3">Call <a href="36455.html">Next_Pixel_Line</a> to move *<a href="37316.html">Sprite_Work</a> down a pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36438"></span>36438</td>
+<td class="instruction">CALL <a href="36455.html">Next_Pixel_Line</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36441"></span>36441</td>
+<td class="instruction">LD (37316),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36444"></span>36444</td>
+<td class="instruction">LD HL,(37351)</td>
+<td class="comment-1" rowspan="3">Call <a href="36455.html">Next_Pixel_Line</a> to move *<a href="37351.html">Sprite_New_Screen_Address</a> down a pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36447"></span>36447</td>
+<td class="instruction">CALL <a href="36455.html">Next_Pixel_Line</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36450"></span>36450</td>
+<td class="instruction">LD (37351),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36453"></span>36453</td>
+<td class="instruction">JR <a href="36273.html#36329">Draw_Sprite_Pair_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36273.html#36329">Draw_Sprite_Pair_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36049.html">36049</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36273">Map</a></td>
+<td class="next">
+Next: <a href="36455.html">36455</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/8DB1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

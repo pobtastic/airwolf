@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at D17B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at D17B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at D17B" />
+<meta property="og:description" content="Airwolf: Routine at D17B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/D17B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/D17B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at D17B",
+"name": "Airwolf: Routine at D17B",
+"description": "Airwolf: Routine at D17B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/D17B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D17B"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/D17B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D175.html">D175</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d17b">Map</a></td>
+<td class="next">
+Next: <a href="D35E.html">D35E</a>
+</td>
+</tr>
+</table>
+<div class="description">D17B: Sweep Falling Beam</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called every time round the main loop while the helicopter is in room 07. Moves a diagonal beam, which falls to the right, across the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam</td>
+<td class="address-2"><span id="d17b"></span>D17B</td>
+<td class="instruction">LD L,E</td>
+<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d17c"></span>D17C</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d17d"></span>D17D</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Open channel 02 (the upper screen) using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/1601.html">CHAN_OPEN</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d17f"></span>D17F</td>
+<td class="instruction">CALL $1601</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d182"></span>D182</td>
+<td class="instruction">LD HL,($EDE7)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="EA60.html#ede7">Data_Pointer_Start</a> to *<a href="EA60.html#ede9">Data_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d185"></span>D185</td>
+<td class="instruction">LD ($EDE9),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d188"></span>D188</td>
+<td class="instruction">LD HL,$E7BD</td>
+<td class="comment-1" rowspan="9">Jump to <a href="D17B.html#d19e">Sweep_Falling_Beam_Wait</a> if *<a href="E7BC.html#e7bd">E7BD</a> is greater than or equal to 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d18b"></span>D18B</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d18c"></span>D18C</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d18e"></span>D18E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d18f"></span>D18F</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d192"></span>D192</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d193"></span>D193</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d195"></span>D195</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d198"></span>D198</td>
+<td class="instruction">JP NC,<a href="D17B.html#d19e">Sweep_Falling_Beam_Wait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d19b"></span>D19B</td>
+<td class="instruction">JP <a href="D17B.html#d1e2">Sweep_Falling_Beam_Position</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D17B.html#d1e2">Sweep_Falling_Beam_Position</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d19e"></span>
+<div class="comments">
+<div class="paragraph">
+The beam is waiting to start again, so count down the delay.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam_Wait</td>
+<td class="address-2"><span id="d19e"></span>D19E</td>
+<td class="instruction">LD HL,$E7BE</td>
+<td class="comment-1" rowspan="18">Decrease *<a href="E7BC.html#e7be">E7BE</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1a1"></span>D1A1</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1a2"></span>D1A2</td>
+<td class="instruction">LD HL,$E7BE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1a5"></span>D1A5</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1a6"></span>D1A6</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1a8"></span>D1A8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1a9"></span>D1A9</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1aa"></span>D1AA</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ab"></span>D1AB</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ae"></span>D1AE</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1af"></span>D1AF</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b0"></span>D1B0</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b1"></span>D1B1</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b2"></span>D1B2</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b3"></span>D1B3</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b5"></span>D1B5</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b6"></span>D1B6</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b7"></span>D1B7</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b8"></span>D1B8</td>
+<td class="instruction">LD HL,$E7BE</td>
+<td class="comment-1" rowspan="9">Jump to <a href="D17B.html#d1df">Sweep_Falling_Beam_Wait_Done</a> if *<a href="E7BC.html#e7be">E7BE</a> is non-zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1bb"></span>D1BB</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1bc"></span>D1BC</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1be"></span>D1BE</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1bf"></span>D1BF</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c2"></span>D1C2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c3"></span>D1C3</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c5"></span>D1C5</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c8"></span>D1C8</td>
+<td class="instruction">JP NC,<a href="D17B.html#d1df">Sweep_Falling_Beam_Wait_Done</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1cb"></span>D1CB</td>
+<td class="instruction">LD HL,$E7BD</td>
+<td class="comment-1" rowspan="6">Write 01 to *<a href="E7BC.html#e7bd">E7BD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ce"></span>D1CE</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1cf"></span>D1CF</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d2"></span>D1D2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d3"></span>D1D3</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d4"></span>D1D4</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d5"></span>D1D5</td>
+<td class="instruction">LD HL,$E7BC</td>
+<td class="comment-1" rowspan="6">Write 16 to *<a href="E7BC.html">Falling_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d8"></span>D1D8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d9"></span>D1D9</td>
+<td class="instruction">LD HL,$0016</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1dc"></span>D1DC</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1dd"></span>D1DD</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1de"></span>D1DE</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam_Wait_Done</td>
+<td class="address-2"><span id="d1df"></span>D1DF</td>
+<td class="instruction">JP <a href="D17B.html#d35d">Sweep_Falling_Beam_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D17B.html#d35d">Sweep_Falling_Beam_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d1e2"></span>
+<div class="comments">
+<div class="paragraph">
+The beam is crossing the room, so work out where this part of it starts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam_Position</td>
+<td class="address-2"><span id="d1e2"></span>D1E2</td>
+<td class="instruction">LD HL,$E7BC</td>
+<td class="comment-1" rowspan="4">Write *<a href="E7BC.html">Falling_Beam</a> to *<a href="EA60.html#ec2c">Parameter_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e5"></span>D1E5</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e6"></span>D1E6</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e8"></span>D1E8</td>
+<td class="instruction">LD ($EC2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1eb"></span>D1EB</td>
+<td class="instruction">LD HL,$0007</td>
+<td class="comment-1" rowspan="20">Write 0007 minus (*<a href="E7BC.html">Falling_Beam</a> minus 0016) to *<a href="EA60.html#ec34">Parameter_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ee"></span>D1EE</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ef"></span>D1EF</td>
+<td class="instruction">LD HL,$E7BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f2"></span>D1F2</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f3"></span>D1F3</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f5"></span>D1F5</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f6"></span>D1F6</td>
+<td class="instruction">LD HL,$0016</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f9"></span>D1F9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1fa"></span>D1FA</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1fb"></span>D1FB</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1fc"></span>D1FC</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1fd"></span>D1FD</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1fe"></span>D1FE</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d200"></span>D200</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d201"></span>D201</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d202"></span>D202</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d203"></span>D203</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d204"></span>D204</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d205"></span>D205</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d207"></span>D207</td>
+<td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d20a"></span>D20A</td>
+<td class="instruction">LD HL,($EC2C)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="D17B.html#d22e">Sweep_Falling_Beam_Choose_Character</a> if *<a href="EA60.html#ec2c">Parameter_One</a> is not equal to 001C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d20d"></span>D20D</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d20e"></span>D20E</td>
+<td class="instruction">LD HL,$001C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d211"></span>D211</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d212"></span>D212</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d214"></span>D214</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d217"></span>D217</td>
+<td class="instruction">JP NC,<a href="D17B.html#d22e">Sweep_Falling_Beam_Choose_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d21a"></span>D21A</td>
+<td class="instruction">LD HL,$001D</td>
+<td class="comment-1" rowspan="2">Write 001D to *<a href="EA60.html#ec2c">Parameter_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d21d"></span>D21D</td>
+<td class="instruction">LD ($EC2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d220"></span>D220</td>
+<td class="instruction">LD HL,($EC34)</td>
+<td class="comment-1" rowspan="8">Increment *<a href="EA60.html#ec34">Parameter_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d223"></span>D223</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d224"></span>D224</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d227"></span>D227</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d228"></span>D228</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d229"></span>D229</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d22a"></span>D22A</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d22b"></span>D22B</td>
+<td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam_Choose_Character</td>
+<td class="address-2"><span id="d22e"></span>D22E</td>
+<td class="instruction">LD HL,$5C36</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d231"></span>D231</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d232"></span>D232</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d235"></span>D235</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d236"></span>D236</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d237"></span>D237</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d238"></span>D238</td>
+<td class="instruction">LD HL,$5C37</td>
+<td class="comment-1" rowspan="6">Write 3C to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>+01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d23b"></span>D23B</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d23c"></span>D23C</td>
+<td class="instruction">LD HL,$003C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d23f"></span>D23F</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d240"></span>D240</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d241"></span>D241</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d242"></span>D242</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="6">Set INK to WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d244"></span>D244</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d245"></span>D245</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d248"></span>D248</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d249"></span>D249</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d24a"></span>D24A</td>
+<td class="instruction">CALL $1CAD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d24d"></span>D24D</td>
+<td class="instruction">LD HL,$0020</td>
+<td class="comment-1" rowspan="2">Write 0020 to *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d250"></span>D250</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d253"></span>D253</td>
+<td class="instruction">LD HL,$E7BD</td>
+<td class="comment-1" rowspan="9">Jump to <a href="D17B.html#d28b">Sweep_Falling_Beam_Loop</a> if *<a href="E7BC.html#e7bd">E7BD</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d256"></span>D256</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d257"></span>D257</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d259"></span>D259</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25a"></span>D25A</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25d"></span>D25D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25e"></span>D25E</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d260"></span>D260</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d263"></span>D263</td>
+<td class="instruction">JP NC,<a href="D17B.html#d28b">Sweep_Falling_Beam_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d266"></span>D266</td>
+<td class="instruction">LD HL,$5C36</td>
+<td class="comment-1" rowspan="6">Write 38 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d269"></span>D269</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26a"></span>D26A</td>
+<td class="instruction">LD HL,$0038</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26d"></span>D26D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26e"></span>D26E</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26f"></span>D26F</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d270"></span>D270</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="6">Set INK to YELLOW.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d272"></span>D272</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d273"></span>D273</td>
+<td class="instruction">LD HL,$0006</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d276"></span>D276</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d277"></span>D277</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d278"></span>D278</td>
+<td class="instruction">CALL $1CAD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d27b"></span>D27B</td>
+<td class="instruction">LD HL,$0028</td>
+<td class="comment-1" rowspan="2">Write 0028 to *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d27e"></span>D27E</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d281"></span>D281</td>
+<td class="instruction">LD HL,$5C37</td>
+<td class="comment-1" rowspan="6">Write 9D to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>+01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d284"></span>D284</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d285"></span>D285</td>
+<td class="instruction">LD HL,$009D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d288"></span>D288</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d289"></span>D289</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28a"></span>D28A</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam_Loop</td>
+<td class="address-2"><span id="d28b"></span>D28B</td>
+<td class="instruction">LD HL,($EC34)</td>
+<td class="comment-1" rowspan="24">Print at row *<a href="EA60.html#ec34">Parameter_Two</a>, column *<a href="EA60.html#ec2c">Parameter_One</a>, PAPER BLACK, character *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28e"></span>D28E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28f"></span>D28F</td>
+<td class="instruction">LD HL,($EC2C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d292"></span>D292</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d293"></span>D293</td>
+<td class="instruction">LD A,$16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d295"></span>D295</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d296"></span>D296</td>
+<td class="instruction">LD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d297"></span>D297</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d298"></span>D298</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d299"></span>D299</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29a"></span>D29A</td>
+<td class="instruction">LD A,$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29c"></span>D29C</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29d"></span>D29D</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a0"></span>D2A0</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a1"></span>D2A1</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a2"></span>D2A2</td>
+<td class="instruction">LD HL,($ED2C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a5"></span>D2A5</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a6"></span>D2A6</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a7"></span>D2A7</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a8"></span>D2A8</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a9"></span>D2A9</td>
+<td class="instruction">LD A,$0D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ab"></span>D2AB</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ac"></span>D2AC</td>
+<td class="instruction">CALL $0D4D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2af"></span>D2AF</td>
+<td class="instruction">RES 1,(IY+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2b3"></span>D2B3</td>
+<td class="instruction">LD HL,($EC34)</td>
+<td class="comment-1" rowspan="8">Increment *<a href="EA60.html#ec34">Parameter_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2b6"></span>D2B6</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2b7"></span>D2B7</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ba"></span>D2BA</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2bb"></span>D2BB</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2bc"></span>D2BC</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2bd"></span>D2BD</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2be"></span>D2BE</td>
+<td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c1"></span>D2C1</td>
+<td class="instruction">LD HL,($EC2C)</td>
+<td class="comment-1" rowspan="8">Increment *<a href="EA60.html#ec2c">Parameter_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c4"></span>D2C4</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c5"></span>D2C5</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c8"></span>D2C8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c9"></span>D2C9</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ca"></span>D2CA</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2cb"></span>D2CB</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2cc"></span>D2CC</td>
+<td class="instruction">LD ($EC2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2cf"></span>D2CF</td>
+<td class="instruction">LD HL,($EC2C)</td>
+<td class="comment-1" rowspan="17">Jump to <a href="D17B.html#d2ef">Sweep_Falling_Beam_Next</a> if *<a href="EA60.html#ec2c">Parameter_One</a> is greater than or equal to *<a href="E7BC.html">Falling_Beam</a> plus 0004.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d2"></span>D2D2</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d3"></span>D2D3</td>
+<td class="instruction">LD HL,$E7BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d6"></span>D2D6</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d7"></span>D2D7</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d9"></span>D2D9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2da"></span>D2DA</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2db"></span>D2DB</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2dc"></span>D2DC</td>
+<td class="instruction">LD HL,$0004</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2df"></span>D2DF</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e0"></span>D2E0</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e1"></span>D2E1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e2"></span>D2E2</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e3"></span>D2E3</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e4"></span>D2E4</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e6"></span>D2E6</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e9"></span>D2E9</td>
+<td class="instruction">JP NC,<a href="D17B.html#d2ef">Sweep_Falling_Beam_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ec"></span>D2EC</td>
+<td class="instruction">JP <a href="D17B.html#d28b">Sweep_Falling_Beam_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D17B.html#d28b">Sweep_Falling_Beam_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d2ef"></span>
+<div class="comments">
+<div class="paragraph">
+This part of the beam is finished, so move on for next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam_Next</td>
+<td class="address-2"><span id="d2ef"></span>D2EF</td>
+<td class="instruction">LD HL,$E7BC</td>
+<td class="comment-1" rowspan="16">Increment *<a href="E7BC.html">Falling_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2f2"></span>D2F2</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2f3"></span>D2F3</td>
+<td class="instruction">LD HL,$E7BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2f6"></span>D2F6</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2f7"></span>D2F7</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2f9"></span>D2F9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2fa"></span>D2FA</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2fb"></span>D2FB</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2fc"></span>D2FC</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ff"></span>D2FF</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d300"></span>D300</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d301"></span>D301</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d302"></span>D302</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d303"></span>D303</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d304"></span>D304</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d305"></span>D305</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d306"></span>D306</td>
+<td class="instruction">LD HL,$E7BC</td>
+<td class="comment-1" rowspan="9">Jump to <a href="D17B.html#d31c">Sweep_Falling_Beam_Pass_Done</a> if *<a href="E7BC.html">Falling_Beam</a> is greater than or equal to 1D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d309"></span>D309</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d30a"></span>D30A</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d30c"></span>D30C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d30d"></span>D30D</td>
+<td class="instruction">LD HL,$001D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d310"></span>D310</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d311"></span>D311</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d313"></span>D313</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d316"></span>D316</td>
+<td class="instruction">JP NC,<a href="D17B.html#d31c">Sweep_Falling_Beam_Pass_Done</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d319"></span>D319</td>
+<td class="instruction">JP <a href="D17B.html#d35d">Sweep_Falling_Beam_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D17B.html#d35d">Sweep_Falling_Beam_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d31c"></span>
+<div class="comments">
+<div class="paragraph">
+The beam has crossed the room. If that was the pass which rubs it out, start the delay.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam_Pass_Done</td>
+<td class="address-2"><span id="d31c"></span>D31C</td>
+<td class="instruction">LD HL,$E7BD</td>
+<td class="comment-1" rowspan="9">Jump to <a href="D17B.html#d349">Sweep_Falling_Beam_Erase</a> if *<a href="E7BC.html#e7bd">E7BD</a> is non-zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d31f"></span>D31F</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d320"></span>D320</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d322"></span>D322</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d323"></span>D323</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d326"></span>D326</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d327"></span>D327</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d329"></span>D329</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d32c"></span>D32C</td>
+<td class="instruction">JP NC,<a href="D17B.html#d349">Sweep_Falling_Beam_Erase</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d32f"></span>D32F</td>
+<td class="instruction">LD HL,$E7BE</td>
+<td class="comment-1" rowspan="8">Write *<a href="E7BC.html#e7bf">E7BF</a> to *<a href="E7BC.html#e7be">E7BE</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d332"></span>D332</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d333"></span>D333</td>
+<td class="instruction">LD HL,$E7BF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d336"></span>D336</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d337"></span>D337</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d339"></span>D339</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d33a"></span>D33A</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d33b"></span>D33B</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d33c"></span>D33C</td>
+<td class="instruction">LD HL,$E7BD</td>
+<td class="comment-1" rowspan="6">Write 02 to *<a href="E7BC.html#e7bd">E7BD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d33f"></span>D33F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d340"></span>D340</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d343"></span>D343</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d344"></span>D344</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d345"></span>D345</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d346"></span>D346</td>
+<td class="instruction">JP <a href="D17B.html#d35d">Sweep_Falling_Beam_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D17B.html#d35d">Sweep_Falling_Beam_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d349"></span>
+<div class="comments">
+<div class="paragraph">
+That was the pass which draws the beam, so go back to the start and rub it out next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam_Erase</td>
+<td class="address-2"><span id="d349"></span>D349</td>
+<td class="instruction">LD HL,$E7BD</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a href="E7BC.html#e7bd">E7BD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d34c"></span>D34C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d34d"></span>D34D</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d350"></span>D350</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d351"></span>D351</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d352"></span>D352</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d353"></span>D353</td>
+<td class="instruction">LD HL,$E7BC</td>
+<td class="comment-1" rowspan="6">Write 16 to *<a href="E7BC.html">Falling_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d356"></span>D356</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d357"></span>D357</td>
+<td class="instruction">LD HL,$0016</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d35a"></span>D35A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d35b"></span>D35B</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d35c"></span>D35C</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Sweep_Falling_Beam_Return</td>
+<td class="address-2"><span id="d35d"></span>D35D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D175.html">D175</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d17b">Map</a></td>
+<td class="next">
+Next: <a href="D35E.html">D35E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/53627.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

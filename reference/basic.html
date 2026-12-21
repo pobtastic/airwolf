@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: BASIC Listing</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: BASIC Listing. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: BASIC Listing" />
+<meta property="og:description" content="Airwolf: BASIC Listing. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/reference/basic.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/reference/basic.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: BASIC Listing",
+"name": "Airwolf: BASIC Listing",
+"description": "Airwolf: BASIC Listing. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/reference/basic.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "BASIC Listing"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/reference/basic.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Basic">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">BASIC Listing</td>
+</tr>
+</table>
+<p>This short BASIC program is the first thing on the tape, and starts by
+itself. It's still in memory at <a href="../asm/5CCB.html">Basic_Program</a> once the game has loaded.</p>
+<p>Line 20 loads the machine code loader to <a href="../asm/E69B.html">Load_Game</a> and runs it. That loads the
+loading screen, the game and the control panel, then starts the game.</p>
+<pre class="basic" style="white-space:pre; overflow:auto; font-size:12px; line-height:1.35">
+10 BORDER 0: CLEAR 23999: POKE 23659,0
+20 LOAD &quot;&quot;CODE 59035: RANDOMIZE USR 59035
+</pre>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/reference/basic.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

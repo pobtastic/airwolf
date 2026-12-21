@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Game status buffer entry at 60000</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Game status buffer entry at 60000. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Game status buffer entry at 60000" />
+<meta property="og:description" content="Airwolf: Game status buffer entry at 60000. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/60000.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/60000.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Game status buffer entry at 60000",
+"name": "Airwolf: Game status buffer entry at 60000",
+"description": "Airwolf: Game status buffer entry at 60000. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/60000.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 60000"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/60000.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59892.html">59892</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60000">Map</a></td>
+<td class="next">
+Next: <a href="61025.html">61025</a>
+</td>
+</tr>
+</table>
+<div class="description">60000: Room Buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+<a href="24621.html">Decode_Room</a> decodes a room into this buffer: 512 characters, then 512 attributes from <a href="60000.html#60513">Room_Buffer_Attributes</a>. Some of the game's variables are kept in the same area.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Room_Buffer</td>
+<td class="address-1"><span id="60000"></span>60000</td>
+<td class="instruction">DEFB 55,56,45,44,46,103,212,210,103,48,48,38,48,103,59,60</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60016"></span>60016</td>
+<td class="instruction">DEFB 61,62,103,103,35,33,53,54,55,56,44,47,38,38,35,33</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60032"></span>60032</td>
+<td class="instruction">DEFB 58,50,97,45,44,47,37,38,35,34,33,32,97,44,47,210</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60048"></span>60048</td>
+<td class="instruction">DEFB 103,211,103,36,32,33,50,57,58,32,50,44,35,32,34,33</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60064"></span>60064</td>
+<td class="instruction">DEFB 42,51,39,49,45,44,36,32,34,33,49,34,33,45,44,46</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60080"></span>60080</td>
+<td class="instruction">DEFB 212,103,35,32,34,32,52,49,32,50,51,36,32,34,33,49</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60096"></span>60096</td>
+<td class="instruction">DEFB 42,49,41,42,45,35,32,34,33,32,34,33,33,52,45,44</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60112"></span>60112</td>
+<td class="instruction">DEFB 47,36,35,34,33,49,41,42,33,41,35,32,34,33,39,52</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60128"></span>60128</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60144"></span>60144</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60160"></span>60160</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60176"></span>60176</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,76,103,99,100,101,102</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60192"></span>60192</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60208"></span>60208</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,103,45,103,45</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60224"></span>60224</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60240"></span>60240</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,32,45,44,45</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60256"></span>60256</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60272"></span>60272</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,32,45,86,87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60288"></span>60288</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60304"></span>60304</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,97,98,32,32,32,86,87,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60320"></span>60320</td>
+<td class="instruction">DEFB 45,72,73,81,44,78,79,76,32,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60336"></span>60336</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,135,88,89,90,32,83,83,83,83</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60352"></span>60352</td>
+<td class="instruction">DEFB 44,74,75,76,72,73,81,88,45,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60368"></span>60368</td>
+<td class="instruction">DEFB 32,32,32,32,32,32,32,32,91,92,93,94,83,80,80,80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60384"></span>60384</td>
+<td class="instruction">DEFB 45,63,64,65,74,75,78,79,45,32,32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60400"></span>60400</td>
+<td class="instruction">DEFB 32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Glow_Rows</td>
+<td class="address-1"><span id="60404"></span>60404</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="1">The number of rows in a frame of the glow, used by <a href="49637.html">Room_Ten_Handler</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60406"></span>60406</td>
+<td class="instruction">DEFB 32,98,45,44,95,96</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Call_Result</td>
+<td class="address-1"><span id="60412"></span>60412</td>
+<td class="instruction">DEFW 3</td>
+<td class="comment-1" rowspan="1">Holds the value returned by most of the calls made using <a href="62633.html">Call_Machine_Code</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60414"></span>60414</td>
+<td class="instruction">DEFB 84,85,77,66,67,68,45,44,63,64,65,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60430"></span>60430</td>
+<td class="instruction">DEFB 32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Delay_Counter</td>
+<td class="address-1"><span id="60436"></span>60436</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="1">The counter for the delay at the end of <a href="44382.html">Main_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60438"></span>60438</td>
+<td class="instruction">DEFB 32,32,86,87,32,32,83,80,80,80,82,69,70,71,45,44</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60454"></span>60454</td>
+<td class="instruction">DEFB 66,67,68,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_One</td>
+<td class="address-1"><span id="60460"></span>60460</td>
+<td class="instruction">DEFW <a href="32254.html#32695">32695</a></td>
+<td class="comment-1" rowspan="1">Mostly holds a column or a value passed to a routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60462"></span>60462</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its limit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60464"></span>60464</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60466"></span>60466</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, the address its loop goes back to.</td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Two</td>
+<td class="address-1"><span id="60468"></span>60468</td>
+<td class="instruction">DEFW 4</td>
+<td class="comment-1" rowspan="1">Mostly holds a row or a value passed to a routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60470"></span>60470</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its limit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60472"></span>60472</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60474"></span>60474</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, the address its loop goes back to.</td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Three</td>
+<td class="address-1"><span id="60476"></span>60476</td>
+<td class="instruction">DEFW <a href="32254.html#32719">32719</a></td>
+<td class="comment-1" rowspan="1">Mostly a loop counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60478"></span>60478</td>
+<td class="instruction">DEFW <a href="32254.html#32716">32716</a></td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its limit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60480"></span>60480</td>
+<td class="instruction">DEFW <a href="48531.html#48570">48570</a></td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60482"></span>60482</td>
+<td class="instruction">DEFW 3</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, the address its loop goes back to.</td>
+</tr>
+<tr>
+<td class="asm-label">Wall_Colour_Index</td>
+<td class="address-1"><span id="60484"></span>60484</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">The index into <a href="59385.html">Control_Horizontal</a> used by <a href="48531.html">Restore_Room_Wall</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60486"></span>60486</td>
+<td class="instruction">DEFB 69,70,71,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60494"></span>60494</td>
+<td class="instruction">DEFB 32,32,32,32,32,32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Parameter</td>
+<td class="address-1"><span id="60500"></span>60500</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="1">The room number passed to <a href="46823.html">Set_Room_Handlers</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60502"></span>60502</td>
+<td class="instruction">DEFB 104,104,104,104,104,104,104,104,104,104,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Buffer_Attributes</td>
+<td class="address-1"><span id="60513"></span>60513</td>
+<td class="instruction">DEFB 16,16,10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Glow_Character</td>
+<td class="address-1"><span id="60516"></span>60516</td>
+<td class="instruction">DEFW 2570</td>
+<td class="comment-1" rowspan="1">The character printed by <a href="50821.html">Print_Glow_Diagonal</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60518"></span>60518</td>
+<td class="instruction">DEFB 11,15,56,56,16,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Unused_Variable</td>
+<td class="address-1"><span id="60524"></span>60524</td>
+<td class="instruction">DEFW 2826</td>
+<td class="comment-1" rowspan="1">Set by <a href="49637.html">Room_Ten_Handler</a> but never read.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60526"></span>60526</td>
+<td class="instruction">DEFB 11,11,8,0,16,23,23,23,23,16,10,10,11,15,15,15</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60542"></span>60542</td>
+<td class="instruction">DEFB 8,16,23,16,16,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Glow_Frame_Pointer</td>
+<td class="address-1"><span id="60548"></span>60548</td>
+<td class="instruction">DEFW 4112</td>
+<td class="comment-1" rowspan="1">Points into <a href="38130.html">Glow_Frame_Table</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60550"></span>60550</td>
+<td class="instruction">DEFB 10,8,0,16,16,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Handler_Two</td>
+<td class="address-1"><span id="60556"></span>60556</td>
+<td class="instruction">DEFW <a href="59366.html">Do_Nothing</a></td>
+<td class="comment-1" rowspan="1">The second handler called by <a href="44382.html">Main_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60558"></span>60558</td>
+<td class="instruction">DEFB 8,8,0,16,2,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Handler_One</td>
+<td class="address-1"><span id="60564"></span>60564</td>
+<td class="instruction">DEFW <a href="59366.html">Do_Nothing</a></td>
+<td class="comment-1" rowspan="1">The first handler called by <a href="44382.html">Main_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60566"></span>60566</td>
+<td class="instruction">DEFB 16,16,16,16,10,11,11,8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60574"></span>60574</td>
+<td class="instruction">DEFB 16,16,23,16,16,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Handler_Three</td>
+<td class="address-1"><span id="60580"></span>60580</td>
+<td class="instruction">DEFW <a href="59366.html">Do_Nothing</a></td>
+<td class="comment-1" rowspan="1">The third handler called by <a href="44382.html">Main_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60582"></span>60582</td>
+<td class="instruction">DEFB 16,0,16,16,16,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Handler_Four</td>
+<td class="address-1"><span id="60588"></span>60588</td>
+<td class="instruction">DEFW <a href="59366.html">Do_Nothing</a></td>
+<td class="comment-1" rowspan="1">Set by <a href="46823.html">Set_Room_Handlers</a> but never called.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60590"></span>60590</td>
+<td class="instruction">DEFB 0,0,16,16,16,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">High_Score_Copy</td>
+<td class="address-1"><span id="60596"></span>60596</td>
+<td class="instruction">DEFW 4112</td>
+<td class="comment-1" rowspan="1">Holds the high score while <a href="46037.html">Game_Over</a> updates it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60598"></span>60598</td>
+<td class="instruction">DEFB 16,2,16,16,16,10,8,16,16,16,16,16,16,16,16,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60614"></span>60614</td>
+<td class="instruction">DEFB 0,16,16,16,16,16,16,0,0,16,16,16,16,16,16,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60630"></span>60630</td>
+<td class="instruction">DEFB 2,16,16,16,16,16,2,16,16,16,16,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60646"></span>60646</td>
+<td class="instruction">DEFB 7,7,7,7,7,7,7,7,7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Attribute_Run_Colour</td>
+<td class="address-1"><span id="60660"></span>60660</td>
+<td class="instruction">DEFW 1799</td>
+<td class="comment-1" rowspan="1">The attribute of a run, used by <a href="49322.html">Draw_Control_Panel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60662"></span>60662</td>
+<td class="instruction">DEFB 7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Attribute_Run_Length</td>
+<td class="address-1"><span id="60668"></span>60668</td>
+<td class="instruction">DEFW 15699</td>
+<td class="comment-1" rowspan="1">The length of a run, used by <a href="49322.html">Draw_Control_Panel</a>. Some of the calls made using <a href="62633.html">Call_Machine_Code</a> also put their result here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60670"></span>60670</td>
+<td class="instruction">DEFB 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60686"></span>60686</td>
+<td class="instruction">DEFB 7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Tone_Pitch</td>
+<td class="address-1"><span id="60692"></span>60692</td>
+<td class="instruction">DEFW 1799</td>
+<td class="comment-1" rowspan="1">The pitch of the tone played by <a href="47390.html">Land_At_Base</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60694"></span>60694</td>
+<td class="instruction">DEFB 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60710"></span>60710</td>
+<td class="instruction">DEFB 7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Four</td>
+<td class="address-1"><span id="60716"></span>60716</td>
+<td class="instruction">DEFW 255</td>
+<td class="comment-1" rowspan="1">Mostly holds a column or an address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60718"></span>60718</td>
+<td class="instruction">DEFB 7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Five</td>
+<td class="address-1"><span id="60724"></span>60724</td>
+<td class="instruction">DEFW 65352</td>
+<td class="comment-1" rowspan="1">Mostly holds a row or the address of a message.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60726"></span>60726</td>
+<td class="instruction">DEFB 7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Six</td>
+<td class="address-1"><span id="60732"></span>60732</td>
+<td class="instruction">DEFW 1799</td>
+<td class="comment-1" rowspan="1">Used as a pointer and a counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60734"></span>60734</td>
+<td class="instruction">DEFB 7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Seven</td>
+<td class="address-1"><span id="60740"></span>60740</td>
+<td class="instruction">DEFW 1799</td>
+<td class="comment-1" rowspan="1">Used by <a href="55827.html">Move_Missiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60742"></span>60742</td>
+<td class="instruction">DEFB 7,7,7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60750"></span>60750</td>
+<td class="instruction">DEFB 7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Counter</td>
+<td class="address-1"><span id="60756"></span>60756</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Used as a counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60758"></span>60758</td>
+<td class="instruction">DEFB 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60774"></span>60774</td>
+<td class="instruction">DEFB 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60790"></span>60790</td>
+<td class="instruction">DEFB 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60806"></span>60806</td>
+<td class="instruction">DEFB 7,7,7,7,7,7,7,7,7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Score_Copy</td>
+<td class="address-1"><span id="60820"></span>60820</td>
+<td class="instruction">DEFW 1799</td>
+<td class="comment-1" rowspan="1">Holds the score while <a href="46037.html">Game_Over</a> updates the high score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60822"></span>60822</td>
+<td class="instruction">DEFB 7,7,7,7,7,7,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60830"></span>60830</td>
+<td class="instruction">DEFB 7,7,7,0,4,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Missile_Column</td>
+<td class="address-1"><span id="60836"></span>60836</td>
+<td class="instruction">DEFW 2</td>
+<td class="comment-1" rowspan="1">The column of the missile being moved by <a href="55827.html">Move_Missiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60838"></span>60838</td>
+<td class="instruction">DEFB 6,7,7,4,4,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Missile_Row</td>
+<td class="address-1"><span id="60844"></span>60844</td>
+<td class="instruction">DEFW 4</td>
+<td class="comment-1" rowspan="1">The row of the missile being moved by <a href="55827.html">Move_Missiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60846"></span>60846</td>
+<td class="instruction">DEFB 0,0,0,4,0,7,7,4,0,0,4,7,5,7,4,4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60862"></span>60862</td>
+<td class="instruction">DEFB 7,4,7,7,4,4,0,7,4,7,4,5,7,7,4,4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60878"></span>60878</td>
+<td class="instruction">DEFB 7,7,4,0,7,5,4,4,2,0,7,7,4,0,7,5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60894"></span>60894</td>
+<td class="instruction">DEFB 4,4,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Unused_Pointer</td>
+<td class="address-1"><span id="60899"></span>60899</td>
+<td class="instruction">DEFW 1540</td>
+<td class="comment-1" rowspan="1">Only used by code which is never called.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60901"></span>60901</td>
+<td class="instruction">DEFB 7,4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Data_Pointer_Start</td>
+<td class="address-1"><span id="60903"></span>60903</td>
+<td class="instruction">DEFW 1028</td>
+<td class="comment-1" rowspan="1">Copied to <a href="60000.html#60905">Data_Pointer</a> at the start of many of the routines.</td>
+</tr>
+<tr>
+<td class="asm-label">Data_Pointer</td>
+<td class="address-1"><span id="60905"></span>60905</td>
+<td class="instruction">DEFW 1028</td>
+<td class="comment-1" rowspan="1">Set from <a href="60000.html#60903">Data_Pointer_Start</a> at the start of many of the routines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60907"></span>60907</td>
+<td class="instruction">DEFB 7,4,7,0,4,7,7,4,7,4,7,7,4,7,4,4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60923"></span>60923</td>
+<td class="instruction">DEFB 7,4,2,7,7,7,7,7,4,7,7,4,0,7,4,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60939"></span>60939</td>
+<td class="instruction">DEFB 2,3,0,7,7,4,4,4,7,7,7,2,4,0,0,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60955"></span>60955</td>
+<td class="instruction">DEFB 7,4,0,7,7,4,7,2,4,7,2,3,7,4,4,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60971"></span>60971</td>
+<td class="instruction">DEFB 0,4,7,7,2,4,5,2,7,5,4,2,4,4,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60987"></span>60987</td>
+<td class="instruction">DEFB 4,4,7,7,2,4,4,2,4,7,2,3,7,5,4,2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61003"></span>61003</td>
+<td class="instruction">DEFB 0,7,7,4,2,4,0,4,7,5,5,5,6,0,7,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61019"></span>61019</td>
+<td class="instruction">DEFB 4,7,5,4,2,4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59892.html">59892</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60000">Map</a></td>
+<td class="next">
+Next: <a href="61025.html">61025</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/EA60.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Data at 5CCB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Data at 5CCB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Data at 5CCB" />
+<meta property="og:description" content="Airwolf: Data at 5CCB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/5CCB.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/5CCB.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Data at 5CCB",
+"name": "Airwolf: Data at 5CCB",
+"description": "Airwolf: Data at 5CCB. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/5CCB.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 5CCB"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/5CCB.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="5BD2.html">5BD2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#5ccb">Map</a></td>
+<td class="next">
+Next: <a href="5DC0.html">5DC0</a>
+</td>
+</tr>
+</table>
+<div class="description">5CCB: BASIC Program</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The BASIC program from the start of the tape, which loads <a href="E69B.html">Load_Game</a> and runs it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Basic_Program</td>
+<td class="address-1"><span id="5ccb"></span>5CCB</td>
+<td class="instruction">DEFB $00,$0A,$2B,$00,$E7,$30,$0E,$00</td>
+<td class="comment-1" rowspan="6">Line 10: BORDER 0: CLEAR 5DBF: POKE 5C6B,00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5cd3"></span>5CD3</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$3A,$FD,$32,$33</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5cdb"></span>5CDB</td>
+<td class="instruction">DEFB $39,$39,$39,$0E,$00,$00,$BF,$5D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ce3"></span>5CE3</td>
+<td class="instruction">DEFB $00,$3A,$F4,$32,$33,$36,$35,$39</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5ceb"></span>5CEB</td>
+<td class="instruction">DEFB $0E,$00,$00,$6B,$5C,$00,$2C,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5cf3"></span>5CF3</td>
+<td class="instruction">DEFB $0E,$00,$00,$00,$00,$00,$0D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5cfa"></span>5CFA</td>
+<td class="instruction">DEFB $00,$14,$FF,$00,$EF,$22,$22,$AF</td>
+<td class="comment-1" rowspan="5">Line 20: LOAD ""CODE E69B: RANDOMIZE USR E69B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5d02"></span>5D02</td>
+<td class="instruction">DEFB $35,$39,$30,$33,$35,$0E,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5d0a"></span>5D0A</td>
+<td class="instruction">DEFB $9B,$E6,$00,$3A,$F9,$C0,$35,$39</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5d12"></span>5D12</td>
+<td class="instruction">DEFB $30,$33,$35,$0E,$00,$00,$9B,$E6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="5d1a"></span>5D1A</td>
+<td class="instruction">DEFB $00,$0D</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="5BD2.html">5BD2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#5ccb">Map</a></td>
+<td class="next">
+Next: <a href="5DC0.html">5DC0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/23755.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

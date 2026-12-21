@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 46547</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 46547. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 46547" />
+<meta property="og:description" content="Airwolf: Routine at 46547. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/46547.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/46547.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 46547",
+"name": "Airwolf: Routine at 46547",
+"description": "Airwolf: Routine at 46547. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/46547.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 46547"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/46547.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46312.html">46312</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46547">Map</a></td>
+<td class="next">
+Next: <a href="46823.html">46823</a>
+</td>
+</tr>
+</table>
+<div class="description">46547: Change Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="44382.html">Main_Loop</a>.
+</div>
+<div class="paragraph">
+The helicopter has gone off the edge of the screen, so moves it into the next room and scrolls that room on to the screen.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">EC2C</td>
+<td class="register-desc">Room number offset (1 left, minus 1 right, 4 down, minus 4 up)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Change_Room</td>
+<td class="address-2"><span id="46547"></span>46547</td>
+<td class="instruction">LD HL,59378</td>
+<td class="comment-1" rowspan="8">Write *<a href="37376.html#37393">37393</a> to *<a href="59378.html">Start_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46550"></span>46550</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46551"></span>46551</td>
+<td class="instruction">LD HL,37393</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46554"></span>46554</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46555"></span>46555</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46557"></span>46557</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46558"></span>46558</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46559"></span>46559</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46560"></span>46560</td>
+<td class="instruction">LD HL,59379</td>
+<td class="comment-1" rowspan="8">Write *<a href="37376.html#37394">37394</a> to *<a href="59378.html#59379">59379</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46563"></span>46563</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46564"></span>46564</td>
+<td class="instruction">LD HL,37394</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46567"></span>46567</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46568"></span>46568</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46570"></span>46570</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46571"></span>46571</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46572"></span>46572</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46573"></span>46573</td>
+<td class="instruction">LD HL,59401</td>
+<td class="comment-1" rowspan="16">Increase *<a href="59401.html">Room</a> by *<a href="60000.html#60460">Parameter_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46576"></span>46576</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46577"></span>46577</td>
+<td class="instruction">LD HL,59401</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46580"></span>46580</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46581"></span>46581</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46583"></span>46583</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46584"></span>46584</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46585"></span>46585</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46586"></span>46586</td>
+<td class="instruction">LD HL,(60460)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46589"></span>46589</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46590"></span>46590</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46591"></span>46591</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46592"></span>46592</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46593"></span>46593</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46594"></span>46594</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46595"></span>46595</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46596"></span>46596</td>
+<td class="instruction">LD HL,59498</td>
+<td class="comment-1" rowspan="8">Write *<a href="59401.html">Room</a> to *<a href="59498.html">Room_Copy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46599"></span>46599</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46600"></span>46600</td>
+<td class="instruction">LD HL,59401</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46603"></span>46603</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46604"></span>46604</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46606"></span>46606</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46607"></span>46607</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46608"></span>46608</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46609"></span>46609</td>
+<td class="instruction">LD HL,59411</td>
+<td class="comment-1" rowspan="8">Write *<a href="59389.html">Helicopter_Speed</a> to *<a href="59411.html">Start_Speed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46612"></span>46612</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46613"></span>46613</td>
+<td class="instruction">LD HL,59389</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46616"></span>46616</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46617"></span>46617</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46619"></span>46619</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46620"></span>46620</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46621"></span>46621</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46622"></span>46622</td>
+<td class="instruction">LD HL,59408</td>
+<td class="comment-1" rowspan="8">Write *<a href="37376.html#37389">37389</a> to *<a href="59408.html">Start_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46625"></span>46625</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46626"></span>46626</td>
+<td class="instruction">LD HL,37389</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46629"></span>46629</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46630"></span>46630</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46632"></span>46632</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46633"></span>46633</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46634"></span>46634</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46635"></span>46635</td>
+<td class="instruction">LD HL,59409</td>
+<td class="comment-1" rowspan="8">Write *<a href="37376.html#37390">37390</a> to *<a href="59408.html">59409</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46638"></span>46638</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46639"></span>46639</td>
+<td class="instruction">LD HL,37390</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46642"></span>46642</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46643"></span>46643</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46645"></span>46645</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46646"></span>46646</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46647"></span>46647</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46648"></span>46648</td>
+<td class="instruction">LD HL,59410</td>
+<td class="comment-1" rowspan="8">Write *<a href="59391.html">Helicopter_Facing</a> to *<a href="59410.html">Start_Facing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46651"></span>46651</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46652"></span>46652</td>
+<td class="instruction">LD HL,59391</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46655"></span>46655</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46656"></span>46656</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46658"></span>46658</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46659"></span>46659</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46660"></span>46660</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46661"></span>
+<div class="comments">
+<div class="paragraph">
+Put the helicopter at the opposite edge of the screen, and set the direction to scroll.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46661"></span>46661</td>
+<td class="instruction">LD HL,(60460)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="46547.html#46697">Change_Room_Right</a> if *<a href="60000.html#60460">Parameter_One</a> is not equal to 0001.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46664"></span>46664</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46665"></span>46665</td>
+<td class="instruction">LD HL,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46668"></span>46668</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46669"></span>46669</td>
+<td class="instruction">LD B,61</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46671"></span>46671</td>
+<td class="instruction">CALL <a href="61953.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46674"></span>46674</td>
+<td class="instruction">JP NC,<a href="46547.html#46697">Change_Room_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46677"></span>46677</td>
+<td class="instruction">LD HL,59378</td>
+<td class="comment-1" rowspan="6">Write 210 to *<a href="59378.html">Start_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46680"></span>46680</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46681"></span>46681</td>
+<td class="instruction">LD HL,210</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46684"></span>46684</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46685"></span>46685</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46686"></span>46686</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46687"></span>46687</td>
+<td class="instruction">LD HL,59400</td>
+<td class="comment-1" rowspan="6">Write 4 to *<a href="59400.html">Scroll_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46690"></span>46690</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46691"></span>46691</td>
+<td class="instruction">LD HL,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46694"></span>46694</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46695"></span>46695</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46696"></span>46696</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Change_Room_Right</td>
+<td class="address-2"><span id="46697"></span>46697</td>
+<td class="instruction">LD HL,(60460)</td>
+<td class="comment-1" rowspan="8">Jump to <a href="46547.html#46736">Change_Room_Down</a> if *<a href="60000.html#60460">Parameter_One</a> is not equal to minus 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46700"></span>46700</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46701"></span>46701</td>
+<td class="instruction">LD HL,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46704"></span>46704</td>
+<td class="instruction">CALL <a href="61200.html">Negate</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46707"></span>46707</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46708"></span>46708</td>
+<td class="instruction">LD B,61</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46710"></span>46710</td>
+<td class="instruction">CALL <a href="61953.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46713"></span>46713</td>
+<td class="instruction">JP NC,<a href="46547.html#46736">Change_Room_Down</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46716"></span>46716</td>
+<td class="instruction">LD HL,59378</td>
+<td class="comment-1" rowspan="6">Write 10 to *<a href="59378.html">Start_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46719"></span>46719</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46720"></span>46720</td>
+<td class="instruction">LD HL,10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46723"></span>46723</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46724"></span>46724</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46725"></span>46725</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46726"></span>46726</td>
+<td class="instruction">LD HL,59400</td>
+<td class="comment-1" rowspan="6">Write 3 to *<a href="59400.html">Scroll_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46729"></span>46729</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46730"></span>46730</td>
+<td class="instruction">LD HL,3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46733"></span>46733</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46734"></span>46734</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46735"></span>46735</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Change_Room_Down</td>
+<td class="address-2"><span id="46736"></span>46736</td>
+<td class="instruction">LD HL,(60460)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="46547.html#46772">Change_Room_Up</a> if *<a href="60000.html#60460">Parameter_One</a> is not equal to 0004.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46739"></span>46739</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46740"></span>46740</td>
+<td class="instruction">LD HL,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46743"></span>46743</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46744"></span>46744</td>
+<td class="instruction">LD B,61</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46746"></span>46746</td>
+<td class="instruction">CALL <a href="61953.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46749"></span>46749</td>
+<td class="instruction">JP NC,<a href="46547.html#46772">Change_Room_Up</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46752"></span>46752</td>
+<td class="instruction">LD HL,59379</td>
+<td class="comment-1" rowspan="6">Write 170 to *<a href="59378.html#59379">59379</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46755"></span>46755</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46756"></span>46756</td>
+<td class="instruction">LD HL,170</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46759"></span>46759</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46760"></span>46760</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46761"></span>46761</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46762"></span>46762</td>
+<td class="instruction">LD HL,59400</td>
+<td class="comment-1" rowspan="6">Write 1 to *<a href="59400.html">Scroll_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46765"></span>46765</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46766"></span>46766</td>
+<td class="instruction">LD HL,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46769"></span>46769</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46770"></span>46770</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46771"></span>46771</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Change_Room_Up</td>
+<td class="address-2"><span id="46772"></span>46772</td>
+<td class="instruction">LD HL,(60460)</td>
+<td class="comment-1" rowspan="8">Jump to <a href="46547.html#46811">Change_Room_Scroll</a> if *<a href="60000.html#60460">Parameter_One</a> is not equal to minus 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46775"></span>46775</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46776"></span>46776</td>
+<td class="instruction">LD HL,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46779"></span>46779</td>
+<td class="instruction">CALL <a href="61200.html">Negate</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46782"></span>46782</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46783"></span>46783</td>
+<td class="instruction">LD B,61</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46785"></span>46785</td>
+<td class="instruction">CALL <a href="61953.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46788"></span>46788</td>
+<td class="instruction">JP NC,<a href="46547.html#46811">Change_Room_Scroll</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46791"></span>46791</td>
+<td class="instruction">LD HL,59379</td>
+<td class="comment-1" rowspan="6">Write 68 to *<a href="59378.html#59379">59379</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46794"></span>46794</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46795"></span>46795</td>
+<td class="instruction">LD HL,68</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46798"></span>46798</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46799"></span>46799</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46800"></span>46800</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46801"></span>46801</td>
+<td class="instruction">LD HL,59400</td>
+<td class="comment-1" rowspan="6">Write 2 to *<a href="59400.html">Scroll_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46804"></span>46804</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46805"></span>46805</td>
+<td class="instruction">LD HL,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46808"></span>46808</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46809"></span>46809</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46810"></span>46810</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Change_Room_Scroll</td>
+<td class="address-2"><span id="46811"></span>46811</td>
+<td class="instruction">LD HL,24009</td>
+<td class="comment-1" rowspan="3">Call <a href="24009.html">Scroll_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46814"></span>46814</td>
+<td class="instruction">CALL <a href="62633.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46817"></span>46817</td>
+<td class="instruction">LD (60412),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46820"></span>46820</td>
+<td class="instruction">JP <a href="45664.html">Start_Life</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45664.html">Start_Life</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46312.html">46312</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46547">Map</a></td>
+<td class="next">
+Next: <a href="46823.html">46823</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/B5D3.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

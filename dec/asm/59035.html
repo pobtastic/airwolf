@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 59035</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 59035. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 59035" />
+<meta property="og:description" content="Airwolf: Routine at 59035. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/59035.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/59035.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 59035",
+"name": "Airwolf: Routine at 59035",
+"description": "Airwolf: Routine at 59035. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/59035.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 59035"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/59035.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59026.html">59026</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59035">Map</a></td>
+<td class="next">
+Next: <a href="59099.html">59099</a>
+</td>
+</tr>
+</table>
+<div class="description">59035: Load Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The loader, run by the BASIC program at <a href="23755.html">Basic_Program</a>. Loads the loading screen, the game and the control panel, then starts the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game</td>
+<td class="address-2"><span id="59035"></span>59035</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write INK:BLACK, PAPER:BLACK to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23693.html">ATTR_P</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59037"></span>59037</td>
+<td class="instruction">LD (23693),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59040"></span>59040</td>
+<td class="instruction">CALL 3503</td>
+<td class="comment-1" rowspan="1">Clear the screen using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3503.html">CL_ALL</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59043"></span>59043</td>
+<td class="instruction">LD IX,16384</td>
+<td class="comment-1" rowspan="5">Load 6912 bytes to 16384 (screen buffer) using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/1366.html">LD_BYTES</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59047"></span>59047</td>
+<td class="instruction">LD DE,6912</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59050"></span>59050</td>
+<td class="instruction">LD A,255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59052"></span>59052</td>
+<td class="instruction">SCF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59053"></span>59053</td>
+<td class="instruction">CALL 1366</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59056"></span>59056</td>
+<td class="instruction">JP NC,0</td>
+<td class="comment-1" rowspan="1">Reset the machine if there was a loading error.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59059"></span>
+<div class="comments">
+<div class="paragraph">
+The game loads over the top of this routine while it is running. Both copies are the same up to <a href="59035.html">59087</a>, so the loader carries on in the new one. The first copy has no check for an error after the last block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59059"></span>59059</td>
+<td class="instruction">LD IX,24000</td>
+<td class="comment-1" rowspan="5">Load the game (41535 bytes) to <a href="24000.html">Draw_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59063"></span>59063</td>
+<td class="instruction">LD DE,41535</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59066"></span>59066</td>
+<td class="instruction">LD A,255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59068"></span>59068</td>
+<td class="instruction">SCF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59069"></span>59069</td>
+<td class="instruction">CALL 1366</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59072"></span>59072</td>
+<td class="instruction">JP NC,0</td>
+<td class="comment-1" rowspan="1">Reset the machine if there was a loading error.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59075"></span>59075</td>
+<td class="instruction">LD IX,23296</td>
+<td class="comment-1" rowspan="5">Load 256 bytes to <a href="23296.html">Control_Panel_Layout</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59079"></span>59079</td>
+<td class="instruction">LD DE,256</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59082"></span>59082</td>
+<td class="instruction">LD A,255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59084"></span>59084</td>
+<td class="instruction">SCF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59085"></span>59085</td>
+<td class="instruction">CALL 1366</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59088"></span>59088</td>
+<td class="instruction">JP NC,0</td>
+<td class="comment-1" rowspan="1">Reset the machine if there was a loading error.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59091"></span>59091</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="2">Write 2 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23659.html">DF_SZ</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59093"></span>59093</td>
+<td class="instruction">LD (23659),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59096"></span>59096</td>
+<td class="instruction">CALL <a href="44351.html">Start_Game</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44351.html">Start_Game</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+The main program never returns.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59026.html">59026</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59035">Map</a></td>
+<td class="next">
+Next: <a href="59099.html">59099</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/E69B.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

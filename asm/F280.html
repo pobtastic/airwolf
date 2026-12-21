@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at F280</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at F280. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at F280" />
+<meta property="og:description" content="Airwolf: Routine at F280. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/F280.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/F280.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at F280",
+"name": "Airwolf: Routine at F280",
+"description": "Airwolf: Routine at F280. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/F280.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F280"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/F280.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F21D.html">F21D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f280">Map</a></td>
+<td class="next">
+Next: <a href="F28E.html">F28E</a>
+</td>
+</tr>
+</table>
+<div class="description">F280: Print Inline String</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="C6F9.html">Fire_Gun</a>, <a href="CADB.html">Draw_Gun</a>, <a href="CCB7.html">Room_Sixteen_Handler</a>, <a href="D59F.html">Destroy_Target</a> and <a href="DA13.html">Move_Missiles</a>.
+</div>
+<div class="paragraph">
+Prints the string which follows the call to this routine, up to a quote character, then returns to the code after it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Inline_String</td>
+<td class="address-2"><span id="f280"></span>F280</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Fetch the address of the string from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Inline_String_Loop</td>
+<td class="address-2"><span id="f281"></span>F281</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F280.html#f28c">Print_Inline_String_Return</a> if this is the closing quote.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f282"></span>F282</td>
+<td class="instruction">CP $22</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f284"></span>F284</td>
+<td class="instruction">JR Z,<a href="F280.html#f28c">Print_Inline_String_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f286"></span>F286</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Print the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f287"></span>F287</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f288"></span>F288</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f289"></span>F289</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f28a"></span>F28A</td>
+<td class="instruction">JR <a href="F280.html#f281">Print_Inline_String_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F280.html#f281">Print_Inline_String_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f28c"></span>
+<div class="comments">
+<div class="paragraph">
+This is the end of the string, so carry on with the code after it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Inline_String_Return</td>
+<td class="address-2"><span id="f28c"></span>F28C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Return to the code after the closing quote.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f28d"></span>F28D</td>
+<td class="instruction">JP (HL)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F21D.html">F21D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f280">Map</a></td>
+<td class="next">
+Next: <a href="F28E.html">F28E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/62080.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

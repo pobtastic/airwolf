@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Game status buffer entry at EA60</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Game status buffer entry at EA60. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Game status buffer entry at EA60" />
+<meta property="og:description" content="Airwolf: Game status buffer entry at EA60. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/EA60.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/EA60.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Game status buffer entry at EA60",
+"name": "Airwolf: Game status buffer entry at EA60",
+"description": "Airwolf: Game status buffer entry at EA60. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/EA60.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at EA60"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/EA60.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E9F4.html">E9F4</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ea60">Map</a></td>
+<td class="next">
+Next: <a href="EE61.html">EE61</a>
+</td>
+</tr>
+</table>
+<div class="description">EA60: Room Buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+<a href="602D.html">Decode_Room</a> decodes a room into this buffer: 0200 characters, then 0200 attributes from <a href="EA60.html#ec61">Room_Buffer_Attributes</a>. Some of the game's variables are kept in the same area.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Room_Buffer</td>
+<td class="address-1"><span id="ea60"></span>EA60</td>
+<td class="instruction">DEFB $37,$38,$2D,$2C,$2E,$67,$D4,$D2,$67,$30,$30,$26,$30,$67,$3B,$3C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea70"></span>EA70</td>
+<td class="instruction">DEFB $3D,$3E,$67,$67,$23,$21,$35,$36,$37,$38,$2C,$2F,$26,$26,$23,$21</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea80"></span>EA80</td>
+<td class="instruction">DEFB $3A,$32,$61,$2D,$2C,$2F,$25,$26,$23,$22,$21,$20,$61,$2C,$2F,$D2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea90"></span>EA90</td>
+<td class="instruction">DEFB $67,$D3,$67,$24,$20,$21,$32,$39,$3A,$20,$32,$2C,$23,$20,$22,$21</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eaa0"></span>EAA0</td>
+<td class="instruction">DEFB $2A,$33,$27,$31,$2D,$2C,$24,$20,$22,$21,$31,$22,$21,$2D,$2C,$2E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eab0"></span>EAB0</td>
+<td class="instruction">DEFB $D4,$67,$23,$20,$22,$20,$34,$31,$20,$32,$33,$24,$20,$22,$21,$31</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eac0"></span>EAC0</td>
+<td class="instruction">DEFB $2A,$31,$29,$2A,$2D,$23,$20,$22,$21,$20,$22,$21,$21,$34,$2D,$2C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ead0"></span>EAD0</td>
+<td class="instruction">DEFB $2F,$24,$23,$22,$21,$31,$29,$2A,$21,$29,$23,$20,$22,$21,$27,$34</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eae0"></span>EAE0</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eaf0"></span>EAF0</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb00"></span>EB00</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb10"></span>EB10</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$4C,$67,$63,$64,$65,$66</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb20"></span>EB20</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb30"></span>EB30</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$67,$2D,$67,$2D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb40"></span>EB40</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb50"></span>EB50</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$2D,$2C,$2D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb60"></span>EB60</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb70"></span>EB70</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$2D,$56,$57</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb80"></span>EB80</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb90"></span>EB90</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$61,$62,$20,$20,$20,$56,$57,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eba0"></span>EBA0</td>
+<td class="instruction">DEFB $2D,$48,$49,$51,$2C,$4E,$4F,$4C,$20,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebb0"></span>EBB0</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$87,$58,$59,$5A,$20,$53,$53,$53,$53</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebc0"></span>EBC0</td>
+<td class="instruction">DEFB $2C,$4A,$4B,$4C,$48,$49,$51,$58,$2D,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebd0"></span>EBD0</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20,$20,$20,$5B,$5C,$5D,$5E,$53,$50,$50,$50</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebe0"></span>EBE0</td>
+<td class="instruction">DEFB $2D,$3F,$40,$41,$4A,$4B,$4E,$4F,$2D,$20,$20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebf0"></span>EBF0</td>
+<td class="instruction">DEFB $20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Glow_Rows</td>
+<td class="address-1"><span id="ebf4"></span>EBF4</td>
+<td class="instruction">DEFW $2020</td>
+<td class="comment-1" rowspan="1">The number of rows in a frame of the glow, used by <a href="C1E5.html">Room_Ten_Handler</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebf6"></span>EBF6</td>
+<td class="instruction">DEFB $20,$62,$2D,$2C,$5F,$60</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Call_Result</td>
+<td class="address-1"><span id="ebfc"></span>EBFC</td>
+<td class="instruction">DEFW $0003</td>
+<td class="comment-1" rowspan="1">Holds the value returned by most of the calls made using <a href="F4A9.html">Call_Machine_Code</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebfe"></span>EBFE</td>
+<td class="instruction">DEFB $54,$55,$4D,$42,$43,$44,$2D,$2C,$3F,$40,$41,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec0e"></span>EC0E</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Delay_Counter</td>
+<td class="address-1"><span id="ec14"></span>EC14</td>
+<td class="instruction">DEFW $2020</td>
+<td class="comment-1" rowspan="1">The counter for the delay at the end of <a href="AD5E.html">Main_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec16"></span>EC16</td>
+<td class="instruction">DEFB $20,$20,$56,$57,$20,$20,$53,$50,$50,$50,$52,$45,$46,$47,$2D,$2C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec26"></span>EC26</td>
+<td class="instruction">DEFB $42,$43,$44,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_One</td>
+<td class="address-1"><span id="ec2c"></span>EC2C</td>
+<td class="instruction">DEFW <a href="7DFE.html#7fb7">$7FB7</a></td>
+<td class="comment-1" rowspan="1">Mostly holds a column or a value passed to a routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec2e"></span>EC2E</td>
+<td class="instruction">DEFW $2020</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its limit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec30"></span>EC30</td>
+<td class="instruction">DEFW $2020</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec32"></span>EC32</td>
+<td class="instruction">DEFW $2020</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, the address its loop goes back to.</td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Two</td>
+<td class="address-1"><span id="ec34"></span>EC34</td>
+<td class="instruction">DEFW $0004</td>
+<td class="comment-1" rowspan="1">Mostly holds a row or a value passed to a routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec36"></span>EC36</td>
+<td class="instruction">DEFW $2020</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its limit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec38"></span>EC38</td>
+<td class="instruction">DEFW $2020</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec3a"></span>EC3A</td>
+<td class="instruction">DEFW $2020</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, the address its loop goes back to.</td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Three</td>
+<td class="address-1"><span id="ec3c"></span>EC3C</td>
+<td class="instruction">DEFW <a href="7DFE.html#7fcf">$7FCF</a></td>
+<td class="comment-1" rowspan="1">Mostly a loop counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec3e"></span>EC3E</td>
+<td class="instruction">DEFW <a href="7DFE.html#7fcc">$7FCC</a></td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its limit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec40"></span>EC40</td>
+<td class="instruction">DEFW <a href="BD93.html#bdba">$BDBA</a></td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, its step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec42"></span>EC42</td>
+<td class="instruction">DEFW $0003</td>
+<td class="comment-1" rowspan="1">When this is a FOR loop counter, the address its loop goes back to.</td>
+</tr>
+<tr>
+<td class="asm-label">Wall_Colour_Index</td>
+<td class="address-1"><span id="ec44"></span>EC44</td>
+<td class="instruction">DEFW $0008</td>
+<td class="comment-1" rowspan="1">The index into <a href="E7F9.html">Control_Horizontal</a> used by <a href="BD93.html">Restore_Room_Wall</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec46"></span>EC46</td>
+<td class="instruction">DEFB $45,$46,$47,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec4e"></span>EC4E</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Parameter</td>
+<td class="address-1"><span id="ec54"></span>EC54</td>
+<td class="instruction">DEFW $2020</td>
+<td class="comment-1" rowspan="1">The room number passed to <a href="B6E7.html">Set_Room_Handlers</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec56"></span>EC56</td>
+<td class="instruction">DEFB $68,$68,$68,$68,$68,$68,$68,$68,$68,$68,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Buffer_Attributes</td>
+<td class="address-1"><span id="ec61"></span>EC61</td>
+<td class="instruction">DEFB $10,$10,$0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Glow_Character</td>
+<td class="address-1"><span id="ec64"></span>EC64</td>
+<td class="instruction">DEFW $0A0A</td>
+<td class="comment-1" rowspan="1">The character printed by <a href="C685.html">Print_Glow_Diagonal</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec66"></span>EC66</td>
+<td class="instruction">DEFB $0B,$0F,$38,$38,$10,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Unused_Variable</td>
+<td class="address-1"><span id="ec6c"></span>EC6C</td>
+<td class="instruction">DEFW $0B0A</td>
+<td class="comment-1" rowspan="1">Set by <a href="C1E5.html">Room_Ten_Handler</a> but never read.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec6e"></span>EC6E</td>
+<td class="instruction">DEFB $0B,$0B,$08,$00,$10,$17,$17,$17,$17,$10,$0A,$0A,$0B,$0F,$0F,$0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec7e"></span>EC7E</td>
+<td class="instruction">DEFB $08,$10,$17,$10,$10,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Glow_Frame_Pointer</td>
+<td class="address-1"><span id="ec84"></span>EC84</td>
+<td class="instruction">DEFW $1010</td>
+<td class="comment-1" rowspan="1">Points into <a href="94F2.html">Glow_Frame_Table</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec86"></span>EC86</td>
+<td class="instruction">DEFB $0A,$08,$00,$10,$10,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Handler_Two</td>
+<td class="address-1"><span id="ec8c"></span>EC8C</td>
+<td class="instruction">DEFW <a href="E7E6.html">Do_Nothing</a></td>
+<td class="comment-1" rowspan="1">The second handler called by <a href="AD5E.html">Main_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec8e"></span>EC8E</td>
+<td class="instruction">DEFB $08,$08,$00,$10,$02,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Handler_One</td>
+<td class="address-1"><span id="ec94"></span>EC94</td>
+<td class="instruction">DEFW <a href="E7E6.html">Do_Nothing</a></td>
+<td class="comment-1" rowspan="1">The first handler called by <a href="AD5E.html">Main_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec96"></span>EC96</td>
+<td class="instruction">DEFB $10,$10,$10,$10,$0A,$0B,$0B,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec9e"></span>EC9E</td>
+<td class="instruction">DEFB $10,$10,$17,$10,$10,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Handler_Three</td>
+<td class="address-1"><span id="eca4"></span>ECA4</td>
+<td class="instruction">DEFW <a href="E7E6.html">Do_Nothing</a></td>
+<td class="comment-1" rowspan="1">The third handler called by <a href="AD5E.html">Main_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eca6"></span>ECA6</td>
+<td class="instruction">DEFB $10,$00,$10,$10,$10,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Room_Handler_Four</td>
+<td class="address-1"><span id="ecac"></span>ECAC</td>
+<td class="instruction">DEFW <a href="E7E6.html">Do_Nothing</a></td>
+<td class="comment-1" rowspan="1">Set by <a href="B6E7.html">Set_Room_Handlers</a> but never called.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecae"></span>ECAE</td>
+<td class="instruction">DEFB $00,$00,$10,$10,$10,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">High_Score_Copy</td>
+<td class="address-1"><span id="ecb4"></span>ECB4</td>
+<td class="instruction">DEFW $1010</td>
+<td class="comment-1" rowspan="1">Holds the high score while <a href="B3D5.html">Game_Over</a> updates it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb6"></span>ECB6</td>
+<td class="instruction">DEFB $10,$02,$10,$10,$10,$0A,$08,$10,$10,$10,$10,$10,$10,$10,$10,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecc6"></span>ECC6</td>
+<td class="instruction">DEFB $00,$10,$10,$10,$10,$10,$10,$00,$00,$10,$10,$10,$10,$10,$10,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecd6"></span>ECD6</td>
+<td class="instruction">DEFB $02,$10,$10,$10,$10,$10,$02,$10,$10,$10,$10,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ece6"></span>ECE6</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Attribute_Run_Colour</td>
+<td class="address-1"><span id="ecf4"></span>ECF4</td>
+<td class="instruction">DEFW $0707</td>
+<td class="comment-1" rowspan="1">The attribute of a run, used by <a href="C0AA.html">Draw_Control_Panel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecf6"></span>ECF6</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Attribute_Run_Length</td>
+<td class="address-1"><span id="ecfc"></span>ECFC</td>
+<td class="instruction">DEFW $3D53</td>
+<td class="comment-1" rowspan="1">The length of a run, used by <a href="C0AA.html">Draw_Control_Panel</a>. Some of the calls made using <a href="F4A9.html">Call_Machine_Code</a> also put their result here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecfe"></span>ECFE</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed0e"></span>ED0E</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Tone_Pitch</td>
+<td class="address-1"><span id="ed14"></span>ED14</td>
+<td class="instruction">DEFW $0707</td>
+<td class="comment-1" rowspan="1">The pitch of the tone played by <a href="B91E.html">Land_At_Base</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed16"></span>ED16</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed26"></span>ED26</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Four</td>
+<td class="address-1"><span id="ed2c"></span>ED2C</td>
+<td class="instruction">DEFW $00FF</td>
+<td class="comment-1" rowspan="1">Mostly holds a column or an address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed2e"></span>ED2E</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Five</td>
+<td class="address-1"><span id="ed34"></span>ED34</td>
+<td class="instruction">DEFW $FF48</td>
+<td class="comment-1" rowspan="1">Mostly holds a row or the address of a message.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed36"></span>ED36</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Six</td>
+<td class="address-1"><span id="ed3c"></span>ED3C</td>
+<td class="instruction">DEFW $0707</td>
+<td class="comment-1" rowspan="1">Used as a pointer and a counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed3e"></span>ED3E</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Parameter_Seven</td>
+<td class="address-1"><span id="ed44"></span>ED44</td>
+<td class="instruction">DEFW $0707</td>
+<td class="comment-1" rowspan="1">Used by <a href="DA13.html">Move_Missiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed46"></span>ED46</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed4e"></span>ED4E</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Counter</td>
+<td class="address-1"><span id="ed54"></span>ED54</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Used as a counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed56"></span>ED56</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed66"></span>ED66</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed76"></span>ED76</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed86"></span>ED86</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Score_Copy</td>
+<td class="address-1"><span id="ed94"></span>ED94</td>
+<td class="instruction">DEFW $0707</td>
+<td class="comment-1" rowspan="1">Holds the score while <a href="B3D5.html">Game_Over</a> updates the high score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed96"></span>ED96</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed9e"></span>ED9E</td>
+<td class="instruction">DEFB $07,$07,$07,$00,$04,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Missile_Column</td>
+<td class="address-1"><span id="eda4"></span>EDA4</td>
+<td class="instruction">DEFW $0002</td>
+<td class="comment-1" rowspan="1">The column of the missile being moved by <a href="DA13.html">Move_Missiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eda6"></span>EDA6</td>
+<td class="instruction">DEFB $06,$07,$07,$04,$04,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Missile_Row</td>
+<td class="address-1"><span id="edac"></span>EDAC</td>
+<td class="instruction">DEFW $0004</td>
+<td class="comment-1" rowspan="1">The row of the missile being moved by <a href="DA13.html">Move_Missiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edae"></span>EDAE</td>
+<td class="instruction">DEFB $00,$00,$00,$04,$00,$07,$07,$04,$00,$00,$04,$07,$05,$07,$04,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edbe"></span>EDBE</td>
+<td class="instruction">DEFB $07,$04,$07,$07,$04,$04,$00,$07,$04,$07,$04,$05,$07,$07,$04,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edce"></span>EDCE</td>
+<td class="instruction">DEFB $07,$07,$04,$00,$07,$05,$04,$04,$02,$00,$07,$07,$04,$00,$07,$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edde"></span>EDDE</td>
+<td class="instruction">DEFB $04,$04,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Unused_Pointer</td>
+<td class="address-1"><span id="ede3"></span>EDE3</td>
+<td class="instruction">DEFW $0604</td>
+<td class="comment-1" rowspan="1">Only used by code which is never called.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ede5"></span>EDE5</td>
+<td class="instruction">DEFB $07,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Data_Pointer_Start</td>
+<td class="address-1"><span id="ede7"></span>EDE7</td>
+<td class="instruction">DEFW $0404</td>
+<td class="comment-1" rowspan="1">Copied to <a href="EA60.html#ede9">Data_Pointer</a> at the start of many of the routines.</td>
+</tr>
+<tr>
+<td class="asm-label">Data_Pointer</td>
+<td class="address-1"><span id="ede9"></span>EDE9</td>
+<td class="instruction">DEFW $0404</td>
+<td class="comment-1" rowspan="1">Set from <a href="EA60.html#ede7">Data_Pointer_Start</a> at the start of many of the routines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edeb"></span>EDEB</td>
+<td class="instruction">DEFB $07,$04,$07,$00,$04,$07,$07,$04,$07,$04,$07,$07,$04,$07,$04,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edfb"></span>EDFB</td>
+<td class="instruction">DEFB $07,$04,$02,$07,$07,$07,$07,$07,$04,$07,$07,$04,$00,$07,$04,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee0b"></span>EE0B</td>
+<td class="instruction">DEFB $02,$03,$00,$07,$07,$04,$04,$04,$07,$07,$07,$02,$04,$00,$00,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee1b"></span>EE1B</td>
+<td class="instruction">DEFB $07,$04,$00,$07,$07,$04,$07,$02,$04,$07,$02,$03,$07,$04,$04,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee2b"></span>EE2B</td>
+<td class="instruction">DEFB $00,$04,$07,$07,$02,$04,$05,$02,$07,$05,$04,$02,$04,$04,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee3b"></span>EE3B</td>
+<td class="instruction">DEFB $04,$04,$07,$07,$02,$04,$04,$02,$04,$07,$02,$03,$07,$05,$04,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee4b"></span>EE4B</td>
+<td class="instruction">DEFB $00,$07,$07,$04,$02,$04,$00,$04,$07,$05,$05,$05,$06,$00,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee5b"></span>EE5B</td>
+<td class="instruction">DEFB $04,$07,$05,$04,$02,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E9F4.html">E9F4</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ea60">Map</a></td>
+<td class="next">
+Next: <a href="EE61.html">EE61</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/60000.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

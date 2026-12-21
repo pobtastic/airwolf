@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at D6A3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at D6A3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at D6A3" />
+<meta property="og:description" content="Airwolf: Routine at D6A3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/D6A3.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/D6A3.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at D6A3",
+"name": "Airwolf: Routine at D6A3",
+"description": "Airwolf: Routine at D6A3. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/D6A3.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D6A3"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/D6A3.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D692.html">D692</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d6a3">Map</a></td>
+<td class="next">
+Next: <a href="D755.html">D755</a>
+</td>
+</tr>
+</table>
+<div class="description">D6A3: Flash Vertical Beam</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called every time round the main loop while the helicopter is in room 08 or 0B. Counts down *<a href="E7B3.html#e7b6">E7B6</a>; while it is 07 or less the beam held at <a href="E7B3.html">Vertical_Beam</a> is drawn in that INK, and when it reaches zero the beam is removed and the count starts again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Flash_Vertical_Beam</td>
+<td class="address-2"><span id="d6a3"></span>D6A3</td>
+<td class="instruction">LD L,E</td>
+<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6a4"></span>D6A4</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6a5"></span>D6A5</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Open channel 02 (the upper screen) using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/1601.html">CHAN_OPEN</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6a7"></span>D6A7</td>
+<td class="instruction">CALL $1601</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6aa"></span>D6AA</td>
+<td class="instruction">LD HL,($EDE7)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="EA60.html#ede7">Data_Pointer_Start</a> to *<a href="EA60.html#ede9">Data_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ad"></span>D6AD</td>
+<td class="instruction">LD ($EDE9),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6b0"></span>D6B0</td>
+<td class="instruction">LD HL,$E7B6</td>
+<td class="comment-1" rowspan="18">Decrease *<a href="E7B3.html#e7b6">E7B6</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6b3"></span>D6B3</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6b4"></span>D6B4</td>
+<td class="instruction">LD HL,$E7B6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6b7"></span>D6B7</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6b8"></span>D6B8</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ba"></span>D6BA</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6bb"></span>D6BB</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6bc"></span>D6BC</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6bd"></span>D6BD</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c0"></span>D6C0</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c1"></span>D6C1</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c2"></span>D6C2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c3"></span>D6C3</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c4"></span>D6C4</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c5"></span>D6C5</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c7"></span>D6C7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c8"></span>D6C8</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c9"></span>D6C9</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ca"></span>D6CA</td>
+<td class="instruction">LD HL,$E7B6</td>
+<td class="comment-1" rowspan="9">Jump to <a href="D6A3.html#d6e0">Flash_Vertical_Beam_Visible</a> if *<a href="E7B3.html#e7b6">E7B6</a> is less than or equal to 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6cd"></span>D6CD</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ce"></span>D6CE</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d0"></span>D6D0</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d1"></span>D6D1</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d4"></span>D6D4</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d5"></span>D6D5</td>
+<td class="instruction">LD B,$3E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d7"></span>D6D7</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6da"></span>D6DA</td>
+<td class="instruction">JP NC,<a href="D6A3.html#d6e0">Flash_Vertical_Beam_Visible</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6dd"></span>D6DD</td>
+<td class="instruction">JP <a href="D6A3.html#d754">Flash_Vertical_Beam_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6A3.html#d754">Flash_Vertical_Beam_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d6e0"></span>
+<div class="comments">
+<div class="paragraph">
+The count is low enough for the beam to be showing. Its INK is the count itself, so it changes colour every time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Flash_Vertical_Beam_Visible</td>
+<td class="address-2"><span id="d6e0"></span>D6E0</td>
+<td class="instruction">LD HL,$5C37</td>
+<td class="comment-1" rowspan="6">Write 9A to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>+01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e3"></span>D6E3</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e4"></span>D6E4</td>
+<td class="instruction">LD HL,$009A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e7"></span>D6E7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e8"></span>D6E8</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e9"></span>D6E9</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ea"></span>D6EA</td>
+<td class="instruction">LD HL,$5C36</td>
+<td class="comment-1" rowspan="6">Write 30 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ed"></span>D6ED</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ee"></span>D6EE</td>
+<td class="instruction">LD HL,$0030</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f1"></span>D6F1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f2"></span>D6F2</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f3"></span>D6F3</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f4"></span>D6F4</td>
+<td class="instruction">LD HL,$E7B3</td>
+<td class="comment-1" rowspan="4">Write *<a href="E7B3.html">Vertical_Beam</a> to *<a href="EA60.html#ec2c">Parameter_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f7"></span>D6F7</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f8"></span>D6F8</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6fa"></span>D6FA</td>
+<td class="instruction">LD ($EC2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6fd"></span>D6FD</td>
+<td class="instruction">LD HL,$E7B4</td>
+<td class="comment-1" rowspan="4">Write *<a href="E7B3.html#e7b4">E7B4</a> to *<a href="EA60.html#ec34">Parameter_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d700"></span>D700</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d701"></span>D701</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d703"></span>D703</td>
+<td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d706"></span>D706</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="8">Set INK to (*<a href="E7B3.html#e7b6">E7B6</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d708"></span>D708</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d709"></span>D709</td>
+<td class="instruction">LD HL,$E7B6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d70c"></span>D70C</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d70d"></span>D70D</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d70f"></span>D70F</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d710"></span>D710</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d711"></span>D711</td>
+<td class="instruction">CALL $1CAD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d714"></span>D714</td>
+<td class="instruction">LD HL,$E7B6</td>
+<td class="comment-1" rowspan="9">Jump to <a href="D6A3.html#d74b">Flash_Vertical_Beam_Draw</a> if *<a href="E7B3.html#e7b6">E7B6</a> is non-zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d717"></span>D717</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d718"></span>D718</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d71a"></span>D71A</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d71b"></span>D71B</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d71e"></span>D71E</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d71f"></span>D71F</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d721"></span>D721</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d724"></span>D724</td>
+<td class="instruction">JP NC,<a href="D6A3.html#d74b">Flash_Vertical_Beam_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d727"></span>D727</td>
+<td class="instruction">LD HL,$0020</td>
+<td class="comment-1" rowspan="2">Write 0020 to *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d72a"></span>D72A</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d72d"></span>D72D</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="6">Set INK to WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d72f"></span>D72F</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d730"></span>D730</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d733"></span>D733</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d734"></span>D734</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d735"></span>D735</td>
+<td class="instruction">CALL $1CAD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d738"></span>D738</td>
+<td class="instruction">CALL <a href="D755.html">Draw_Vertical_Beam</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D755.html">Draw_Vertical_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d73b"></span>D73B</td>
+<td class="instruction">LD HL,$E7B6</td>
+<td class="comment-1" rowspan="8">Write *<a href="E7B3.html#e7b7">E7B7</a> to *<a href="E7B3.html#e7b6">E7B6</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d73e"></span>D73E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d73f"></span>D73F</td>
+<td class="instruction">LD HL,$E7B7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d742"></span>D742</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d743"></span>D743</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d745"></span>D745</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d746"></span>D746</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d747"></span>D747</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d748"></span>D748</td>
+<td class="instruction">JP <a href="D6A3.html#d754">Flash_Vertical_Beam_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6A3.html#d754">Flash_Vertical_Beam_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d74b"></span>
+<div class="comments">
+<div class="paragraph">
+The count hasn't reached zero yet, so draw the beam.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Flash_Vertical_Beam_Draw</td>
+<td class="address-2"><span id="d74b"></span>D74B</td>
+<td class="instruction">LD HL,$0045</td>
+<td class="comment-1" rowspan="2">Write 0045 to *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d74e"></span>D74E</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d751"></span>D751</td>
+<td class="instruction">CALL <a href="D755.html">Draw_Vertical_Beam</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D755.html">Draw_Vertical_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Flash_Vertical_Beam_Return</td>
+<td class="address-2"><span id="d754"></span>D754</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D692.html">D692</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d6a3">Map</a></td>
+<td class="next">
+Next: <a href="D755.html">D755</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/54947.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

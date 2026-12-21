@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 24009</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 24009. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 24009" />
+<meta property="og:description" content="Airwolf: Routine at 24009. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/24009.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/24009.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 24009",
+"name": "Airwolf: Routine at 24009",
+"description": "Airwolf: Routine at 24009. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/24009.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 24009"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/24009.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24000.html">24000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#24009">Map</a></td>
+<td class="next">
+Next: <a href="24621.html">24621</a>
+</td>
+</tr>
+</table>
+<div class="description">24009: Scroll Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Decodes the new room into the buffer at <a href="60000.html">Room_Buffer</a>, then scrolls it on to the screen one character at a time, in the direction held at <a href="59400.html">Scroll_Direction</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Room</td>
+<td class="address-2"><span id="24009"></span>24009</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="24884.html">Room_Draw_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24011"></span>24011</td>
+<td class="instruction">LD (24884),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24014"></span>24014</td>
+<td class="instruction">CALL <a href="24621.html">Decode_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24621.html">Decode_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24017"></span>24017</td>
+<td class="instruction">JR <a href="24009.html#24040">Scroll_Room_Setup</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24009.html#24040">Scroll_Room_Setup</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24019"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="24893.html">Scroll_Rows</a>.
+</div>
+<div class="paragraph">
+Scroll the screen by one character in the direction held at <a href="59400.html">Scroll_Direction</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Screen</td>
+<td class="address-2"><span id="24019"></span>24019</td>
+<td class="instruction">LD A,(59400)</td>
+<td class="comment-1" rowspan="1">Fetch the scroll direction from *<a href="59400.html">Scroll_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24022"></span>24022</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24009.html#24266">Scroll_Screen_Left</a> if the screen is scrolling left (moving right).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24024"></span>24024</td>
+<td class="instruction">JP Z,<a href="24009.html#24266">Scroll_Screen_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24027"></span>24027</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24009.html#24312">Scroll_Screen_Right</a> if the screen is scrolling right (moving left).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24029"></span>24029</td>
+<td class="instruction">JP Z,<a href="24009.html#24312">Scroll_Screen_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24032"></span>24032</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24009.html#24358">Scroll_Screen_Up</a> if the screen is scrolling up (moving down).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24034"></span>24034</td>
+<td class="instruction">JP Z,<a href="24009.html#24358">Scroll_Screen_Up</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24037"></span>24037</td>
+<td class="instruction">JP <a href="24009.html#24491">Scroll_Screen_Down</a></td>
+<td class="comment-1" rowspan="1">Else jump to <a href="24009.html#24491">Scroll_Screen_Down</a> to scroll the screen down (moving up).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24040"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the scroll for the direction of travel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Room_Setup</td>
+<td class="address-2"><span id="24040"></span>24040</td>
+<td class="instruction">LD HL,(23728)</td>
+<td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> at the tile set of the new room, which <a href="24621.html">Decode_Room</a> stashed in *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23728.html">NMIADD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24043"></span>24043</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24046"></span>
+<div class="comments">
+<div class="paragraph">
+Each direction has its own starting points in the buffer and on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24046"></span>24046</td>
+<td class="instruction">LD A,(59400)</td>
+<td class="comment-1" rowspan="1">Fetch the scroll direction from *<a href="59400.html">Scroll_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24049"></span>24049</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24009.html#24140">Scroll_Room_Right</a> if the helicopter is moving right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24051"></span>24051</td>
+<td class="instruction">JR Z,<a href="24009.html#24140">Scroll_Room_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24053"></span>24053</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24009.html#24115">Scroll_Room_Left</a> if the helicopter is moving left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24055"></span>24055</td>
+<td class="instruction">JR Z,<a href="24009.html#24115">Scroll_Room_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24057"></span>24057</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24009.html#24063">Scroll_Room_Down</a> if the helicopter is moving down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24059"></span>24059</td>
+<td class="instruction">JR Z,<a href="24009.html#24063">Scroll_Room_Down</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24061"></span>24061</td>
+<td class="instruction">JR <a href="24009.html#24089">Scroll_Room_Up</a></td>
+<td class="comment-1" rowspan="1">Else jump to <a href="24009.html#24089">Scroll_Room_Up</a> as the helicopter is moving up.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24063"></span>
+<div class="comments">
+<div class="paragraph">
+Moving down: new rows come in at the bottom, starting from the top row of the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Room_Down</td>
+<td class="address-2"><span id="24063"></span>24063</td>
+<td class="instruction">LD HL,60000</td>
+<td class="comment-1" rowspan="2">Point *<a href="24890.html">Scroll_Buffer_Pointer</a> at the start of the buffer (<a href="60000.html">Room_Buffer</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24066"></span>24066</td>
+<td class="instruction">LD (24890),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24069"></span>24069</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="2">Write 0000 to *<a href="24888.html">Scroll_Buffer_Step</a>, as each row follows on from the last.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24072"></span>24072</td>
+<td class="instruction">LD (24888),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24075"></span>24075</td>
+<td class="instruction">LD A,15</td>
+<td class="comment-1" rowspan="2">Write 15 to *<a href="24892.html">Scroll_Position</a>, the bottom row of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24077"></span>24077</td>
+<td class="instruction">LD (24892),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24080"></span>24080</td>
+<td class="instruction">LD HL,23008</td>
+<td class="comment-1" rowspan="2">Point *<a href="24987.html">Scroll_Attribute_Pointer</a> at 23008 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24083"></span>24083</td>
+<td class="instruction">LD (24987),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24086"></span>24086</td>
+<td class="instruction">JP <a href="24893.html">Scroll_Rows</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24893.html">Scroll_Rows</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24089"></span>
+<div class="comments">
+<div class="paragraph">
+Moving up: new rows come in at the top, starting from the bottom row of the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Room_Up</td>
+<td class="address-2"><span id="24089"></span>24089</td>
+<td class="instruction">LD HL,60480</td>
+<td class="comment-1" rowspan="2">Point *<a href="24890.html">Scroll_Buffer_Pointer</a> at the bottom row of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24092"></span>24092</td>
+<td class="instruction">LD (24890),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24095"></span>24095</td>
+<td class="instruction">LD HL,64</td>
+<td class="comment-1" rowspan="2">Write 0064 to *<a href="24888.html">Scroll_Buffer_Step</a>, to step back up a row after each row is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24098"></span>24098</td>
+<td class="instruction">LD (24888),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24101"></span>24101</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="24892.html">Scroll_Position</a>, the top row of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24103"></span>24103</td>
+<td class="instruction">LD (24892),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24106"></span>24106</td>
+<td class="instruction">LD HL,22528</td>
+<td class="comment-1" rowspan="2">Point *<a href="24987.html">Scroll_Attribute_Pointer</a> at 22528 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24109"></span>24109</td>
+<td class="instruction">LD (24987),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24112"></span>24112</td>
+<td class="instruction">JP <a href="24893.html">Scroll_Rows</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24893.html">Scroll_Rows</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24115"></span>
+<div class="comments">
+<div class="paragraph">
+Moving left: new columns come in on the left, starting from the right column of the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Room_Left</td>
+<td class="address-2"><span id="24115"></span>24115</td>
+<td class="instruction">LD HL,60031</td>
+<td class="comment-1" rowspan="2">Point *<a href="24890.html">Scroll_Buffer_Pointer</a> at the right column of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24118"></span>24118</td>
+<td class="instruction">LD (24890),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24121"></span>24121</td>
+<td class="instruction">LD HL,513</td>
+<td class="comment-1" rowspan="2">Write 513 to *<a href="24888.html">Scroll_Buffer_Step</a>, to step back up to the top of the column to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24124"></span>24124</td>
+<td class="instruction">LD (24888),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24127"></span>24127</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="24892.html">Scroll_Position</a>, the left column of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24129"></span>24129</td>
+<td class="instruction">LD (24892),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24132"></span>24132</td>
+<td class="instruction">LD HL,22528</td>
+<td class="comment-1" rowspan="2">Point *<a href="24987.html">Scroll_Attribute_Pointer</a> at 22528 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24135"></span>24135</td>
+<td class="instruction">LD (24987),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24138"></span>24138</td>
+<td class="instruction">JR <a href="24009.html#24163">Scroll_Columns</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24009.html#24163">Scroll_Columns</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24140"></span>
+<div class="comments">
+<div class="paragraph">
+Moving right: new columns come in on the right, starting from the left column of the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Room_Right</td>
+<td class="address-2"><span id="24140"></span>24140</td>
+<td class="instruction">LD HL,60000</td>
+<td class="comment-1" rowspan="2">Point *<a href="24890.html">Scroll_Buffer_Pointer</a> at the start of the buffer (<a href="60000.html">Room_Buffer</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24143"></span>24143</td>
+<td class="instruction">LD (24890),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24146"></span>24146</td>
+<td class="instruction">LD HL,511</td>
+<td class="comment-1" rowspan="2">Write 511 to *<a href="24888.html">Scroll_Buffer_Step</a>, to step back up to the top of the column to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24149"></span>24149</td>
+<td class="instruction">LD (24888),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24152"></span>24152</td>
+<td class="instruction">LD A,31</td>
+<td class="comment-1" rowspan="2">Write 31 to *<a href="24892.html">Scroll_Position</a>, the right column of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24154"></span>24154</td>
+<td class="instruction">LD (24892),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24157"></span>24157</td>
+<td class="instruction">LD HL,22559</td>
+<td class="comment-1" rowspan="2">Point *<a href="24987.html">Scroll_Attribute_Pointer</a> at 22559 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24160"></span>24160</td>
+<td class="instruction">LD (24987),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24163"></span>
+<div class="comments">
+<div class="paragraph">
+Scroll in 32 columns of 16 tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Columns</td>
+<td class="address-2"><span id="24163"></span>24163</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="1">Set a column counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24165"></span>
+<div class="comments">
+<div class="paragraph">
+Each time round this loop, the whole screen moves along by one character, which leaves a column free for the next part of the new room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Columns_Loop</td>
+<td class="address-2"><span id="24165"></span>24165</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24166"></span>24166</td>
+<td class="instruction">CALL <a href="24009.html#24019">Scroll_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24019">Scroll_Screen</a> to scroll the screen by one character.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24169"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the new column from top to bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24169"></span>24169</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="1">Set a row counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Columns_Tile</td>
+<td class="address-2"><span id="24171"></span>24171</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24172"></span>24172</td>
+<td class="instruction">LD HL,(24890)</td>
+<td class="comment-1" rowspan="2">Fetch the next tile from the buffer, using the pointer at *<a href="24890.html">Scroll_Buffer_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24175"></span>24175</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24176"></span>24176</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24009.html#24188">Scroll_Columns_Draw_Tile</a> if bit 7 of the tile is not set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24178"></span>24178</td>
+<td class="instruction">JR Z,<a href="24009.html#24188">Scroll_Columns_Draw_Tile</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24180"></span>
+<div class="comments">
+<div class="paragraph">
+Printable characters stop at 127, so tiles from 128 upwards are drawn as lower characters, from a font further on in the tile set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24180"></span>24180</td>
+<td class="instruction">SUB 96</td>
+<td class="comment-1" rowspan="1">Tiles 128 and above are 96 lower, in the font 768 bytes higher.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24182"></span>24182</td>
+<td class="instruction">LD HL,23607</td>
+<td class="comment-1" rowspan="4">Move *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> on by 768.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24185"></span>24185</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24186"></span>24186</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24187"></span>24187</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24188"></span>
+<div class="comments">
+<div class="paragraph">
+Both kinds of tile continue here, with the character to draw in <span class="register">A</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Columns_Draw_Tile</td>
+<td class="address-2"><span id="24188"></span>24188</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the tile on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24189"></span>24189</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="3">Convert the row counter into the row number in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24191"></span>24191</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24192"></span>24192</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24193"></span>24193</td>
+<td class="instruction">LD A,(24892)</td>
+<td class="comment-1" rowspan="2">Fetch the column number from *<a href="24892.html">Scroll_Position</a> into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24196"></span>24196</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24197"></span>24197</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the tile from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24198"></span>24198</td>
+<td class="instruction">CALL <a href="49200.html">Draw_Tile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49200.html">Draw_Tile</a> to draw the tile.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24201"></span>
+<div class="comments">
+<div class="paragraph">
+The tile has been drawn. Undo any change made to the font, then colour the tile using its attribute from the second half of the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24201"></span>24201</td>
+<td class="instruction">LD A,(23729)</td>
+<td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> back at the tile set of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24204"></span>24204</td>
+<td class="instruction">LD (23607),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24207"></span>24207</td>
+<td class="instruction">LD HL,(24890)</td>
+<td class="comment-1" rowspan="4">Move *<a href="24890.html">Scroll_Buffer_Pointer</a> on to the tile below in the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24210"></span>24210</td>
+<td class="instruction">LD DE,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24213"></span>24213</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24214"></span>24214</td>
+<td class="instruction">LD (24890),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24217"></span>24217</td>
+<td class="instruction">LD DE,481</td>
+<td class="comment-1" rowspan="3">Fetch the attribute that goes with the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24220"></span>24220</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24221"></span>24221</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24222"></span>24222</td>
+<td class="instruction">LD HL,(24987)</td>
+<td class="comment-1" rowspan="2">Write it to the attribute buffer at *<a href="24987.html">Scroll_Attribute_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24225"></span>24225</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24226"></span>24226</td>
+<td class="instruction">LD DE,32</td>
+<td class="comment-1" rowspan="3">Move *<a href="24987.html">Scroll_Attribute_Pointer</a> down a row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24229"></span>24229</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24230"></span>24230</td>
+<td class="instruction">LD (24987),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24233"></span>24233</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24234"></span>24234</td>
+<td class="instruction">DJNZ <a href="24009.html#24171">Scroll_Columns_Tile</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="24009.html#24171">Scroll_Columns_Tile</a> until all 16 rows are done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24236"></span>
+<div class="comments">
+<div class="paragraph">
+The column is finished, so move both pointers to the start of the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24236"></span>24236</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="2">Calculate the number of rows drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24238"></span>24238</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24239"></span>24239</td>
+<td class="instruction">LD HL,(24890)</td>
+<td class="comment-1" rowspan="4">Take *<a href="24888.html">Scroll_Buffer_Step</a> away from *<a href="24890.html">Scroll_Buffer_Pointer</a>, to move it back up to the top of the next column of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24242"></span>24242</td>
+<td class="instruction">LD DE,(24888)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24246"></span>24246</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24248"></span>24248</td>
+<td class="instruction">LD (24890),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24251"></span>24251</td>
+<td class="instruction">LD HL,(24987)</td>
+<td class="comment-1" rowspan="4">Move *<a href="24987.html">Scroll_Attribute_Pointer</a> back up to the top row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24254"></span>24254</td>
+<td class="instruction">LD DE,512</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24257"></span>24257</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24259"></span>24259</td>
+<td class="instruction">LD (24987),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24262"></span>24262</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the column counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24263"></span>24263</td>
+<td class="instruction">DJNZ <a href="24009.html#24165">Scroll_Columns_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="24009.html#24165">Scroll_Columns_Loop</a> until all 32 columns are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24265"></span>24265</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24266"></span>
+<div class="comments">
+<div class="paragraph">
+Scroll the room one character to the left, working down from the top pixel line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Screen_Left</td>
+<td class="address-2"><span id="24266"></span>24266</td>
+<td class="instruction">LD HL,22528</td>
+<td class="comment-1" rowspan="2">Point *<a href="24989.html">Scroll_Attribute_Row</a> at 22528 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24269"></span>24269</td>
+<td class="instruction">LD (24989),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24272"></span>24272</td>
+<td class="instruction">LD DE,16384</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at 16384 (screen buffer) and <span class="register">HL</span> at the byte to its right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24275"></span>24275</td>
+<td class="instruction">LD HL,16385</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24278"></span>24278</td>
+<td class="instruction">LD B,128</td>
+<td class="comment-1" rowspan="1">Set a pixel line counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24280"></span>
+<div class="comments">
+<div class="paragraph">
+Move one pixel line along. The byte at the right-hand edge is left alone, as the new column is drawn over it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Screen_Left_Loop</td>
+<td class="address-2"><span id="24280"></span>24280</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the pixel line counter and both screen buffer pointers on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24281"></span>24281</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24282"></span>24282</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24283"></span>24283</td>
+<td class="instruction">LD BC,31</td>
+<td class="comment-1" rowspan="2">Shift 31 bytes of this pixel line one byte to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24286"></span>24286</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24288"></span>
+<div class="comments">
+<div class="paragraph">
+Move both pointers down a pixel line. At the end of each character row, each of these calls also scrolls half of the row of attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24288"></span>24288</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the start of the line from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24289"></span>24289</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="24991.html">Scroll_Attribute_Half</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24291"></span>24291</td>
+<td class="instruction">LD (24991),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24294"></span>24294</td>
+<td class="instruction">CALL <a href="24009.html#24394">Scroll_Next_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24394">Scroll_Next_Line</a> to move down to the next pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24297"></span>24297</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="2">Copy it to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24298"></span>24298</td>
+<td class="instruction">LD E,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24299"></span>24299</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the second pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24300"></span>24300</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="24991.html">Scroll_Attribute_Half</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24302"></span>24302</td>
+<td class="instruction">LD (24991),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24305"></span>24305</td>
+<td class="instruction">CALL <a href="24009.html#24394">Scroll_Next_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24394">Scroll_Next_Line</a> to move down to the next pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24308"></span>24308</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the pixel line counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24309"></span>24309</td>
+<td class="instruction">DJNZ <a href="24009.html#24280">Scroll_Screen_Left_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="24009.html#24280">Scroll_Screen_Left_Loop</a> until all 128 pixel lines are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24311"></span>24311</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24312"></span>
+<div class="comments">
+<div class="paragraph">
+Scroll the room one character to the right, working up from the bottom pixel line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Screen_Right</td>
+<td class="address-2"><span id="24312"></span>24312</td>
+<td class="instruction">LD HL,23039</td>
+<td class="comment-1" rowspan="2">Point *<a href="24989.html">Scroll_Attribute_Row</a> at 23039 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24315"></span>24315</td>
+<td class="instruction">LD (24989),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24318"></span>24318</td>
+<td class="instruction">LD DE,20479</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at 20479 (screen buffer) and <span class="register">HL</span> at the byte to its left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24321"></span>24321</td>
+<td class="instruction">LD HL,20478</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24324"></span>24324</td>
+<td class="instruction">LD B,128</td>
+<td class="comment-1" rowspan="1">Set a pixel line counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24326"></span>
+<div class="comments">
+<div class="paragraph">
+Move one pixel line along. The byte at the left-hand edge is left alone, as the new column is drawn over it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Screen_Right_Loop</td>
+<td class="address-2"><span id="24326"></span>24326</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the pixel line counter and both screen buffer pointers on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24327"></span>24327</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24328"></span>24328</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24329"></span>24329</td>
+<td class="instruction">LD BC,31</td>
+<td class="comment-1" rowspan="2">Shift 31 bytes of this pixel line one byte to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24332"></span>24332</td>
+<td class="instruction">LDDR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24334"></span>
+<div class="comments">
+<div class="paragraph">
+Move both pointers up a pixel line. At the top of each character row, each of these calls also scrolls half of the row of attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24334"></span>24334</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the end of the line from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24335"></span>24335</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="24991.html">Scroll_Attribute_Half</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24337"></span>24337</td>
+<td class="instruction">LD (24991),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24340"></span>24340</td>
+<td class="instruction">CALL <a href="24009.html#24527">Scroll_Previous_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24527">Scroll_Previous_Line</a> to move up to the previous pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24343"></span>24343</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="2">Copy it to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24344"></span>24344</td>
+<td class="instruction">LD E,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24345"></span>24345</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the second pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24346"></span>24346</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="24991.html">Scroll_Attribute_Half</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24348"></span>24348</td>
+<td class="instruction">LD (24991),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24351"></span>24351</td>
+<td class="instruction">CALL <a href="24009.html#24527">Scroll_Previous_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24527">Scroll_Previous_Line</a> to move up to the previous pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24354"></span>24354</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the pixel line counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24355"></span>24355</td>
+<td class="instruction">DJNZ <a href="24009.html#24326">Scroll_Screen_Right_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="24009.html#24326">Scroll_Screen_Right_Loop</a> until all 128 pixel lines are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24357"></span>24357</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24358"></span>
+<div class="comments">
+<div class="paragraph">
+Scroll the room up by one character. Each pixel line is copied from the same line of the character below, working down from the top.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Screen_Up</td>
+<td class="address-2"><span id="24358"></span>24358</td>
+<td class="instruction">LD HL,22528</td>
+<td class="comment-1" rowspan="2">Point *<a href="24989.html">Scroll_Attribute_Row</a> at 22528 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24361"></span>24361</td>
+<td class="instruction">LD (24989),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24364"></span>24364</td>
+<td class="instruction">LD DE,16384</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at 16384 (screen buffer) and <span class="register">HL</span> at the line one character below it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24367"></span>24367</td>
+<td class="instruction">LD HL,16416</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24370"></span>24370</td>
+<td class="instruction">LD B,128</td>
+<td class="comment-1" rowspan="1">Set a pixel line counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24372"></span>
+<div class="comments">
+<div class="paragraph">
+This loop copies one pixel line at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Screen_Up_Loop</td>
+<td class="address-2"><span id="24372"></span>24372</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the pixel line counter and both screen buffer pointers on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24373"></span>24373</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24374"></span>24374</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24375"></span>24375</td>
+<td class="instruction">LD BC,32</td>
+<td class="comment-1" rowspan="2">Copy 32 bytes of the lower line up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24378"></span>24378</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24380"></span>
+<div class="comments">
+<div class="paragraph">
+Move both pointers down a pixel line. At the end of each character row, each of these calls also scrolls some of the attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24380"></span>24380</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the destination line from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24381"></span>24381</td>
+<td class="instruction">CALL <a href="24009.html#24394">Scroll_Next_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24394">Scroll_Next_Line</a> to move down to the next pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24384"></span>24384</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="2">Copy it to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24385"></span>24385</td>
+<td class="instruction">LD E,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24386"></span>24386</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the source line from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24387"></span>24387</td>
+<td class="instruction">CALL <a href="24009.html#24394">Scroll_Next_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24394">Scroll_Next_Line</a> to move down to the next pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24390"></span>24390</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the pixel line counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24391"></span>24391</td>
+<td class="instruction">DJNZ <a href="24009.html#24372">Scroll_Screen_Up_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="24009.html#24372">Scroll_Screen_Up_Loop</a> until all 128 pixel lines are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24393"></span>24393</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24394"></span>
+<div class="comments">
+<div class="paragraph">
+Move <span class="register">HL</span> down one pixel line in the screen buffer, and scroll a row of attributes when it crosses into the next character row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Next_Line</td>
+<td class="address-2"><span id="24394"></span>24394</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24395"></span>24395</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2 (the pixel line within the character).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24397"></span>24397</td>
+<td class="instruction">CP 7</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24009.html#24403">Scroll_Next_Line_Row</a> if this is the last pixel line of the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24399"></span>24399</td>
+<td class="instruction">JR Z,<a href="24009.html#24403">Scroll_Next_Line_Row</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24401"></span>
+<div class="comments">
+<div class="paragraph">
+There are more lines in this character, so just move down one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24401"></span>24401</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24402"></span>24402</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24403"></span>
+<div class="comments">
+<div class="paragraph">
+This is the end of a character row, so the attributes need scrolling too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Next_Line_Row</td>
+<td class="address-2"><span id="24403"></span>24403</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the screen pointers on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24404"></span>24404</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24405"></span>24405</td>
+<td class="instruction">CALL <a href="24009.html#24435">Scroll_Attributes_Forward</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24435">Scroll_Attributes_Forward</a> to scroll the attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24408"></span>24408</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the screen pointers from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24409"></span>24409</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24410"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the address of the top pixel line in the next character row. The screen buffer is split into thirds of eight rows each.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24410"></span>24410</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">Move back up to the top pixel line of the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24411"></span>24411</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24413"></span>24413</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1">Write it back to <span class="register">H</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24414"></span>24414</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24415"></span>24415</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7 (the row within the third).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24417"></span>24417</td>
+<td class="instruction">CP 224</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24009.html#24426">Scroll_Next_Line_Third</a> if this is the last row in the third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24419"></span>24419</td>
+<td class="instruction">JR Z,<a href="24009.html#24426">Scroll_Next_Line_Third</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24421"></span>
+<div class="comments">
+<div class="paragraph">
+The next row is in the same third of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24421"></span>24421</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Move down one character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24422"></span>24422</td>
+<td class="instruction">ADD A,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24424"></span>24424</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24425"></span>24425</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24426"></span>
+<div class="comments">
+<div class="paragraph">
+The next row is in the next third of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Next_Line_Third</td>
+<td class="address-2"><span id="24426"></span>24426</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Move to the top row of the next third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24427"></span>24427</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24429"></span>24429</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">Write it back to <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24430"></span>24430</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Move on 8 to the high byte, for the next third.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24431"></span>24431</td>
+<td class="instruction">ADD A,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24433"></span>24433</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24434"></span>24434</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24435"></span>
+<div class="comments">
+<div class="paragraph">
+Shift some of the attributes left, or up, depending on the direction of travel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Forward</td>
+<td class="address-2"><span id="24435"></span>24435</td>
+<td class="instruction">LD DE,(24989)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> and <span class="register">HL</span> at the current attribute address held at *<a href="24989.html">Scroll_Attribute_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24439"></span>24439</td>
+<td class="instruction">LD HL,(24989)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24442"></span>24442</td>
+<td class="instruction">LD A,(59400)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="24009.html#24460">Scroll_Attributes_Forward_Left</a> if *<a href="59400.html">Scroll_Direction</a> shows that the screen is scrolling left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24445"></span>24445</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24447"></span>24447</td>
+<td class="instruction">JR Z,<a href="24009.html#24460">Scroll_Attributes_Forward_Left</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24449"></span>
+<div class="comments">
+<div class="paragraph">
+Scrolling up. Every call copies 15 attributes from the row below, so the 32 calls copy 480 in all. That is every row except the last, which is about to be drawn over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24449"></span>24449</td>
+<td class="instruction">LD BC,32</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the row below.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24452"></span>24452</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24453"></span>24453</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="24991.html">Scroll_Attribute_Half</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24455"></span>24455</td>
+<td class="instruction">LD (24991),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24458"></span>24458</td>
+<td class="instruction">JR <a href="24009.html#24461">Scroll_Attributes_Forward_Copy</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24009.html#24461">Scroll_Attributes_Forward_Copy</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24460"></span>
+<div class="comments">
+<div class="paragraph">
+Scrolling left. The two calls for each row copy 16 attributes and then 15, which leaves the right-most one for the new column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Forward_Left</td>
+<td class="address-2"><span id="24460"></span>24460</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the attribute to the right.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24461"></span>
+<div class="comments">
+<div class="paragraph">
+Both directions meet here, with <span class="register">HL</span> pointing at the attributes to copy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Forward_Copy</td>
+<td class="address-2"><span id="24461"></span>24461</td>
+<td class="instruction">LD BC,16</td>
+<td class="comment-1" rowspan="1">Set the count to 0016.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24464"></span>24464</td>
+<td class="instruction">LD A,(24991)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="24009.html#24484">Scroll_Attributes_Forward_Copy_All</a> if *<a href="24991.html">Scroll_Attribute_Half</a> is not 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24467"></span>24467</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24469"></span>24469</td>
+<td class="instruction">JR NZ,<a href="24009.html#24484">Scroll_Attributes_Forward_Copy_All</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24471"></span>
+<div class="comments">
+<div class="paragraph">
+This is a short copy, of 15 attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24471"></span>24471</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="1">Copy one less attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24472"></span>24472</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24474"></span>24474</td>
+<td class="instruction">LD A,(59400)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="24009.html#24486">Scroll_Attributes_Forward_Store</a> if *<a href="59400.html">Scroll_Direction</a> shows that the screen isn't scrolling left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24477"></span>24477</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24479"></span>24479</td>
+<td class="instruction">JR NZ,<a href="24009.html#24486">Scroll_Attributes_Forward_Store</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24481"></span>
+<div class="comments">
+<div class="paragraph">
+When scrolling left, step over the attribute at the end of the row so the next call starts on a new row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24481"></span>24481</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Skip the right-most attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24482"></span>24482</td>
+<td class="instruction">JR <a href="24009.html#24486">Scroll_Attributes_Forward_Store</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24009.html#24486">Scroll_Attributes_Forward_Store</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24484"></span>
+<div class="comments">
+<div class="paragraph">
+This is a full copy, of 16 attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Forward_Copy_All</td>
+<td class="address-2"><span id="24484"></span>24484</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the attributes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24486"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the address, ready for the next call to carry on from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Forward_Store</td>
+<td class="address-2"><span id="24486"></span>24486</td>
+<td class="instruction">LD (24989),DE</td>
+<td class="comment-1" rowspan="1">Write the new attribute address to *<a href="24989.html">Scroll_Attribute_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24490"></span>24490</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24491"></span>
+<div class="comments">
+<div class="paragraph">
+Scroll the room down by one character. Each pixel line is copied from the same line of the character above, working up from the bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Screen_Down</td>
+<td class="address-2"><span id="24491"></span>24491</td>
+<td class="instruction">LD HL,23039</td>
+<td class="comment-1" rowspan="2">Point *<a href="24989.html">Scroll_Attribute_Row</a> at 23039 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24494"></span>24494</td>
+<td class="instruction">LD (24989),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24497"></span>24497</td>
+<td class="instruction">LD DE,20479</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at 20479 (screen buffer) and <span class="register">HL</span> at the line one character above it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24500"></span>24500</td>
+<td class="instruction">LD HL,20447</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24503"></span>24503</td>
+<td class="instruction">LD B,128</td>
+<td class="comment-1" rowspan="1">Set a pixel line counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24505"></span>
+<div class="comments">
+<div class="paragraph">
+This loop copies one pixel line at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Screen_Down_Loop</td>
+<td class="address-2"><span id="24505"></span>24505</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the pixel line counter and both screen buffer pointers on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24506"></span>24506</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24507"></span>24507</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24508"></span>24508</td>
+<td class="instruction">LD BC,32</td>
+<td class="comment-1" rowspan="2">Copy 32 bytes of the upper line down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24511"></span>24511</td>
+<td class="instruction">LDDR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24513"></span>
+<div class="comments">
+<div class="paragraph">
+Move both pointers up a pixel line. At the top of each character row, each of these calls also scrolls some of the attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24513"></span>24513</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the destination line from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24514"></span>24514</td>
+<td class="instruction">CALL <a href="24009.html#24527">Scroll_Previous_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24527">Scroll_Previous_Line</a> to move up to the previous pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24517"></span>24517</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="2">Copy it to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24518"></span>24518</td>
+<td class="instruction">LD E,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24519"></span>24519</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the source line from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24520"></span>24520</td>
+<td class="instruction">CALL <a href="24009.html#24527">Scroll_Previous_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24527">Scroll_Previous_Line</a> to move up to the previous pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24523"></span>24523</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the pixel line counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24524"></span>24524</td>
+<td class="instruction">DJNZ <a href="24009.html#24505">Scroll_Screen_Down_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="24009.html#24505">Scroll_Screen_Down_Loop</a> until all 128 pixel lines are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24526"></span>24526</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24527"></span>
+<div class="comments">
+<div class="paragraph">
+Move <span class="register">HL</span> up one pixel line in the screen buffer, and scroll a row of attributes when it crosses into the previous character row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Previous_Line</td>
+<td class="address-2"><span id="24527"></span>24527</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24528"></span>24528</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2 (the pixel line within the character).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24530"></span>24530</td>
+<td class="instruction">JR Z,<a href="24009.html#24534">Scroll_Previous_Line_Row</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24009.html#24534">Scroll_Previous_Line_Row</a> if this is the top pixel line of the character.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24532"></span>
+<div class="comments">
+<div class="paragraph">
+There are more lines in this character, so just move up one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24532"></span>24532</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1">Move up one pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24533"></span>24533</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24534"></span>
+<div class="comments">
+<div class="paragraph">
+This is the start of a character row, so the attributes need scrolling too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Previous_Line_Row</td>
+<td class="address-2"><span id="24534"></span>24534</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the screen pointers on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24535"></span>24535</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24536"></span>24536</td>
+<td class="instruction">CALL <a href="24009.html#24564">Scroll_Attributes_Back</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24564">Scroll_Attributes_Back</a> to scroll the attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24539"></span>24539</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the screen pointers from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24540"></span>24540</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24541"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the address of the bottom pixel line in the previous character row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24541"></span>24541</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">Move down to the bottom pixel line of the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24542"></span>24542</td>
+<td class="instruction">OR %00000111</td>
+<td class="comment-1" rowspan="1">Set bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24544"></span>24544</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1">Write it back to <span class="register">H</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24545"></span>24545</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24546"></span>24546</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7 (the row within the third).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24548"></span>24548</td>
+<td class="instruction">JR Z,<a href="24009.html#24555">Scroll_Previous_Line_Third</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24009.html#24555">Scroll_Previous_Line_Third</a> if this is the top row in the third of the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24550"></span>
+<div class="comments">
+<div class="paragraph">
+The previous row is in the same third of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24550"></span>24550</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Move up one character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24551"></span>24551</td>
+<td class="instruction">SUB 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24553"></span>24553</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24554"></span>24554</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24555"></span>
+<div class="comments">
+<div class="paragraph">
+The previous row is in the previous third of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Previous_Line_Third</td>
+<td class="address-2"><span id="24555"></span>24555</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Move to the bottom row of the previous third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24556"></span>24556</td>
+<td class="instruction">OR %11100000</td>
+<td class="comment-1" rowspan="1">Set bits 5-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24558"></span>24558</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">Write it back to <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24559"></span>24559</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Move back 8 in the high byte, for the previous third.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24560"></span>24560</td>
+<td class="instruction">SUB 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24562"></span>24562</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24563"></span>24563</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24564"></span>
+<div class="comments">
+<div class="paragraph">
+Shift some of the attributes right, or down, depending on the direction of travel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Back</td>
+<td class="address-2"><span id="24564"></span>24564</td>
+<td class="instruction">LD HL,(24989)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> and <span class="register">DE</span> at the current attribute address held at *<a href="24989.html">Scroll_Attribute_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24567"></span>24567</td>
+<td class="instruction">LD DE,(24989)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24571"></span>24571</td>
+<td class="instruction">LD A,(59400)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="24009.html#24590">Scroll_Attributes_Back_Right</a> if *<a href="59400.html">Scroll_Direction</a> shows that the screen is scrolling right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24574"></span>24574</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24576"></span>24576</td>
+<td class="instruction">JR Z,<a href="24009.html#24590">Scroll_Attributes_Back_Right</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24578"></span>
+<div class="comments">
+<div class="paragraph">
+Scrolling down. Every call copies 16 attributes from the row above, so the 32 calls cover all 512 of them. The top row is about to be drawn over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24578"></span>24578</td>
+<td class="instruction">LD BC,31</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the row above.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24581"></span>24581</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24583"></span>24583</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="24991.html">Scroll_Attribute_Half</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24585"></span>24585</td>
+<td class="instruction">LD (24991),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24588"></span>24588</td>
+<td class="instruction">JR <a href="24009.html#24591">Scroll_Attributes_Back_Copy</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24009.html#24591">Scroll_Attributes_Back_Copy</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24590"></span>
+<div class="comments">
+<div class="paragraph">
+Scrolling right. The two calls for each row copy 16 attributes and then 15, which leaves the left-most one for the new column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Back_Right</td>
+<td class="address-2"><span id="24590"></span>24590</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the attribute to the left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24591"></span>
+<div class="comments">
+<div class="paragraph">
+Both directions meet here, with <span class="register">HL</span> pointing at the attributes to copy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Back_Copy</td>
+<td class="address-2"><span id="24591"></span>24591</td>
+<td class="instruction">LD BC,16</td>
+<td class="comment-1" rowspan="1">Set the count to 0016.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24594"></span>24594</td>
+<td class="instruction">LD A,(24991)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="24009.html#24614">Scroll_Attributes_Back_Copy_All</a> if *<a href="24991.html">Scroll_Attribute_Half</a> is not 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24597"></span>24597</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24599"></span>24599</td>
+<td class="instruction">JR NZ,<a href="24009.html#24614">Scroll_Attributes_Back_Copy_All</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24601"></span>
+<div class="comments">
+<div class="paragraph">
+This is a short copy, of 15 attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24601"></span>24601</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="1">Copy one less attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24602"></span>24602</td>
+<td class="instruction">LDDR</td>
+<td class="comment-1" rowspan="1">Copy the attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24604"></span>24604</td>
+<td class="instruction">LD A,(59400)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="24009.html#24616">Scroll_Attributes_Back_Store</a> if *<a href="59400.html">Scroll_Direction</a> shows that the screen isn't scrolling right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24607"></span>24607</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24609"></span>24609</td>
+<td class="instruction">JR NZ,<a href="24009.html#24616">Scroll_Attributes_Back_Store</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24611"></span>
+<div class="comments">
+<div class="paragraph">
+When scrolling right, step over the attribute at the start of the row so the next call starts on a new row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24611"></span>24611</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Skip the left-most attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24612"></span>24612</td>
+<td class="instruction">JR <a href="24009.html#24616">Scroll_Attributes_Back_Store</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24009.html#24616">Scroll_Attributes_Back_Store</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24614"></span>
+<div class="comments">
+<div class="paragraph">
+This is a full copy, of 16 attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Back_Copy_All</td>
+<td class="address-2"><span id="24614"></span>24614</td>
+<td class="instruction">LDDR</td>
+<td class="comment-1" rowspan="1">Copy the attributes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24616"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the address, ready for the next call to carry on from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Attributes_Back_Store</td>
+<td class="address-2"><span id="24616"></span>24616</td>
+<td class="instruction">LD (24989),DE</td>
+<td class="comment-1" rowspan="1">Write the new attribute address to *<a href="24989.html">Scroll_Attribute_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24620"></span>24620</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24000.html">24000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#24009">Map</a></td>
+<td class="next">
+Next: <a href="24621.html">24621</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/5DC9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

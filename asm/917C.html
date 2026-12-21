@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 917C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 917C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 917C" />
+<meta property="og:description" content="Airwolf: Routine at 917C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/917C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/917C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 917C",
+"name": "Airwolf: Routine at 917C",
+"description": "Airwolf: Routine at 917C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/917C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 917C"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/917C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="913A.html">913A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#917c">Map</a></td>
+<td class="next">
+Next: <a href="9191.html">9191</a>
+</td>
+</tr>
+</table>
+<div class="description">917C: Multiply</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="8E89.html">Update_Helicopter</a> and <a href="9117.html">Sprite_Attribute_Address</a>.
+</div>
+<div class="paragraph">
+Multiplies two numbers together.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">First number</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Second number</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">The result</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Multiply</td>
+<td class="address-2"><span id="917c"></span>917C</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="2">Copy the second number into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917d"></span>917D</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917e"></span>917E</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1">Write 0000 to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label">Multiply_Loop</td>
+<td class="address-2"><span id="9181"></span>9181</td>
+<td class="instruction">SRL D</td>
+<td class="comment-1" rowspan="2">Shift the lowest bit out of <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9183"></span>9183</td>
+<td class="instruction">RR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9185"></span>9185</td>
+<td class="instruction">JR NC,<a href="917C.html#9188">Multiply_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="917C.html#9188">Multiply_Next</a> if the bit wasn't set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9187"></span>9187</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Add <span class="register">BC</span> to the result.</td>
+</tr>
+<tr>
+<td class="asm-label">Multiply_Next</td>
+<td class="address-2"><span id="9188"></span>9188</td>
+<td class="instruction">SLA C</td>
+<td class="comment-1" rowspan="2">Double <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918a"></span>918A</td>
+<td class="instruction">RL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918c"></span>918C</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="917C.html#9181">Multiply_Loop</a> until <span class="register">DE</span> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918d"></span>918D</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918e"></span>918E</td>
+<td class="instruction">JR NZ,<a href="917C.html#9181">Multiply_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9190"></span>9190</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="913A.html">913A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#917c">Map</a></td>
+<td class="next">
+Next: <a href="9191.html">9191</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/37244.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

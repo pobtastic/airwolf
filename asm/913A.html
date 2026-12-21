@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 913A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 913A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 913A" />
+<meta property="og:description" content="Airwolf: Routine at 913A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/913A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/913A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 913A",
+"name": "Airwolf: Routine at 913A",
+"description": "Airwolf: Routine at 913A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/913A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 913A"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/913A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9117.html">9117</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#913a">Map</a></td>
+<td class="next">
+Next: <a href="917C.html">917C</a>
+</td>
+</tr>
+</table>
+<div class="description">913A: Colour Sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="8CD1.html">Update_Sprite</a>.
+</div>
+<div class="paragraph">
+Sets the INK of the character squares under a sprite to the colour at *<a href="91C4.html#91da">Sprite_Work_Colour</a>, leaving the PAPER alone. An extra row and column are coloured if the sprite doesn't line up with the character squares.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pixel position</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Attribute buffer address</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Colour_Sprite</td>
+<td class="address-2"><span id="913a"></span>913A</td>
+<td class="instruction">LD A,($91CE)</td>
+<td class="comment-1" rowspan="4">Convert the height at *<a href="91C4.html#91ce">Sprite_Work_Height</a> into character rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="913d"></span>913D</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="913f"></span>913F</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9141"></span>9141</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9143"></span>9143</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Copy it into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9144"></span>9144</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">Fetch the pixel row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9145"></span>9145</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9147"></span>9147</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="2">Jump to <a href="913A.html#914d">Colour_Sprite_Row</a> if the sprite lines up with the rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9149"></span>9149</td>
+<td class="instruction">JP Z,<a href="913A.html#914d">Colour_Sprite_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="914c"></span>914C</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Colour an extra row.</td>
+</tr>
+<tr>
+<td class="asm-label">Colour_Sprite_Row</td>
+<td class="address-2"><span id="914d"></span>914D</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="914e"></span>914E</td>
+<td class="instruction">LD A,($91CD)</td>
+<td class="comment-1" rowspan="2">Fetch the width from *<a href="91C4.html#91cd">Sprite_Work_Width</a> into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9151"></span>9151</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9152"></span>9152</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">Fetch the pixel column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9153"></span>9153</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9155"></span>9155</td>
+<td class="instruction">JR Z,<a href="913A.html#9158">Colour_Sprite_Column</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="913A.html#9158">Colour_Sprite_Column</a> if the sprite lines up with the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9157"></span>9157</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Colour an extra column.</td>
+</tr>
+<tr>
+<td class="asm-label">Colour_Sprite_Column</td>
+<td class="address-2"><span id="9158"></span>9158</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9159"></span>9159</td>
+<td class="instruction">LD A,($91DA)</td>
+<td class="comment-1" rowspan="2">Fetch the colour from *<a href="91C4.html#91da">Sprite_Work_Colour</a> into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915c"></span>915C</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915d"></span>915D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915e"></span>915E</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9160"></span>9160</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="2">Set the INK and write it back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9161"></span>9161</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9162"></span>9162</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9163"></span>9163</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the column counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9164"></span>9164</td>
+<td class="instruction">DJNZ <a href="913A.html#9158">Colour_Sprite_Column</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="913A.html#9158">Colour_Sprite_Column</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9166"></span>9166</td>
+<td class="instruction">LD BC,$0020</td>
+<td class="comment-1" rowspan="2">Move down to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9169"></span>9169</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916a"></span>916A</td>
+<td class="instruction">LD A,($91CD)</td>
+<td class="comment-1" rowspan="3">Fetch the width from *<a href="91C4.html#91cd">Sprite_Work_Width</a> into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916d"></span>916D</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916e"></span>916E</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9170"></span>9170</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">Fetch the pixel column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9171"></span>9171</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9173"></span>9173</td>
+<td class="instruction">JR Z,<a href="913A.html#9176">Colour_Sprite_Next_Row</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="913A.html#9176">Colour_Sprite_Next_Row</a> if the sprite lines up with the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9175"></span>9175</td>
+<td class="instruction">INC BC</td>
+<td class="comment-1" rowspan="1">Add the extra column.</td>
+</tr>
+<tr>
+<td class="asm-label">Colour_Sprite_Next_Row</td>
+<td class="address-2"><span id="9176"></span>9176</td>
+<td class="instruction">SBC HL,BC</td>
+<td class="comment-1" rowspan="1">Move back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9178"></span>9178</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9179"></span>9179</td>
+<td class="instruction">DJNZ <a href="913A.html#914d">Colour_Sprite_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="913A.html#914d">Colour_Sprite_Row</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917b"></span>917B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9117.html">9117</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#913a">Map</a></td>
+<td class="next">
+Next: <a href="917C.html">917C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/37178.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

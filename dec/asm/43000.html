@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 43000</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 43000. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 43000" />
+<meta property="og:description" content="Airwolf: Routine at 43000. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/43000.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/43000.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 43000",
+"name": "Airwolf: Routine at 43000",
+"description": "Airwolf: Routine at 43000. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/43000.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 43000"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/43000.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42958.html">42958</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43000">Map</a></td>
+<td class="next">
+Next: <a href="43109.html">43109</a>
+</td>
+</tr>
+</table>
+<div class="description">43000: Cycle Lights</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Cycles the INK of the six character squares at 22839 (attribute buffer) through the colours, with a rising tone for each step, until the third square has WHITE INK. Called at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43000"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/cycle-lights.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/cycle-lights.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cycle_Lights</td>
+<td class="address-2"><span id="43000"></span>43000</td>
+<td class="instruction">LD HL,22839</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22839 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43003"></span>43003</td>
+<td class="instruction">LD B,2</td>
+<td class="comment-1" rowspan="1">Set a row counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label">Cycle_Lights_Row</td>
+<td class="address-2"><span id="43005"></span>43005</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43006"></span>43006</td>
+<td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">Set a column counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label">Cycle_Lights_Column</td>
+<td class="address-2"><span id="43008"></span>43008</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the attribute and increase it by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43009"></span>43009</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43010"></span>43010</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, the INK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43012"></span>43012</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="2">Write it back, and move on to the next square.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43013"></span>43013</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43014"></span>43014</td>
+<td class="instruction">DJNZ <a href="43000.html#43008">Cycle_Lights_Column</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="43000.html#43008">Cycle_Lights_Column</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43016"></span>43016</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43018"></span>43018</td>
+<td class="instruction">CP 7</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43000.html#43060">Cycle_Lights_Done</a> if the last INK is WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43020"></span>43020</td>
+<td class="instruction">JR Z,<a href="43000.html#43060">Cycle_Lights_Done</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43022"></span>43022</td>
+<td class="instruction">LD DE,29</td>
+<td class="comment-1" rowspan="2">Move down to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43025"></span>43025</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43026"></span>43026</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43027"></span>43027</td>
+<td class="instruction">DJNZ <a href="43000.html#43005">Cycle_Lights_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="43000.html#43005">Cycle_Lights_Row</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43029"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the pitch of the tone from the last INK.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43029"></span>43029</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="15"><span class="register">BC</span>=(15-<span class="register">A</span>+1)*16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43030"></span>43030</td>
+<td class="instruction">LD A,15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43032"></span>43032</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43033"></span>43033</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43035"></span>43035</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43036"></span>43036</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43037"></span>43037</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43038"></span>43038</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43040"></span>43040</td>
+<td class="instruction">RL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43042"></span>43042</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43044"></span>43044</td>
+<td class="instruction">RL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43046"></span>43046</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43048"></span>43048</td>
+<td class="instruction">RL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43050"></span>43050</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43052"></span>43052</td>
+<td class="instruction">RL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43054"></span>43054</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the attribute pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43055"></span>43055</td>
+<td class="instruction">JR <a href="43000.html#43062">Cycle_Lights_Tone</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43000.html#43062">Cycle_Lights_Tone</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43057"></span>
+<div class="comments">
+<div class="paragraph">
+The tone has finished, so start the next step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cycle_Lights_Next</td>
+<td class="address-2"><span id="43057"></span>43057</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the attribute pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43058"></span>43058</td>
+<td class="instruction">JR <a href="43000.html#43000">Cycle_Lights</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43000.html">Cycle_Lights</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43060"></span>
+<div class="comments">
+<div class="paragraph">
+The lights have reached the last colour, so stop here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cycle_Lights_Done</td>
+<td class="address-2"><span id="43060"></span>43060</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43061"></span>43061</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43062"></span>
+<div class="comments">
+<div class="paragraph">
+Play the tone, using the pitch as both the delay and the number of cycles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cycle_Lights_Tone</td>
+<td class="address-2"><span id="43062"></span>43062</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the attribute pointer and the pitch on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43063"></span>43063</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label">Cycle_Lights_Tone_Loop</td>
+<td class="address-2"><span id="43064"></span>43064</td>
+<td class="instruction">LD A,(23624)</td>
+<td class="comment-1" rowspan="4">Fetch the border colour from *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23624.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43067"></span>43067</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43069"></span>43069</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43071"></span>43071</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43073"></span>43073</td>
+<td class="instruction">SET 4,A</td>
+<td class="comment-1" rowspan="1">Set the speaker bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43075"></span>43075</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Fetch the pitch as the delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43076"></span>43076</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43077"></span>43077</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="2">Send it to the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43079"></span>43079</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Cycle_Lights_Tone_On</td>
+<td class="address-2"><span id="43080"></span>43080</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Decrease the delay by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43081"></span>43081</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43000.html#43080">Cycle_Lights_Tone_On</a> until the delay is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43082"></span>43082</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43083"></span>43083</td>
+<td class="instruction">JR NZ,<a href="43000.html#43080">Cycle_Lights_Tone_On</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43085"></span>43085</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Reset the speaker bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43086"></span>43086</td>
+<td class="instruction">RES 4,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43088"></span>43088</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Fetch the pitch as the delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43089"></span>43089</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43090"></span>43090</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="2">Send it to the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43092"></span>43092</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Cycle_Lights_Tone_Off</td>
+<td class="address-2"><span id="43093"></span>43093</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Decrease the delay by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43094"></span>43094</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43000.html#43093">Cycle_Lights_Tone_Off</a> until the delay is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43095"></span>43095</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43096"></span>43096</td>
+<td class="instruction">JR NZ,<a href="43000.html#43093">Cycle_Lights_Tone_Off</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43098"></span>43098</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Decrease the cycle counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43099"></span>43099</td>
+<td class="instruction">DEC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43100"></span>43100</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43101"></span>43101</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43000.html#43064">Cycle_Lights_Tone_Loop</a> until the cycle counter is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43102"></span>43102</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43103"></span>43103</td>
+<td class="instruction">JR NZ,<a href="43000.html#43064">Cycle_Lights_Tone_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43105"></span>43105</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the cycle counter and the attribute pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43106"></span>43106</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43107"></span>43107</td>
+<td class="instruction">JR <a href="43000.html#43057">Cycle_Lights_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43000.html#43057">Cycle_Lights_Next</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42958.html">42958</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43000">Map</a></td>
+<td class="next">
+Next: <a href="43109.html">43109</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/A7F8.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

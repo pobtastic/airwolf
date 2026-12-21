@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Game status buffer</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Game status buffer" />
+<meta property="og:description" content="Airwolf: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/buffers/gbuffer.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/buffers/gbuffer.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Game status buffer",
+"name": "Airwolf: Game status buffer",
+"description": "Airwolf: Game status buffer. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/buffers/gbuffer.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/buffers/gbuffer.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="GameStatusBuffer">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th class="map-length">Length</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-g"><span id="5bc8"></span><a href="../asm/5BC8.html">5BC8</a></td>
+<td class="map-length">10</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/5BC8.html">Control Panel Attributes</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+<a href="../asm/C0AA.html">Draw_Control_Panel</a> colours the control panel using these attribute runs, as pairs of attribute and count, terminated by FF.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6134"></span><a href="../asm/6134.html">6134</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6134.html">Room Draw Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+01 when <a href="../asm/602D.html">Decode_Room</a> prints the room on to the screen, 00 when it only fills the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6135"></span><a href="../asm/6135.html">6135</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6135.html">Room Buffer Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where <a href="../asm/602D.html">Decode_Room</a> writes the next tile in the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6137"></span><a href="../asm/6137.html">6137</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6137.html">Room Tile</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The tile <a href="../asm/602D.html">Decode_Room</a> is printing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6138"></span><a href="../asm/6138.html">6138</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6138.html">Scroll Buffer Step</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far <a href="../asm/5DC9.html">Scroll_Room</a> moves back in the buffer after each column or row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="613a"></span><a href="../asm/613A.html">613A</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/613A.html">Scroll Buffer Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next tile <a href="../asm/5DC9.html">Scroll_Room</a> draws from the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="613c"></span><a href="../asm/613C.html">613C</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/613C.html">Scroll Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The column, or row, <a href="../asm/5DC9.html">Scroll_Room</a> draws new tiles into.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="619b"></span><a href="../asm/619B.html">619B</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/619B.html">Scroll Attribute Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where <a href="../asm/5DC9.html">Scroll_Room</a> writes the attribute of the next tile it draws.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="619d"></span><a href="../asm/619D.html">619D</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/619D.html">Scroll Attribute Row</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The row of attributes being moved along by <a href="../asm/5DC9.html#5f73">Scroll_Attributes_Forward</a> and <a href="../asm/5DC9.html#5ff4">Scroll_Attributes_Back</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="619f"></span><a href="../asm/619F.html">619F</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/619F.html">Scroll Attribute Half</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Tells <a href="../asm/5DC9.html#5f73">Scroll_Attributes_Forward</a> and <a href="../asm/5DC9.html#5ff4">Scroll_Attributes_Back</a> which half of the row of attributes they're moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91c2"></span><a href="../asm/91C2.html">91C2</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91C2.html">Sprite Helicopter Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+01 while <a href="../asm/8CA0.html">Update_Sprites</a> is updating the helicopter, 00 for the other sprites.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91c3"></span><a href="../asm/91C3.html">91C3</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91C3.html">Sprite Count</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of sprites in <a href="../asm/9200.html">Sprite_Table</a> which <a href="../asm/8CA0.html">Update_Sprites</a> updates.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91c4"></span><a href="../asm/91C4.html">91C4</a></td>
+<td class="map-length">25</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91C4.html">Sprite Work Area</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+<a href="../asm/8CA0.html">Update_Sprites</a> copies each entry of <a href="../asm/9200.html">Sprite_Table</a> here while it is updated.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91df"></span><a href="../asm/91DF.html">91DF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91DF.html">Sprite Single Draw</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+01 when <a href="../asm/8DB1.html">Draw_Sprite_Pair</a> only draws the new frame of a sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91e2"></span><a href="../asm/91E2.html">91E2</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91E2.html">Collision Attribute</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The attribute of whatever the helicopter last ran into, or FF for nothing. <a href="../asm/DFA9.html">Move_Helicopter</a> sets it to FF before calling <a href="../asm/8CA0.html">Update_Sprites</a>, then checks it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91e3"></span><a href="../asm/91E3.html">91E3</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91E3.html">Sprite Old Frame Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next byte of the old frame that <a href="../asm/8DB1.html">Draw_Sprite_Pair</a> removes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91e5"></span><a href="../asm/91E5.html">91E5</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91E5.html">Sprite New Frame Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next byte of the new frame that <a href="../asm/8DB1.html">Draw_Sprite_Pair</a> draws.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91e7"></span><a href="../asm/91E7.html">91E7</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91E7.html">Sprite New Screen Address</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where <a href="../asm/8DB1.html">Draw_Sprite_Pair</a> draws the next byte of the new frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91e9"></span><a href="../asm/91E9.html">91E9</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91E9.html">Sprite New Shift</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The pixel offset of the new frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91ea"></span><a href="../asm/91EA.html">91EA</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91EA.html">Collision Mask</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Built by <a href="../asm/8DB1.html#8dd3">Make_Masks</a>, the bits of the screen byte which the left part of a shifted byte covers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91eb"></span><a href="../asm/91EB.html">91EB</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91EB.html">Collision Mask Inverted</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The bits of the screen byte which the right part of a shifted byte covers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91ec"></span><a href="../asm/91EC.html">91EC</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91EC.html">Helicopter Old Frame Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next byte of the old frame of the helicopter, when it moves down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91ee"></span><a href="../asm/91EE.html">91EE</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91EE.html">Helicopter Old Frame End</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next byte of the old frame of the helicopter, when it moves up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91f0"></span><a href="../asm/91F0.html">91F0</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91F0.html">Helicopter Frame Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next byte of the new frame of the helicopter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91f2"></span><a href="../asm/91F2.html">91F2</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91F2.html">Helicopter Frame End</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next byte of the new frame of the helicopter, when it moves up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91f4"></span><a href="../asm/91F4.html">91F4</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91F4.html">Helicopter Screen Address</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the next byte of the new frame of the helicopter is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91f6"></span><a href="../asm/91F6.html">91F6</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91F6.html">Helicopter Shift</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The pixel offset of the new frame of the helicopter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91f7"></span><a href="../asm/91F7.html">91F7</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91F7.html">Helicopter Old Screen Address</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the next byte of the old frame of the helicopter is removed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91f9"></span><a href="../asm/91F9.html">91F9</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91F9.html">Helicopter Old Shift</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The pixel offset of the old frame of the helicopter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91fa"></span><a href="../asm/91FA.html">91FA</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91FA.html">Helicopter New Corner</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The corner of the new position that drawing starts from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91fc"></span><a href="../asm/91FC.html">91FC</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91FC.html">Helicopter Old Corner</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The corner of the old position that removing starts from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="91fe"></span><a href="../asm/91FE.html">91FE</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91FE.html">Helicopter New Order</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The screen order of the new position (see <a href="../asm/91AF.html">Screen_Order</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9200"></span><a href="../asm/9200.html">9200</a></td>
+<td class="map-length">75</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9200.html">Sprite Table</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Three entries of 19 bytes, laid out as the work area at <a href="../asm/91C4.html">Sprite_Work</a>. The first is always the helicopter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="94f2"></span><a href="../asm/94F2.html">94F2</a></td>
+<td class="map-length">18</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/94F2.html">Glow Frame Table</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The frames shown by <a href="../asm/C1E5.html">Room_Ten_Handler</a>, in order. The first byte of this table is also the last attribute of <a href="../asm/93A8.html">frame 05</a>, which ends one byte short.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c07e"></span><a href="../asm/C07E.html">C07E</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C07E.html">Tile Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The pixel position of the tile being drawn by <a href="../asm/C030.html">Draw_Tile</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7a4"></span><a href="../asm/E7A4.html">E7A4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7A4.html">Helicopter Column</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The pixel column of the helicopter, copied from <a href="../asm/9200.html">9211</a> by <a href="../asm/AD5E.html">Main_Loop</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7a5"></span><a href="../asm/E7A5.html">E7A5</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7A5.html">Crash Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 01 by <a href="../asm/DFA9.html">Move_Helicopter</a> when the helicopter has crashed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7ae"></span><a href="../asm/E7AE.html">E7AE</a></td>
+<td class="map-length">5</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7AE.html">Horizontal Beam</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The beam flashed by <a href="../asm/D7CF.html">Flash_Horizontal_Beam</a>: its left column, row and length, the countdown, and the value the countdown starts again from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7b3"></span><a href="../asm/E7B3.html">E7B3</a></td>
+<td class="map-length">5</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7B3.html">Vertical Beam</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The beam flashed by <a href="../asm/D6A3.html">Flash_Vertical_Beam</a>: its column, top row and length, the countdown, and the value the countdown starts again from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7b8"></span><a href="../asm/E7B8.html">E7B8</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7B8.html">Target Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The column and row of the target flashed by <a href="../asm/D59F.html">Destroy_Target</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7bc"></span><a href="../asm/E7BC.html">E7BC</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7BC.html">Falling Beam</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/D17B.html">Sweep_Falling_Beam</a>: the column of the beam, its state, a delay, and the value the delay starts again from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7c0"></span><a href="../asm/E7C0.html">E7C0</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7C0.html">Rising Beam</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/CF8C.html">Sweep_Rising_Beam</a>: the column of the beam, its state, a delay, and the value the delay starts again from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7c4"></span><a href="../asm/E7C4.html">E7C4</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7C4.html">Room Sixteen Beams</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/CCB7.html">Room_Sixteen_Handler</a>: the column the beams have reached, the frame, a delay, and the value the delay starts again from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7c8"></span><a href="../asm/E7C8.html">E7C8</a></td>
+<td class="map-length">13</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7C8.html">Gun</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/C6F9.html">Fire_Gun</a> for the gun and its bullet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7d5"></span><a href="../asm/E7D5.html">E7D5</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7D5.html">Helicopter Row</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The pixel line of the helicopter, up from the bottom of the screen, copied from <a href="../asm/9200.html">9212</a> by <a href="../asm/AD5E.html">Main_Loop</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7d6"></span><a href="../asm/E7D6.html">E7D6</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7D6.html">Bullet Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/C6F9.html">Fire_Gun</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7d7"></span><a href="../asm/E7D7.html">E7D7</a></td>
+<td class="map-length">5</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7D7.html">Room Ten</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/C1E5.html">Room_Ten_Handler</a> to animate the tiles and time the glow.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7de"></span><a href="../asm/E7DE.html">E7DE</a></td>
+<td class="map-length">6</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7DE.html">Lights</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/D905.html">Flash_Lights</a>: the INK, the direction it is changing in (01 up, 02 down), and the column and row of each of the two squares.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7e7"></span><a href="../asm/E7E7.html">E7E7</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7E7.html">Lives</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of lives left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7f2"></span><a href="../asm/E7F2.html">E7F2</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7F2.html">Start Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The column and the pixel line the helicopter starts from in the current room, set by <a href="../asm/B5D3.html">Change_Room</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7f4"></span><a href="../asm/E7F4.html">E7F4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7F4.html">Target Hit Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 01 by <a href="../asm/DA13.html">Move_Missiles</a> when a missile hits a target.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7f6"></span><a href="../asm/E7F6.html">E7F6</a></td>
+<td class="map-length">3</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7F6.html">Message Colours</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The INK for each line printed by <a href="../asm/E8D7.html">Print_Message</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7f9"></span><a href="../asm/E7F9.html">E7F9</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7F9.html">Control Horizontal</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set by <a href="../asm/E6DC.html">Read_Joystick_And_Keys</a>: 01 for left, 02 for right, or 07 for neither.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7fa"></span><a href="../asm/E7FA.html">E7FA</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7FA.html">Control Vertical</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set by <a href="../asm/E6DC.html">Read_Joystick_And_Keys</a>: 01 for up, 02 for down, or 03 for neither.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7fb"></span><a href="../asm/E7FB.html">E7FB</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7FB.html">Control Fire</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set by <a href="../asm/E6DC.html">Read_Joystick_And_Keys</a>: 02 when fire is pressed, or 01 otherwise.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7fc"></span><a href="../asm/E7FC.html">E7FC</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7FC.html">Rotor Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Toggled by <a href="../asm/DFA9.html">Move_Helicopter</a> to animate the rotor; also sets the pitch of the engine sound.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7fd"></span><a href="../asm/E7FD.html">E7FD</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7FD.html">Helicopter Speed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of pixels the helicopter moves across each time, building up to 04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7fe"></span><a href="../asm/E7FE.html">E7FE</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7FE.html">Hover Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/DFA9.html">Move_Helicopter</a> while neither left nor right is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e7ff"></span><a href="../asm/E7FF.html">E7FF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7FF.html">Helicopter Facing</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The way the helicopter is facing (see <a href="../asm/DFA9.html">Move_Helicopter</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e800"></span><a href="../asm/E800.html">E800</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E800.html">Last Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The last of left (01) or right (02) to be pressed, set by <a href="../asm/E6DC.html">Read_Joystick_And_Keys</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e801"></span><a href="../asm/E801.html">E801</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E801.html">Turn Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/DFA9.html">Move_Helicopter</a> while the helicopter is turning.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e808"></span><a href="../asm/E808.html">E808</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E808.html">Scroll Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction <a href="../asm/5DC9.html">Scroll_Room</a> scrolls the next room on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e809"></span><a href="../asm/E809.html">E809</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E809.html">Room</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the room the helicopter is in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e80a"></span><a href="../asm/E80A.html">E80A</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E80A.html">Room Fourteen Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The frame of the second sprite, used by <a href="../asm/8B03.html">Room_Fourteen_Handler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e80b"></span><a href="../asm/E80B.html">E80B</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E80B.html">Room Fourteen Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction the second sprite moves across and up, plus two, used by <a href="../asm/8B03.html">Room_Fourteen_Handler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e80e"></span><a href="../asm/E80E.html">E80E</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E80E.html">Room Fourteen Box</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The left and top edges of the area the second sprite moves around, used by <a href="../asm/8B03.html">Room_Fourteen_Handler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e810"></span><a href="../asm/E810.html">E810</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E810.html">Start Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The frame the helicopter starts with in the current room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e812"></span><a href="../asm/E812.html">E812</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E812.html">Start Facing</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The way the helicopter faces at the start of the current room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e813"></span><a href="../asm/E813.html">E813</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E813.html">Start Speed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The speed of the helicopter at the start of the current room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e814"></span><a href="../asm/E814.html">E814</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E814.html">Fire Previous</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The last value of <a href="../asm/E7FB.html">Control_Fire</a>, so that holding fire only fires once.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e815"></span><a href="../asm/E815.html">E815</a></td>
+<td class="map-length">8</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E815.html">Missiles</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Two missiles of four bytes each, used by <a href="../asm/DA13.html">Move_Missiles</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e81d"></span><a href="../asm/E81D.html">E81D</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E81D.html">Missile Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The character to draw the missiles with.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e864"></span><a href="../asm/E864.html">E864</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E864.html">Room Tile Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The entry in the room data which <a href="../asm/602D.html">Decode_Room</a> is printing the tiles from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e866"></span><a href="../asm/E866.html">E866</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E866.html">Room Attribute Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The entry in the room data which <a href="../asm/602D.html">Decode_Room</a> is reading the attributes from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e868"></span><a href="../asm/E868.html">E868</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E868.html">Room Cell Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of cells <a href="../asm/602D.html">Decode_Room</a> has done so far, out of 0200. Counted once for the tiles, then again for the attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e86a"></span><a href="../asm/E86A.html">E86A</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E86A.html">Room Copy</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A copy of the room number, used by <a href="../asm/DFA9.html">Move_Helicopter</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="ea60"></span><a href="../asm/EA60.html">EA60</a></td>
+<td class="map-length">1025</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EA60.html">Room Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+<a href="../asm/602D.html">Decode_Room</a> decodes a room into this buffer: 0200 characters, then 0200 attributes from <a href="../asm/EA60.html#ec61">Room_Buffer_Attributes</a>. Some of the game's variables are kept in the same area.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fff7"></span><a href="../asm/FFF7.html">FFF7</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFF7.html">High Score</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Updated by <a href="../asm/B3D5.html">Game_Over</a> at the end of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fff9"></span><a href="../asm/FFF9.html">FFF9</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFF9.html">Scientist Number</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the scientist being rescued, from 01 to 05. The delay at the end of <a href="../asm/AD5E.html">Main_Loop</a> gets shorter as it goes up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fffa"></span><a href="../asm/FFFA.html">FFFA</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFA.html">Room Three Column</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The column <a href="../asm/A98A.html">Room_Three_Handler</a> draws next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fffb"></span><a href="../asm/FFFB.html">FFFB</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFB.html">Room Three Delay</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The delay before <a href="../asm/A98A.html">Room_Three_Handler</a> draws again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fffc"></span><a href="../asm/FFFC.html">FFFC</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFC.html">Room Two Row</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The row <a href="../asm/A942.html">Room_Two_Handler</a> draws next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fffd"></span><a href="../asm/FFFD.html">FFFD</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFD.html">Room Two Delay</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The delay before <a href="../asm/A942.html">Room_Two_Handler</a> draws again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fffe"></span><a href="../asm/FFFE.html">FFFE</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFE.html">Bonus Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down the times round <a href="../asm/AD5E.html">Main_Loop</a> between each tick of the bonus.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="ffff"></span><a href="../asm/FFFF.html">FFFF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFF.html">Carrying Scientist</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 01 by <a href="../asm/B8C4.html">Pick_Up_Scientist</a> once the helicopter has picked up the scientist, and back to 00 by <a href="../asm/B91E.html">Land_At_Base</a> once it has landed at the base.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/buffers/gbuffer.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

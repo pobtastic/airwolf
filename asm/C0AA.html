@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at C0AA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at C0AA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at C0AA" />
+<meta property="og:description" content="Airwolf: Routine at C0AA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/C0AA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/C0AA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at C0AA",
+"name": "Airwolf: Routine at C0AA",
+"description": "Airwolf: Routine at C0AA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/C0AA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C0AA"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/C0AA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C080.html">C080</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c0aa">Map</a></td>
+<td class="next">
+Next: <a href="C1E1.html">C1E1</a>
+</td>
+</tr>
+</table>
+<div class="description">C0AA: Draw Control Panel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Prints the tiles at <a href="5B00.html">Control_Panel_Layout</a> to the bottom third of the screen, then colours them using the runs of attributes at <a href="5BC8.html">Control_Panel_Attributes</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Control_Panel</td>
+<td class="address-2"><span id="c0aa"></span>C0AA</td>
+<td class="instruction">LD L,E</td>
+<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ab"></span>C0AB</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ac"></span>C0AC</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Open channel 02 (the upper screen) using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/1601.html">CHAN_OPEN</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ae"></span>C0AE</td>
+<td class="instruction">CALL $1601</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b1"></span>C0B1</td>
+<td class="instruction">LD HL,($EDE7)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="EA60.html#ede7">Data_Pointer_Start</a> to *<a href="EA60.html#ede9">Data_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b4"></span>C0B4</td>
+<td class="instruction">LD ($EDE9),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b7"></span>C0B7</td>
+<td class="instruction">LD HL,$5C37</td>
+<td class="comment-1" rowspan="6">Write A9 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>+01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ba"></span>C0BA</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0bb"></span>C0BB</td>
+<td class="instruction">LD HL,$00A9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0be"></span>C0BE</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0bf"></span>C0BF</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c0"></span>C0C0</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c1"></span>C0C1</td>
+<td class="instruction">LD HL,$5C36</td>
+<td class="comment-1" rowspan="6">Write F8 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c4"></span>C0C4</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c5"></span>C0C5</td>
+<td class="instruction">LD HL,$00F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c8"></span>C0C8</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c9"></span>C0C9</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ca"></span>C0CA</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0cb"></span>C0CB</td>
+<td class="instruction">LD HL,$5B00</td>
+<td class="comment-1" rowspan="2">Write <a href="5B00.html">Control_Panel_Layout</a> to *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ce"></span>C0CE</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d1"></span>C0D1</td>
+<td class="instruction">LD HL,$0010</td>
+<td class="comment-1" rowspan="12">Print at row 10, column 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d4"></span>C0D4</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d5"></span>C0D5</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d8"></span>C0D8</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d9"></span>C0D9</td>
+<td class="instruction">LD A,$16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0db"></span>C0DB</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0dc"></span>C0DC</td>
+<td class="instruction">LD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0dd"></span>C0DD</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0de"></span>C0DE</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0df"></span>C0DF</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e0"></span>C0E0</td>
+<td class="instruction">CALL $0D4D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e3"></span>C0E3</td>
+<td class="instruction">RES 1,(IY+$01)</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Control_Panel_Tiles</td>
+<td class="address-2"><span id="c0e7"></span>C0E7</td>
+<td class="instruction">LD A,$11</td>
+<td class="comment-1" rowspan="27">Print PAPER BLACK, INK BLACK, character the byte at *<a href="EA60.html#ed2c">Parameter_Four</a> plus 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e9"></span>C0E9</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ea"></span>C0EA</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ed"></span>C0ED</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ee"></span>C0EE</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ef"></span>C0EF</td>
+<td class="instruction">LD A,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f1"></span>C0F1</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f2"></span>C0F2</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f5"></span>C0F5</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f6"></span>C0F6</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f7"></span>C0F7</td>
+<td class="instruction">LD HL,($ED2C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0fa"></span>C0FA</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0fb"></span>C0FB</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0fd"></span>C0FD</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0fe"></span>C0FE</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ff"></span>C0FF</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c100"></span>C100</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c103"></span>C103</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c104"></span>C104</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c105"></span>C105</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c106"></span>C106</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c107"></span>C107</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c108"></span>C108</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c109"></span>C109</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c10a"></span>C10A</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c10b"></span>C10B</td>
+<td class="instruction">CALL $0D4D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c10e"></span>C10E</td>
+<td class="instruction">RES 1,(IY+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c112"></span>C112</td>
+<td class="instruction">LD HL,($ED2C)</td>
+<td class="comment-1" rowspan="8">Increment *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c115"></span>C115</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c116"></span>C116</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c119"></span>C119</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c11a"></span>C11A</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c11b"></span>C11B</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c11c"></span>C11C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c11d"></span>C11D</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c120"></span>C120</td>
+<td class="instruction">LD HL,($ED2C)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="C0AA.html#c133">Draw_Control_Panel_Colour</a> if *<a href="EA60.html#ed2c">Parameter_Four</a> is greater than or equal to <a href="5BC0.html">5BC0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c123"></span>C123</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c124"></span>C124</td>
+<td class="instruction">LD HL,$5BC0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c127"></span>C127</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c128"></span>C128</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c12a"></span>C12A</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c12d"></span>C12D</td>
+<td class="instruction">JP NC,<a href="C0AA.html#c133">Draw_Control_Panel_Colour</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c130"></span>C130</td>
+<td class="instruction">JP <a href="C0AA.html#c0e7">Draw_Control_Panel_Tiles</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C0AA.html#c0e7">Draw_Control_Panel_Tiles</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c133"></span>
+<div class="comments">
+<div class="paragraph">
+Colour the control panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Control_Panel_Colour</td>
+<td class="address-2"><span id="c133"></span>C133</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="2">Write 0000 to *<a href="EA60.html#ed3c">Parameter_Six</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c136"></span>C136</td>
+<td class="instruction">LD ($ED3C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c139"></span>C139</td>
+<td class="instruction">LD HL,$5C36</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c13c"></span>C13C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c13d"></span>C13D</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c140"></span>C140</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c141"></span>C141</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c142"></span>C142</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c143"></span>C143</td>
+<td class="instruction">LD HL,$5C37</td>
+<td class="comment-1" rowspan="6">Write 3C to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>+01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c146"></span>C146</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c147"></span>C147</td>
+<td class="instruction">LD HL,$003C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14a"></span>C14A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14b"></span>C14B</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14c"></span>C14C</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14d"></span>C14D</td>
+<td class="instruction">LD HL,$5A00</td>
+<td class="comment-1" rowspan="2">Write 5A00 (attribute buffer) to *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c150"></span>C150</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Control_Panel_Run</td>
+<td class="address-2"><span id="c153"></span>C153</td>
+<td class="instruction">LD HL,$5BC8</td>
+<td class="comment-1" rowspan="10">Write *(<a href="5BC8.html">Control_Panel_Attributes</a> plus *<a href="EA60.html#ed3c">Parameter_Six</a>) to *<a href="EA60.html#ecf4">Attribute_Run_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c156"></span>C156</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c157"></span>C157</td>
+<td class="instruction">LD HL,($ED3C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15a"></span>C15A</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15b"></span>C15B</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15c"></span>C15C</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15d"></span>C15D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15e"></span>C15E</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15f"></span>C15F</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c161"></span>C161</td>
+<td class="instruction">LD ($ECF4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c164"></span>C164</td>
+<td class="instruction">LD HL,$5BC9</td>
+<td class="comment-1" rowspan="10">Write *(<a href="5BC8.html">5BC9</a> plus *<a href="EA60.html#ed3c">Parameter_Six</a>) to *<a href="EA60.html#ecfc">Attribute_Run_Length</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c167"></span>C167</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c168"></span>C168</td>
+<td class="instruction">LD HL,($ED3C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16b"></span>C16B</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16c"></span>C16C</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16d"></span>C16D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16e"></span>C16E</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16f"></span>C16F</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c170"></span>C170</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c172"></span>C172</td>
+<td class="instruction">LD ($ECFC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c175"></span>C175</td>
+<td class="instruction">LD HL,($ED3C)</td>
+<td class="comment-1" rowspan="8">Increase *<a href="EA60.html#ed3c">Parameter_Six</a> by 0002.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c178"></span>C178</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c179"></span>C179</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c17c"></span>C17C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c17d"></span>C17D</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c17e"></span>C17E</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c17f"></span>C17F</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c180"></span>C180</td>
+<td class="instruction">LD ($ED3C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c183"></span>C183</td>
+<td class="instruction">LD HL,$0001</td>
+<td class="comment-1" rowspan="2">Write 0001 to *<a href="EA60.html#ed34">Parameter_Five</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c186"></span>C186</td>
+<td class="instruction">LD ($ED34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c189"></span>C189</td>
+<td class="instruction">LD HL,($ECF4)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="C0AA.html#c19c">Draw_Control_Panel_Attributes</a> if *<a href="EA60.html#ecf4">Attribute_Run_Colour</a> is not equal to 00FF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c18c"></span>C18C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c18d"></span>C18D</td>
+<td class="instruction">LD HL,$00FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c190"></span>C190</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c191"></span>C191</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c193"></span>C193</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c196"></span>C196</td>
+<td class="instruction">JP NC,<a href="C0AA.html#c19c">Draw_Control_Panel_Attributes</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c199"></span>C199</td>
+<td class="instruction">JP <a href="C0AA.html#c1e0">Draw_Control_Panel_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C0AA.html#c1e0">Draw_Control_Panel_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c19c"></span>
+<div class="comments">
+<div class="paragraph">
+This isn't the end of the list, so colour this run of squares.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Control_Panel_Attributes</td>
+<td class="address-2"><span id="c19c"></span>C19C</td>
+<td class="instruction">LD HL,($ED2C)</td>
+<td class="comment-1" rowspan="6">Write *<a href="EA60.html#ecf4">Attribute_Run_Colour</a> to the address held in *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c19f"></span>C19F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a0"></span>C1A0</td>
+<td class="instruction">LD HL,($ECF4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a3"></span>C1A3</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a4"></span>C1A4</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a5"></span>C1A5</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a6"></span>C1A6</td>
+<td class="instruction">LD HL,($ED34)</td>
+<td class="comment-1" rowspan="8">Increment *<a href="EA60.html#ed34">Parameter_Five</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a9"></span>C1A9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1aa"></span>C1AA</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ad"></span>C1AD</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ae"></span>C1AE</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1af"></span>C1AF</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b0"></span>C1B0</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b1"></span>C1B1</td>
+<td class="instruction">LD ($ED34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b4"></span>C1B4</td>
+<td class="instruction">LD HL,($ED2C)</td>
+<td class="comment-1" rowspan="8">Increment *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b7"></span>C1B7</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b8"></span>C1B8</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1bb"></span>C1BB</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1bc"></span>C1BC</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1bd"></span>C1BD</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1be"></span>C1BE</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1bf"></span>C1BF</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1c2"></span>C1C2</td>
+<td class="instruction">LD HL,($ED34)</td>
+<td class="comment-1" rowspan="13">Jump to <a href="C0AA.html#c1dd">Draw_Control_Panel_Next_Run</a> if *<a href="EA60.html#ed34">Parameter_Five</a> is greater than or equal to *<a href="EA60.html#ecfc">Attribute_Run_Length</a> plus 0001.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1c5"></span>C1C5</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1c6"></span>C1C6</td>
+<td class="instruction">LD HL,($ECFC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1c9"></span>C1C9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ca"></span>C1CA</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1cd"></span>C1CD</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ce"></span>C1CE</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1cf"></span>C1CF</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1d0"></span>C1D0</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1d1"></span>C1D1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1d2"></span>C1D2</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1d4"></span>C1D4</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1d7"></span>C1D7</td>
+<td class="instruction">JP NC,<a href="C0AA.html#c1dd">Draw_Control_Panel_Next_Run</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1da"></span>C1DA</td>
+<td class="instruction">JP <a href="C0AA.html#c19c">Draw_Control_Panel_Attributes</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C0AA.html#c19c">Draw_Control_Panel_Attributes</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1dd"></span>
+<div class="comments">
+<div class="paragraph">
+The run is finished, so fetch the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Control_Panel_Next_Run</td>
+<td class="address-2"><span id="c1dd"></span>C1DD</td>
+<td class="instruction">JP <a href="C0AA.html#c153">Draw_Control_Panel_Run</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C0AA.html#c153">Draw_Control_Panel_Run</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1e0"></span>
+<div class="comments">
+<div class="paragraph">
+The end of the list has been reached, so the control panel is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Control_Panel_Return</td>
+<td class="address-2"><span id="c1e0"></span>C1E0</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C080.html">C080</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c0aa">Map</a></td>
+<td class="next">
+Next: <a href="C1E1.html">C1E1</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/49322.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

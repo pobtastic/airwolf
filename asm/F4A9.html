@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at F4A9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at F4A9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at F4A9" />
+<meta property="og:description" content="Airwolf: Routine at F4A9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/F4A9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/F4A9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at F4A9",
+"name": "Airwolf: Routine at F4A9",
+"description": "Airwolf: Routine at F4A9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/F4A9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F4A9"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/F4A9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F3ED.html">F3ED</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f4a9">Map</a></td>
+<td class="next">
+Next: <a href="F4BA.html">F4BA</a>
+</td>
+</tr>
+</table>
+<div class="description">F4A9: Call Machine Code</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="AD3F.html">Start_Game</a>, <a href="AD5E.html">Main_Loop</a>, <a href="AFD9.html">New_Game</a>, <a href="B260.html">Start_Life</a>, <a href="B386.html">Lose_Life</a>, <a href="B3D5.html">Game_Over</a>, <a href="B4E8.html">Hit_Target</a>, <a href="B5D3.html">Change_Room</a>, <a href="B6E7.html">Set_Room_Handlers</a>, <a href="B8C4.html">Pick_Up_Scientist</a>, <a href="B91E.html">Land_At_Base</a>, <a href="BB24.html">Complete_Game</a>, <a href="DFA9.html">Move_Helicopter</a> and <a href="E4C5.html">Read_Controls</a>.
+</div>
+<div class="paragraph">
+Calls the routine at a given address.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address to call</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">The value of <span class="register">BC</span> when the routine returns</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Call_Machine_Code</td>
+<td class="address-2"><span id="f4a9"></span>F4A9</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="3">Stash <span class="register">DE</span>, <span class="register">BC</span> and <span class="register">AF</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4aa"></span>F4AA</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4ab"></span>F4AB</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4ac"></span>F4AC</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the address into <span class="register">BC</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4ad"></span>F4AD</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4ae"></span>F4AE</td>
+<td class="instruction">LD HL,$F4B4</td>
+<td class="comment-1" rowspan="2">Stash <a href="F4A9.html#f4b4">Call_Machine_Code_Return</a> on the stack as the return address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4b1"></span>F4B1</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4b2"></span>F4B2</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Jump to the routine (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4b3"></span>F4B3</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f4b4"></span>
+<div class="comments">
+<div class="paragraph">
+The routine returns here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Call_Machine_Code_Return</td>
+<td class="address-1"><span id="f4b4"></span>F4B4</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4b5"></span>F4B5</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Copy <span class="register">BC</span> into <span class="register">HL</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4b6"></span>F4B6</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4b7"></span>F4B7</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore <span class="register">BC</span> and <span class="register">DE</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4b8"></span>F4B8</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f4b9"></span>F4B9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F3ED.html">F3ED</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f4a9">Map</a></td>
+<td class="next">
+Next: <a href="F4BA.html">F4BA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/62633.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

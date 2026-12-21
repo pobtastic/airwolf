@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at BB24</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at BB24. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at BB24" />
+<meta property="og:description" content="Airwolf: Routine at BB24. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/BB24.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/BB24.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at BB24",
+"name": "Airwolf: Routine at BB24",
+"description": "Airwolf: Routine at BB24. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/BB24.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at BB24"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/BB24.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B91E.html">B91E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bb24">Map</a></td>
+<td class="next">
+Next: <a href="BB7A.html">BB7A</a>
+</td>
+</tr>
+</table>
+<div class="description">BB24: Complete Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B91E.html">Land_At_Base</a>.
+</div>
+<div class="paragraph">
+All five scientists have been rescued.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Complete_Game</td>
+<td class="address-2"><span id="bb24"></span>BB24</td>
+<td class="instruction">LD HL,$E7F6</td>
+<td class="comment-1" rowspan="6">Write 07 to *<a href="E7F6.html">Message_Colours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb27"></span>BB27</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb28"></span>BB28</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb2b"></span>BB2B</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb2c"></span>BB2C</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb2d"></span>BB2D</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb2e"></span>BB2E</td>
+<td class="instruction">LD HL,$E7F7</td>
+<td class="comment-1" rowspan="6">Write 05 to *<a href="E7F6.html#e7f7">E7F7</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb31"></span>BB31</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb32"></span>BB32</td>
+<td class="instruction">LD HL,$0005</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb35"></span>BB35</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb36"></span>BB36</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb37"></span>BB37</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb38"></span>BB38</td>
+<td class="instruction">LD HL,$FF65</td>
+<td class="comment-1" rowspan="2">Write <a href="FF65.html">Message_Complete</a> to *<a href="EA60.html#ed34">Parameter_Five</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb3b"></span>BB3B</td>
+<td class="instruction">LD ($ED34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb3e"></span>BB3E</td>
+<td class="instruction">LD HL,$0005</td>
+<td class="comment-1" rowspan="2">Write 0005 to *<a href="EA60.html#ec34">Parameter_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb41"></span>BB41</td>
+<td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb44"></span>BB44</td>
+<td class="instruction">LD HL,$0008</td>
+<td class="comment-1" rowspan="2">Write 0008 to *<a href="EA60.html#ec2c">Parameter_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb47"></span>BB47</td>
+<td class="instruction">LD ($EC2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb4a"></span>BB4A</td>
+<td class="instruction">LD HL,$E8D7</td>
+<td class="comment-1" rowspan="3">Call <a href="E8D7.html">Print_Message</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb4d"></span>BB4D</td>
+<td class="instruction">CALL <a href="F4A9.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb50"></span>BB50</td>
+<td class="instruction">LD ($EBFC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb53"></span>BB53</td>
+<td class="instruction">LD HL,$FF85</td>
+<td class="comment-1" rowspan="2">Write <a href="FF85.html">Message_Complete_Two</a> to *<a href="EA60.html#ed34">Parameter_Five</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb56"></span>BB56</td>
+<td class="instruction">LD ($ED34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb59"></span>BB59</td>
+<td class="instruction">LD HL,$000A</td>
+<td class="comment-1" rowspan="2">Write 000A to *<a href="EA60.html#ec34">Parameter_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb5c"></span>BB5C</td>
+<td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb5f"></span>BB5F</td>
+<td class="instruction">LD HL,$000D</td>
+<td class="comment-1" rowspan="2">Write 000D to *<a href="EA60.html#ec2c">Parameter_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb62"></span>BB62</td>
+<td class="instruction">LD ($EC2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb65"></span>BB65</td>
+<td class="instruction">LD HL,$E8D7</td>
+<td class="comment-1" rowspan="3">Call <a href="E8D7.html">Print_Message</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb68"></span>BB68</td>
+<td class="instruction">CALL <a href="F4A9.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb6b"></span>BB6B</td>
+<td class="instruction">LD ($EBFC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb6e"></span>BB6E</td>
+<td class="instruction">LD HL,$A88E</td>
+<td class="comment-1" rowspan="3">Call <a href="A88E.html">Wait_For_Key</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb71"></span>BB71</td>
+<td class="instruction">CALL <a href="F4A9.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb74"></span>BB74</td>
+<td class="instruction">LD ($EBFC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb77"></span>BB77</td>
+<td class="instruction">JP <a href="AFD9.html">New_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="AFD9.html">New_Game</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B91E.html">B91E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bb24">Map</a></td>
+<td class="next">
+Next: <a href="BB7A.html">BB7A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/47908.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 9191</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 9191. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 9191" />
+<meta property="og:description" content="Airwolf: Routine at 9191. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/9191.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/9191.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 9191",
+"name": "Airwolf: Routine at 9191",
+"description": "Airwolf: Routine at 9191. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/9191.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9191"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/9191.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="917C.html">917C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9191">Map</a></td>
+<td class="next">
+Next: <a href="91AF.html">91AF</a>
+</td>
+</tr>
+</table>
+<div class="description">9191: Previous Pixel Line</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="8E89.html">Update_Helicopter</a>.
+</div>
+<div class="paragraph">
+Moves a screen buffer address up one pixel line.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Screen buffer address</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">The address one pixel line above</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Previous_Pixel_Line</td>
+<td class="address-2"><span id="9191"></span>9191</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9192"></span>9192</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2 (the pixel line within the character).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9194"></span>9194</td>
+<td class="instruction">JR Z,<a href="9191.html#9198">Previous_Pixel_Line_Row</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9191.html#9198">Previous_Pixel_Line_Row</a> if this is the top pixel line of the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9196"></span>9196</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1">Move up one pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9197"></span>9197</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9198"></span>
+<div class="comments">
+<div class="paragraph">
+This is the top pixel line of a character, so go to the bottom line of the character above.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Previous_Pixel_Line_Row</td>
+<td class="address-2"><span id="9198"></span>9198</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">Fetch the high byte again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9199"></span>9199</td>
+<td class="instruction">OR %00000111</td>
+<td class="comment-1" rowspan="1">Set bits 0-2, the bottom pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919b"></span>919B</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1">Write it back to <span class="register">H</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919c"></span>919C</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919d"></span>919D</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7 (the row within the third).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919f"></span>919F</td>
+<td class="instruction">JR Z,<a href="9191.html#91a6">Previous_Pixel_Line_Third</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9191.html#91a6">Previous_Pixel_Line_Third</a> if this is the top row in the third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a1"></span>91A1</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Move up one character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a2"></span>91A2</td>
+<td class="instruction">SUB $20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a4"></span>91A4</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a5"></span>91A5</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91a6"></span>
+<div class="comments">
+<div class="paragraph">
+This is the top row in this third of the screen, so go to the bottom row of the previous third.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Previous_Pixel_Line_Third</td>
+<td class="address-2"><span id="91a6"></span>91A6</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Fetch the low byte again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a7"></span>91A7</td>
+<td class="instruction">OR %11100000</td>
+<td class="comment-1" rowspan="1">Set bits 5-7, the bottom row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a9"></span>91A9</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">Write it back to <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91aa"></span>91AA</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Move back to the previous third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ab"></span>91AB</td>
+<td class="instruction">SUB $08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ad"></span>91AD</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ae"></span>91AE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="917C.html">917C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9191">Map</a></td>
+<td class="next">
+Next: <a href="91AF.html">91AF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/37265.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

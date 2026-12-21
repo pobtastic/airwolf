@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Data at 37800</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Data at 37800. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Data at 37800" />
+<meta property="og:description" content="Airwolf: Data at 37800. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/37800.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/37800.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Data at 37800",
+"name": "Airwolf: Data at 37800",
+"description": "Airwolf: Data at 37800. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/37800.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 37800"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/37800.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37798.html">37798</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37800">Map</a></td>
+<td class="next">
+Next: <a href="38130.html">38130</a>
+</td>
+</tr>
+</table>
+<div class="description">37800: Graphics: Glow</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Five frames of attributes which <a href="49637.html">Room_Ten_Handler</a> pokes into the attribute buffer in room 10, to make a glow that grows and shrinks. Each frame is the number of rows followed by 13 attributes for each row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37800"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-1" src="../../images/udgs/glow-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-2" src="../../images/udgs/glow-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-3" src="../../images/udgs/glow-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-4" src="../../images/udgs/glow-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-5" src="../../images/udgs/glow-5.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Frame 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Glow</td>
+<td class="address-1"><span id="37800"></span>37800</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37801"></span>37801</td>
+<td class="instruction">DEFB 7,6,0,0,7,6,0,0,7,6,0,0,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37814"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37814"></span>37814</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37815"></span>37815</td>
+<td class="instruction">DEFB 7,6,0,56,63,62,0,0,7,6,0,0,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37828"></span>37828</td>
+<td class="instruction">DEFB 0,0,16,48,56,56,48,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37841"></span>37841</td>
+<td class="instruction">DEFB 0,0,0,16,48,48,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37854"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 3.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37854"></span>37854</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37855"></span>37855</td>
+<td class="instruction">DEFB 7,6,56,56,63,62,48,0,7,6,0,0,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37868"></span>37868</td>
+<td class="instruction">DEFB 0,16,48,56,48,56,16,16,16,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37881"></span>37881</td>
+<td class="instruction">DEFB 0,0,16,16,16,48,48,48,16,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37894"></span>37894</td>
+<td class="instruction">DEFB 0,0,0,16,48,16,48,16,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37907"></span>37907</td>
+<td class="instruction">DEFB 0,0,0,0,0,16,16,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37920"></span>37920</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37921"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 4.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37921"></span>37921</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37922"></span>37922</td>
+<td class="instruction">DEFB 7,22,48,56,63,62,56,56,55,22,22,0,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37935"></span>37935</td>
+<td class="instruction">DEFB 48,16,48,48,56,48,56,48,48,48,16,16,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37948"></span>37948</td>
+<td class="instruction">DEFB 16,48,16,48,56,56,48,16,48,48,16,16,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37961"></span>37961</td>
+<td class="instruction">DEFB 16,16,48,48,16,48,48,16,16,16,16,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37974"></span>37974</td>
+<td class="instruction">DEFB 0,16,16,16,48,16,48,48,16,48,16,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37987"></span>37987</td>
+<td class="instruction">DEFB 0,0,0,16,48,48,16,16,16,16,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38000"></span>38000</td>
+<td class="instruction">DEFB 0,0,0,0,16,16,48,16,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38013"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 5.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38013"></span>38013</td>
+<td class="instruction">DEFB 9</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38014"></span>38014</td>
+<td class="instruction">DEFB 7,22,56,56,63,62,56,56,63,54,48,16,7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38027"></span>38027</td>
+<td class="instruction">DEFB 16,16,48,56,48,56,56,48,56,48,16,48,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38040"></span>38040</td>
+<td class="instruction">DEFB 16,48,16,48,56,56,48,56,48,48,48,48,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38053"></span>38053</td>
+<td class="instruction">DEFB 16,16,48,48,48,48,56,48,48,48,16,48,16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38066"></span>38066</td>
+<td class="instruction">DEFB 0,16,48,16,48,48,16,16,48,16,48,16,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38079"></span>38079</td>
+<td class="instruction">DEFB 16,48,16,16,16,16,48,48,16,16,48,16,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38092"></span>38092</td>
+<td class="instruction">DEFB 0,16,48,16,48,48,16,48,16,48,16,16,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38105"></span>38105</td>
+<td class="instruction">DEFB 0,0,0,16,48,16,16,16,48,16,16,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38118"></span>38118</td>
+<td class="instruction">DEFB 0,0,0,0,16,16,0,16,16,16,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37798.html">37798</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37800">Map</a></td>
+<td class="next">
+Next: <a href="38130.html">38130</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/93A8.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

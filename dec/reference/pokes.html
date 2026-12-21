@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Pokes</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Pokes" />
+<meta property="og:description" content="Airwolf: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/reference/pokes.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/reference/pokes.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Pokes",
+"name": "Airwolf: Pokes",
+"description": "Airwolf: Pokes. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/reference/pokes.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Pokes"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/reference/pokes.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Pokes">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Pokes</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#infinite_lives">Infinite Lives</a></li>
+<li><a href="#infinite_bonus">Infinite Bonus</a></li>
+<li><a href="#immunity">Immunity</a></li>
+<li><a href="#floating_chopper">Floating Chopper</a></li>
+</ul>
+<div><span id="infinite_lives"></span></div>
+<div class="box box-1">
+<div class="box-title">Infinite Lives</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/45958.html#45981">45982</a>,0</div>
+</code>
+</div>
+<div class="paragraph">
+<a href="../asm/45958.html">Lose_Life</a> takes one away from <a href="../asm/59367.html">Lives</a> each time the helicopter crashes. This takes
+away 0 instead, so no lives are lost.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/45958.html#45981">45981</a></td>
+<td class="instruction">LD <span class="register">HL</span>,0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/45958.html#45981">45981</a></td>
+<td class="instruction">LD <span class="register">HL</span>,0000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="infinite_bonus"></span></div>
+<div class="box box-2">
+<div class="box-title">Infinite Bonus</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/44382.html#44664">44665</a>,0</div>
+</code>
+</div>
+<div class="paragraph">
+The main loop takes one away from the bonus every third time round, and the game
+ends when it runs out. This takes away 0 instead, so the bonus never goes
+down.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/44382.html#44664">44664</a></td>
+<td class="instruction">LD <span class="register">HL</span>,0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/44382.html#44664">44664</a></td>
+<td class="instruction">LD <span class="register">HL</span>,0000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="immunity"></span></div>
+<div class="box box-1">
+<div class="box-title">Immunity</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/44382.html#44546">44546</a>,195</div>
+</code>
+</div>
+<div class="paragraph">
+The main loop only skips the jump to <a href="../asm/45958.html">Lose_Life</a> when <a href="../asm/59301.html">Crash_Flag</a> is clear. This makes
+it always skip the jump, so crashing has no effect.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/44382.html#44546">44546</a></td>
+<td class="instruction">JP NC,<a href="../asm/44382.html#44552">44552</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/44382.html#44546">44546</a></td>
+<td class="instruction">JP <a href="../asm/44382.html#44552">44552</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="floating_chopper"></span></div>
+<div class="box box-2">
+<div class="box-title">Floating Chopper</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/57257.html#58316">58317</a>,0</div>
+</code>
+</div>
+<div class="paragraph">
+The helicopter sinks by one pixel line at a time when it isn't being flown left
+or right. This takes away 0 from *<a href="../asm/37376.html#37394">37394</a> instead, so it stays at the same
+height. It can still be flown up and down with the controls.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/57257.html#58316">58316</a></td>
+<td class="instruction">LD <span class="register">HL</span>,0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/57257.html#58316">58316</a></td>
+<td class="instruction">LD <span class="register">HL</span>,0000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../reference/pokes.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

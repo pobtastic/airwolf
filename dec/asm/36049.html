@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 36049</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 36049. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 36049" />
+<meta property="og:description" content="Airwolf: Routine at 36049. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/36049.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/36049.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 36049",
+"name": "Airwolf: Routine at 36049",
+"description": "Airwolf: Routine at 36049. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/36049.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 36049"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/36049.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36000.html">36000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36049">Map</a></td>
+<td class="next">
+Next: <a href="36273.html">36273</a>
+</td>
+</tr>
+</table>
+<div class="description">36049: Update Sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="36000.html">Update_Sprites</a>.
+</div>
+<div class="paragraph">
+Updates the sprite in the work area at <a href="37316.html">Sprite_Work</a>, according to its state at *<a href="37316.html#37335">Sprite_Work_State</a>: <table class="default">
+<tr>
+<th colspan="1" rowspan="1">State</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Not on screen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">On screen, so redraw it at its new position</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">Draw it for the first time</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">Remove it from the screen</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Sprite</td>
+<td class="address-2"><span id="36049"></span>36049</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="37343.html">Sprite_Single_Draw</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36051"></span>36051</td>
+<td class="instruction">LD (37343),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36054"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter has its own routine, which also checks for collisions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36054"></span>36054</td>
+<td class="instruction">LD A,(37314)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="36489.html">Update_Helicopter</a> if *<a href="37314.html">Sprite_Helicopter_Flag</a> shows that this is the helicopter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36057"></span>36057</td>
+<td class="instruction">CP 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36059"></span>36059</td>
+<td class="instruction">JP NZ,<a href="36489.html">Update_Helicopter</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36062"></span>
+<div class="comments">
+<div class="paragraph">
+State 0: the sprite isn't on the screen. If it has been given a graphic then change to state 2, so it is drawn straight away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36062"></span>36062</td>
+<td class="instruction">LD A,(37335)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="36049.html#36084">Update_Sprite_Test_Remove</a> if the state at *<a href="37316.html#37335">Sprite_Work_State</a> isn't 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36065"></span>36065</td>
+<td class="instruction">CP 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36067"></span>36067</td>
+<td class="instruction">JR NZ,<a href="36049.html#36084">Update_Sprite_Test_Remove</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36069"></span>36069</td>
+<td class="instruction">LD HL,(37329)</td>
+<td class="comment-1" rowspan="1">Fetch the graphic pointer from *<a href="37316.html#37329">Sprite_Work_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36072"></span>36072</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="4">Return if it is 65535, as there's nothing to show.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36073"></span>36073</td>
+<td class="instruction">AND L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36074"></span>36074</td>
+<td class="instruction">CP 255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36076"></span>36076</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36077"></span>36077</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="2">Write 2 to *<a href="37316.html#37335">Sprite_Work_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36079"></span>36079</td>
+<td class="instruction">LD (37335),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36082"></span>36082</td>
+<td class="instruction">JR <a href="36049.html#36142">Update_Sprite_Test_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36049.html#36142">Update_Sprite_Test_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36084"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite has a state other than 0, so find out which one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Sprite_Test_Remove</td>
+<td class="address-2"><span id="36084"></span>36084</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="2">Jump to <a href="36049.html#36142">Update_Sprite_Test_Draw</a> if the state isn't 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36086"></span>36086</td>
+<td class="instruction">JR NZ,<a href="36049.html#36142">Update_Sprite_Test_Draw</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36088"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the sprite from the screen. Sprites are drawn using XOR, so drawing the old frame again in the same place rubs it out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Sprite_Remove</td>
+<td class="address-2"><span id="36088"></span>36088</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="37343.html">Sprite_Single_Draw</a>, so only one copy is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36090"></span>36090</td>
+<td class="instruction">LD (37343),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36093"></span>36093</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="37316.html#37335">Sprite_Work_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36095"></span>36095</td>
+<td class="instruction">LD (37335),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36098"></span>
+<div class="comments">
+<div class="paragraph">
+Only the new frame is going to be drawn, so use the old graphic and the old position for it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36098"></span>36098</td>
+<td class="instruction">LD HL,(37336)</td>
+<td class="comment-1" rowspan="2">Copy the old graphic pointer from *<a href="37316.html#37336">Sprite_Work_Old_Graphic</a> to *<a href="37349.html">Sprite_New_Frame_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36101"></span>36101</td>
+<td class="instruction">LD (37349),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36104"></span>36104</td>
+<td class="instruction">LD HL,(37331)</td>
+<td class="comment-1" rowspan="2">Copy the old position from *<a href="37316.html#37331">Sprite_Work_Old_Position</a> to *<a href="37316.html#37333">Sprite_Work_New_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36107"></span>36107</td>
+<td class="instruction">LD (37333),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36110"></span>36110</td>
+<td class="instruction">CALL <a href="36273.html">Draw_Sprite_Pair</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36273.html">Draw_Sprite_Pair</a> to draw over the sprite, which removes it.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36113"></span>
+<div class="comments">
+<div class="paragraph">
+Put back the background colour. <a href="37178.html">Colour_Sprite</a> always uses the colour of the sprite, so swap the background colour in while it is called.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36113"></span>36113</td>
+<td class="instruction">LD A,(37338)</td>
+<td class="comment-1" rowspan="2">Keep a copy of the colour of the sprite from *<a href="37316.html#37338">Sprite_Work_Colour</a> in *<a href="37316.html#37340">Sprite_Work_Saved_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36116"></span>36116</td>
+<td class="instruction">LD (37340),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36119"></span>36119</td>
+<td class="instruction">LD A,(37339)</td>
+<td class="comment-1" rowspan="2">Copy the background colour from *<a href="37316.html#37339">Sprite_Work_Background</a> to *<a href="37316.html#37338">Sprite_Work_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36122"></span>36122</td>
+<td class="instruction">LD (37338),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36125"></span>36125</td>
+<td class="instruction">LD BC,(37333)</td>
+<td class="comment-1" rowspan="2">Call <a href="37143.html">Sprite_Attribute_Address</a> to find the attribute address of the sprite at *<a href="37316.html#37333">Sprite_Work_New_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36129"></span>36129</td>
+<td class="instruction">CALL <a href="37143.html">Sprite_Attribute_Address</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36132"></span>36132</td>
+<td class="instruction">CALL <a href="37178.html">Colour_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37178.html">Colour_Sprite</a> to colour the area with the background colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36135"></span>36135</td>
+<td class="instruction">LD A,(37340)</td>
+<td class="comment-1" rowspan="2">Restore the colour of the sprite from *<a href="37316.html#37340">Sprite_Work_Saved_Colour</a> to *<a href="37316.html#37338">Sprite_Work_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36138"></span>36138</td>
+<td class="instruction">LD (37338),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36141"></span>36141</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36142"></span>
+<div class="comments">
+<div class="paragraph">
+Both state 2 and state 1 arrive here, along with sprites which have only just been given a graphic.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Sprite_Test_Draw</td>
+<td class="address-2"><span id="36142"></span>36142</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="2">Jump to <a href="36049.html#36179">Update_Sprite_Move</a> if the state isn't 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36144"></span>36144</td>
+<td class="instruction">JR NZ,<a href="36049.html#36179">Update_Sprite_Move</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36146"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the sprite for the first time. There is no old frame to remove, so only one copy is drawn. Its colour isn't set until the next update.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Sprite_Draw</td>
+<td class="address-1"><span id="36146"></span>36146</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="3">Write 1 to *<a href="37316.html#37335">Sprite_Work_State</a> and *<a href="37343.html">Sprite_Single_Draw</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36148"></span>36148</td>
+<td class="instruction">LD (37335),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36151"></span>36151</td>
+<td class="instruction">LD (37343),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36154"></span>36154</td>
+<td class="instruction">LD HL,(37329)</td>
+<td class="comment-1" rowspan="3">Copy the graphic pointer from *<a href="37316.html#37329">Sprite_Work_Graphic</a> to *<a href="37349.html">Sprite_New_Frame_Pointer</a> and *<a href="37316.html#37321">Sprite_Work_Graphic_Copy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36157"></span>36157</td>
+<td class="instruction">LD (37349),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36160"></span>36160</td>
+<td class="instruction">LD (37321),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36163"></span>36163</td>
+<td class="instruction">CALL <a href="36273.html">Draw_Sprite_Pair</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36273.html">Draw_Sprite_Pair</a> to draw the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36166"></span>
+<div class="comments">
+<div class="paragraph">
+Remember what was drawn and where, so that it can be removed next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36166"></span>36166</td>
+<td class="instruction">LD HL,(37333)</td>
+<td class="comment-1" rowspan="2">Copy the new position from *<a href="37316.html#37333">Sprite_Work_New_Position</a> to *<a href="37316.html#37331">Sprite_Work_Old_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36169"></span>36169</td>
+<td class="instruction">LD (37331),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36172"></span>36172</td>
+<td class="instruction">LD HL,(37329)</td>
+<td class="comment-1" rowspan="2">Copy the graphic pointer from *<a href="37316.html#37329">Sprite_Work_Graphic</a> to *<a href="37316.html#37336">Sprite_Work_Old_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36175"></span>36175</td>
+<td class="instruction">LD (37336),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36178"></span>36178</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36179"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite is already on the screen, so move it to its new position. If it no longer has a graphic, remove it instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Sprite_Move</td>
+<td class="address-2"><span id="36179"></span>36179</td>
+<td class="instruction">LD HL,(37329)</td>
+<td class="comment-1" rowspan="1">Fetch the graphic pointer from *<a href="37316.html#37329">Sprite_Work_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36182"></span>36182</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="4">Jump to <a href="36049.html#36088">Update_Sprite_Remove</a> if it is 65535, to remove the sprite instead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36183"></span>36183</td>
+<td class="instruction">AND L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36184"></span>36184</td>
+<td class="instruction">CP 255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36186"></span>36186</td>
+<td class="instruction">JR Z,<a href="36049.html#36088">Update_Sprite_Remove</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36188"></span>
+<div class="comments">
+<div class="paragraph">
+Colour the old area with the background colour, swapping it in for the colour of the sprite as before. The address of the new area is worked out at the same time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36188"></span>36188</td>
+<td class="instruction">LD BC,(37331)</td>
+<td class="comment-1" rowspan="2">Call <a href="37143.html">Sprite_Attribute_Address</a> to find the attribute address of the old position at *<a href="37316.html#37331">Sprite_Work_Old_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36192"></span>36192</td>
+<td class="instruction">CALL <a href="37143.html">Sprite_Attribute_Address</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36195"></span>36195</td>
+<td class="instruction">LD A,(37338)</td>
+<td class="comment-1" rowspan="2">Keep a copy of the colour of the sprite from *<a href="37316.html#37338">Sprite_Work_Colour</a> in *<a href="37316.html#37340">Sprite_Work_Saved_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36198"></span>36198</td>
+<td class="instruction">LD (37340),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36201"></span>36201</td>
+<td class="instruction">LD A,(37339)</td>
+<td class="comment-1" rowspan="2">Copy the background colour from *<a href="37316.html#37339">Sprite_Work_Background</a> to *<a href="37316.html#37338">Sprite_Work_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36204"></span>36204</td>
+<td class="instruction">LD (37338),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36207"></span>36207</td>
+<td class="instruction">LD DE,(37331)</td>
+<td class="comment-1" rowspan="1">Fetch the old position from *<a href="37316.html#37331">Sprite_Work_Old_Position</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36211"></span>36211</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the attribute address and the old position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36212"></span>36212</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36213"></span>36213</td>
+<td class="instruction">LD BC,(37333)</td>
+<td class="comment-1" rowspan="2">Call <a href="37143.html">Sprite_Attribute_Address</a> to find the attribute address of the new position at *<a href="37316.html#37333">Sprite_Work_New_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36217"></span>36217</td>
+<td class="instruction">CALL <a href="37143.html">Sprite_Attribute_Address</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36220"></span>36220</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the old position into <span class="register">DE</span> and its attribute address into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36221"></span>36221</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36222"></span>36222</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the new attribute address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36223"></span>36223</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="2">Copy the old attribute address into <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36224"></span>36224</td>
+<td class="instruction">LD L,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36225"></span>36225</td>
+<td class="instruction">CALL <a href="37178.html">Colour_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37178.html">Colour_Sprite</a> to colour the old area with the background colour.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36228"></span>
+<div class="comments">
+<div class="paragraph">
+Now colour the new area with the real colour of the sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36228"></span>36228</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the new attribute address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36229"></span>36229</td>
+<td class="instruction">LD A,(37340)</td>
+<td class="comment-1" rowspan="2">Restore the colour of the sprite from *<a href="37316.html#37340">Sprite_Work_Saved_Colour</a> to *<a href="37316.html#37338">Sprite_Work_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36232"></span>36232</td>
+<td class="instruction">LD (37338),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36235"></span>36235</td>
+<td class="instruction">LD DE,(37333)</td>
+<td class="comment-1" rowspan="2">Call <a href="37178.html">Colour_Sprite</a> to colour the new area, at *<a href="37316.html#37333">Sprite_Work_New_Position</a>, with the colour of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36239"></span>36239</td>
+<td class="instruction">CALL <a href="37178.html">Colour_Sprite</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36242"></span>36242</td>
+<td class="instruction">LD HL,(37333)</td>
+<td class="comment-1" rowspan="1">Fetch the new position from *<a href="37316.html#37333">Sprite_Work_New_Position</a> into <span class="register">HL</span>, though it isn't used.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36245"></span>
+<div class="comments">
+<div class="paragraph">
+The colours are done, so swap the old frame for the new one. This time both frames are drawn, a byte of each at a time: the old one to rub it out, and the new one to show it in its new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36245"></span>36245</td>
+<td class="instruction">LD HL,(37336)</td>
+<td class="comment-1" rowspan="2">Copy the old graphic pointer from *<a href="37316.html#37336">Sprite_Work_Old_Graphic</a> to *<a href="37347.html">Sprite_Old_Frame_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36248"></span>36248</td>
+<td class="instruction">LD (37347),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36251"></span>36251</td>
+<td class="instruction">LD HL,(37329)</td>
+<td class="comment-1" rowspan="2">Copy the new graphic pointer from *<a href="37316.html#37329">Sprite_Work_Graphic</a> to *<a href="37349.html">Sprite_New_Frame_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36254"></span>36254</td>
+<td class="instruction">LD (37349),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36257"></span>36257</td>
+<td class="instruction">CALL <a href="36273.html">Draw_Sprite_Pair</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36273.html">Draw_Sprite_Pair</a> to remove the old sprite and draw the new one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36260"></span>
+<div class="comments">
+<div class="paragraph">
+Remember what was drawn and where, so that it can be removed next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36260"></span>36260</td>
+<td class="instruction">LD HL,(37333)</td>
+<td class="comment-1" rowspan="2">Copy the new position from *<a href="37316.html#37333">Sprite_Work_New_Position</a> to *<a href="37316.html#37331">Sprite_Work_Old_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36263"></span>36263</td>
+<td class="instruction">LD (37331),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36266"></span>36266</td>
+<td class="instruction">LD HL,(37329)</td>
+<td class="comment-1" rowspan="2">Copy the new graphic pointer from *<a href="37316.html#37329">Sprite_Work_Graphic</a> to *<a href="37316.html#37336">Sprite_Work_Old_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36269"></span>36269</td>
+<td class="instruction">LD (37336),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36272"></span>36272</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36000.html">36000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36049">Map</a></td>
+<td class="next">
+Next: <a href="36273.html">36273</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/8CD1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

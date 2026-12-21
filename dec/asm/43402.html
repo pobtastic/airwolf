@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 43402</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 43402. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 43402" />
+<meta property="og:description" content="Airwolf: Routine at 43402. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/43402.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/43402.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 43402",
+"name": "Airwolf: Routine at 43402",
+"description": "Airwolf: Routine at 43402. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/43402.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 43402"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/43402.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43330.html">43330</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43402">Map</a></td>
+<td class="next">
+Next: <a href="43469.html">43469</a>
+</td>
+</tr>
+</table>
+<div class="description">43402: Room Three Handler</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called every frame while the helicopter is in room 3. Every other time, draws another column of <a href="42780.html">Graphics_Moving_Wall</a>, three tiles high at rows 7, 8 and 9, one column further right than the last, from column 0 across to column 31. Then, after a long pause, it starts again from column 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Room_Three_Handler</td>
+<td class="address-2"><span id="43402"></span>43402</td>
+<td class="instruction">LD HL,42524</td>
+<td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> 256 bytes before <a href="42780.html">Graphics_Moving_Wall</a>, so a space prints it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43405"></span>43405</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43408"></span>43408</td>
+<td class="instruction">LD A,(65531)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43402.html#43420">Room_Three_Handler_Draw</a> if the delay at *<a href="65531.html">Room_Three_Delay</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43411"></span>43411</td>
+<td class="instruction">CP 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43413"></span>43413</td>
+<td class="instruction">JR Z,<a href="43402.html#43420">Room_Three_Handler_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43415"></span>43415</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the delay at *<a href="65531.html">Room_Three_Delay</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43416"></span>43416</td>
+<td class="instruction">LD (65531),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43419"></span>43419</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43420"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Room_Three_Handler_Draw</td>
+<td class="address-2"><span id="43420"></span>43420</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="65531.html">Room_Three_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43422"></span>43422</td>
+<td class="instruction">LD (65531),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43425"></span>43425</td>
+<td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 3 tiles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43427"></span>43427</td>
+<td class="instruction">LD A,77</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLUE (BRIGHT) to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23695.html">ATTR_T</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43429"></span>43429</td>
+<td class="instruction">LD (23695),A</td>
+</tr>
+<tr>
+<td class="asm-label">Room_Three_Handler_Loop</td>
+<td class="address-2"><span id="43432"></span>43432</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43433"></span>43433</td>
+<td class="instruction">LD A,22</td>
+<td class="comment-1" rowspan="7">Print AT 10-<span class="register">B</span>, *<a href="65530.html">Room_Three_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43435"></span>43435</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43436"></span>43436</td>
+<td class="instruction">LD A,10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43438"></span>43438</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43439"></span>43439</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43440"></span>43440</td>
+<td class="instruction">LD A,(65530)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43443"></span>43443</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43444"></span>43444</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="2">Print a space.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43446"></span>43446</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43447"></span>43447</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43448"></span>43448</td>
+<td class="instruction">DJNZ <a href="43402.html#43432">Room_Three_Handler_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="43402.html#43432">Room_Three_Handler_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43450"></span>43450</td>
+<td class="instruction">LD A,(65530)</td>
+<td class="comment-1" rowspan="2">Fetch the column from *<a href="65530.html">Room_Three_Column</a> and move right by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43453"></span>43453</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43454"></span>43454</td>
+<td class="instruction">CP 32</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43402.html#43465">Room_Three_Handler_Column</a> unless the last column has been drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43456"></span>43456</td>
+<td class="instruction">JR NZ,<a href="43402.html#43465">Room_Three_Handler_Column</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43458"></span>43458</td>
+<td class="instruction">LD A,150</td>
+<td class="comment-1" rowspan="2">Write 150 to *<a href="65531.html">Room_Three_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43460"></span>43460</td>
+<td class="instruction">LD (65531),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43463"></span>43463</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">Start again from column 0.</td>
+</tr>
+<tr>
+<td class="asm-label">Room_Three_Handler_Column</td>
+<td class="address-2"><span id="43465"></span>43465</td>
+<td class="instruction">LD (65530),A</td>
+<td class="comment-1" rowspan="1">Write the column to *<a href="65530.html">Room_Three_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43468"></span>43468</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43330.html">43330</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43402">Map</a></td>
+<td class="next">
+Next: <a href="43469.html">43469</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/A98A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

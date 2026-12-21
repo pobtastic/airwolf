@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at E5BD</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at E5BD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at E5BD" />
+<meta property="og:description" content="Airwolf: Routine at E5BD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/E5BD.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/E5BD.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at E5BD",
+"name": "Airwolf: Routine at E5BD",
+"description": "Airwolf: Routine at E5BD. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/E5BD.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E5BD"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/E5BD.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E4DC.html">E4DC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e5bd">Map</a></td>
+<td class="next">
+Next: <a href="E692.html">E692</a>
+</td>
+</tr>
+</table>
+<div class="description">E5BD: Climb Or Dive</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="DFA9.html">Move_Helicopter</a>.
+</div>
+<div class="paragraph">
+Moves the helicopter up or down by two pixel lines, keeping it below the top of the top row of rooms, and above the ground in room 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Climb_Or_Dive</td>
+<td class="address-2"><span id="e5bd"></span>E5BD</td>
+<td class="instruction">LD HL,$E7FE</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a href="E7FE.html">Hover_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c0"></span>E5C0</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c1"></span>E5C1</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c4"></span>E5C4</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c5"></span>E5C5</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c6"></span>E5C6</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c7"></span>E5C7</td>
+<td class="instruction">LD HL,$E7FA</td>
+<td class="comment-1" rowspan="9">Jump to <a href="E5BD.html#e5dd">Climb_Or_Dive_Climb</a> if *<a href="E7FA.html">Control_Vertical</a> is not equal to 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5ca"></span>E5CA</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5cb"></span>E5CB</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5cd"></span>E5CD</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5ce"></span>E5CE</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d1"></span>E5D1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d2"></span>E5D2</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d4"></span>E5D4</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d7"></span>E5D7</td>
+<td class="instruction">JP NC,<a href="E5BD.html#e5dd">Climb_Or_Dive_Climb</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5da"></span>E5DA</td>
+<td class="instruction">JP <a href="E5BD.html#e636">Climb_Or_Dive_Dive</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E5BD.html#e636">Climb_Or_Dive_Dive</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e5dd"></span>
+<div class="comments">
+<div class="paragraph">
+Go up. In rooms 01 to 04, which are the top row, there is a limit to how high the helicopter can go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Climb_Or_Dive_Climb</td>
+<td class="address-2"><span id="e5dd"></span>E5DD</td>
+<td class="instruction">LD HL,$E86A</td>
+<td class="comment-1" rowspan="9">Jump to <a href="E5BD.html#e606">Climb_Or_Dive_Climb_Move</a> if *<a href="E86A.html">Room_Copy</a> is greater than or equal to 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5e0"></span>E5E0</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5e1"></span>E5E1</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5e3"></span>E5E3</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5e4"></span>E5E4</td>
+<td class="instruction">LD HL,$0005</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5e7"></span>E5E7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5e8"></span>E5E8</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5ea"></span>E5EA</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5ed"></span>E5ED</td>
+<td class="instruction">JP NC,<a href="E5BD.html#e606">Climb_Or_Dive_Climb_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5f0"></span>E5F0</td>
+<td class="instruction">LD HL,$9212</td>
+<td class="comment-1" rowspan="9">Jump to <a href="E5BD.html#e606">Climb_Or_Dive_Climb_Move</a> if *<a href="9200.html#9212">9212</a> is less than or equal to 8D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5f3"></span>E5F3</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5f4"></span>E5F4</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5f6"></span>E5F6</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5f7"></span>E5F7</td>
+<td class="instruction">LD HL,$008D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5fa"></span>E5FA</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5fb"></span>E5FB</td>
+<td class="instruction">LD B,$3E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5fd"></span>E5FD</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e600"></span>E600</td>
+<td class="instruction">JP NC,<a href="E5BD.html#e606">Climb_Or_Dive_Climb_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e603"></span>E603</td>
+<td class="instruction">JP <a href="E5BD.html#e679">Climb_Or_Dive_Done</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E5BD.html#e679">Climb_Or_Dive_Done</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e606"></span>
+<div class="comments">
+<div class="paragraph">
+There is room above, so move up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Climb_Or_Dive_Climb_Move</td>
+<td class="address-2"><span id="e606"></span>E606</td>
+<td class="instruction">LD HL,$9212</td>
+<td class="comment-1" rowspan="16">Increase *<a href="9200.html#9212">9212</a> by 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e609"></span>E609</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e60a"></span>E60A</td>
+<td class="instruction">LD HL,$9212</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e60d"></span>E60D</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e60e"></span>E60E</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e610"></span>E610</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e611"></span>E611</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e612"></span>E612</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e613"></span>E613</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e616"></span>E616</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e617"></span>E617</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e618"></span>E618</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e619"></span>E619</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e61a"></span>E61A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e61b"></span>E61B</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e61c"></span>E61C</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e61d"></span>E61D</td>
+<td class="instruction">LD HL,$E7F9</td>
+<td class="comment-1" rowspan="9">Jump to <a href="E5BD.html#e633">Climb_Or_Dive_Climb_Hover</a> if *<a href="E7F9.html">Control_Horizontal</a> is greater than or equal to 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e620"></span>E620</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e621"></span>E621</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e623"></span>E623</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e624"></span>E624</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e627"></span>E627</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e628"></span>E628</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e62a"></span>E62A</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e62d"></span>E62D</td>
+<td class="instruction">JP NC,<a href="E5BD.html#e633">Climb_Or_Dive_Climb_Hover</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e630"></span>E630</td>
+<td class="instruction">JP <a href="DFA9.html#e020">Move_Helicopter_Horizontal</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e020">Move_Helicopter_Horizontal</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e633"></span>
+<div class="comments">
+<div class="paragraph">
+Neither left nor right is being pressed, so carry on by hovering.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Climb_Or_Dive_Climb_Hover</td>
+<td class="address-2"><span id="e633"></span>E633</td>
+<td class="instruction">JP <a href="DFA9.html#e2cf">Move_Helicopter_Hover</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e2cf">Move_Helicopter_Hover</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e636"></span>
+<div class="comments">
+<div class="paragraph">
+Go down. In room 01, there is a limit to how low the helicopter can go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Climb_Or_Dive_Dive</td>
+<td class="address-2"><span id="e636"></span>E636</td>
+<td class="instruction">LD HL,$E86A</td>
+<td class="comment-1" rowspan="9">Jump to <a href="E5BD.html#e65f">Climb_Or_Dive_Dive_Move</a> if *<a href="E86A.html">Room_Copy</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e639"></span>E639</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e63a"></span>E63A</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e63c"></span>E63C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e63d"></span>E63D</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e640"></span>E640</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e641"></span>E641</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e643"></span>E643</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e646"></span>E646</td>
+<td class="instruction">JP NC,<a href="E5BD.html#e65f">Climb_Or_Dive_Dive_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e649"></span>E649</td>
+<td class="instruction">LD HL,$9212</td>
+<td class="comment-1" rowspan="9">Jump to <a href="E5BD.html#e65f">Climb_Or_Dive_Dive_Move</a> if *<a href="9200.html#9212">9212</a> is greater than or equal to 41.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e64c"></span>E64C</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e64d"></span>E64D</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e64f"></span>E64F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e650"></span>E650</td>
+<td class="instruction">LD HL,$0041</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e653"></span>E653</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e654"></span>E654</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e656"></span>E656</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e659"></span>E659</td>
+<td class="instruction">JP NC,<a href="E5BD.html#e65f">Climb_Or_Dive_Dive_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e65c"></span>E65C</td>
+<td class="instruction">JP <a href="E5BD.html#e679">Climb_Or_Dive_Done</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E5BD.html#e679">Climb_Or_Dive_Done</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e65f"></span>
+<div class="comments">
+<div class="paragraph">
+There is room below, so move down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Climb_Or_Dive_Dive_Move</td>
+<td class="address-2"><span id="e65f"></span>E65F</td>
+<td class="instruction">LD HL,$9212</td>
+<td class="comment-1" rowspan="18">Decrease *<a href="9200.html#9212">9212</a> by 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e662"></span>E662</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e663"></span>E663</td>
+<td class="instruction">LD HL,$9212</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e666"></span>E666</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e667"></span>E667</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e669"></span>E669</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e66a"></span>E66A</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e66b"></span>E66B</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e66c"></span>E66C</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e66f"></span>E66F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e670"></span>E670</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e671"></span>E671</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e672"></span>E672</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e673"></span>E673</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e674"></span>E674</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e676"></span>E676</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e677"></span>E677</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e678"></span>E678</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Climb_Or_Dive_Done</td>
+<td class="address-2"><span id="e679"></span>E679</td>
+<td class="instruction">LD HL,$E7F9</td>
+<td class="comment-1" rowspan="9">Jump to <a href="E5BD.html#e68f">Climb_Or_Dive_Hover</a> if *<a href="E7F9.html">Control_Horizontal</a> is greater than or equal to 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e67c"></span>E67C</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e67d"></span>E67D</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e67f"></span>E67F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e680"></span>E680</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e683"></span>E683</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e684"></span>E684</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e686"></span>E686</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e689"></span>E689</td>
+<td class="instruction">JP NC,<a href="E5BD.html#e68f">Climb_Or_Dive_Hover</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e68c"></span>E68C</td>
+<td class="instruction">JP <a href="DFA9.html#e020">Move_Helicopter_Horizontal</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e020">Move_Helicopter_Horizontal</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e68f"></span>
+<div class="comments">
+<div class="paragraph">
+Neither left nor right is being pressed, so carry on by hovering.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Climb_Or_Dive_Hover</td>
+<td class="address-2"><span id="e68f"></span>E68F</td>
+<td class="instruction">JP <a href="DFA9.html#e2cf">Move_Helicopter_Hover</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e2cf">Move_Helicopter_Hover</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E4DC.html">E4DC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e5bd">Map</a></td>
+<td class="next">
+Next: <a href="E692.html">E692</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/58813.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

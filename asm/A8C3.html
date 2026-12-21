@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at A8C3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at A8C3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at A8C3" />
+<meta property="og:description" content="Airwolf: Routine at A8C3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/A8C3.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/A8C3.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at A8C3",
+"name": "Airwolf: Routine at A8C3",
+"description": "Airwolf: Routine at A8C3. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/A8C3.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A8C3"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/A8C3.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A8AA.html">A8AA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a8c3">Map</a></td>
+<td class="next">
+Next: <a href="A8EC.html">A8EC</a>
+</td>
+</tr>
+</table>
+<div class="description">A8C3: Close Barrier</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="D368.html">Set_Up_Room</a>.
+</div>
+<div class="paragraph">
+Changes six tiles in the data for <a href="7AF5.html">room 0A</a> to a solid INK:WHITE, PAPER:BLACK barrier.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Close_Barrier</td>
+<td class="address-2"><span id="a8c3"></span>A8C3</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="7">Write INK:WHITE, PAPER:BLACK to the attribute of each tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c5"></span>A8C5</td>
+<td class="instruction">LD ($7DD4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c8"></span>A8C8</td>
+<td class="instruction">LD ($7DD7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8cb"></span>A8CB</td>
+<td class="instruction">LD ($7DDA),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ce"></span>A8CE</td>
+<td class="instruction">LD ($7DDD),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d1"></span>A8D1</td>
+<td class="instruction">LD ($7DE0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d4"></span>A8D4</td>
+<td class="instruction">LD ($7DF8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d7"></span>A8D7</td>
+<td class="instruction">LD A,$20</td>
+<td class="comment-1" rowspan="7">Write 20 to the character of each tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d9"></span>A8D9</td>
+<td class="instruction">LD ($7DD5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8dc"></span>A8DC</td>
+<td class="instruction">LD ($7DD8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8df"></span>A8DF</td>
+<td class="instruction">LD ($7DDB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e2"></span>A8E2</td>
+<td class="instruction">LD ($7DDE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e5"></span>A8E5</td>
+<td class="instruction">LD ($7DE1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e8"></span>A8E8</td>
+<td class="instruction">LD ($7DF9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8eb"></span>A8EB</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A8AA.html">A8AA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a8c3">Map</a></td>
+<td class="next">
+Next: <a href="A8EC.html">A8EC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/43203.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

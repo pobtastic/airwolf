@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 8DB1</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 8DB1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 8DB1" />
+<meta property="og:description" content="Airwolf: Routine at 8DB1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/8DB1.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/8DB1.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 8DB1",
+"name": "Airwolf: Routine at 8DB1",
+"description": "Airwolf: Routine at 8DB1. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/8DB1.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8DB1"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/8DB1.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8CD1.html">8CD1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8db1">Map</a></td>
+<td class="next">
+Next: <a href="8E67.html">8E67</a>
+</td>
+</tr>
+</table>
+<div class="description">8DB1: Draw Sprite Pair</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="8CD1.html">Update_Sprite</a>.
+</div>
+<div class="paragraph">
+Draws the old frame of a sprite at its old position and the new frame at its new position, both using XOR, so the old one is removed. If *<a href="91DF.html">Sprite_Single_Draw</a> is 01 only the new frame is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Pair</td>
+<td class="address-2"><span id="8db1"></span>8DB1</td>
+<td class="instruction">LD HL,($91CD)</td>
+<td class="comment-1" rowspan="2">Copy the width and height from *<a href="91C4.html#91cd">Sprite_Work_Width</a> to the counters at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8db4"></span>8DB4</td>
+<td class="instruction">LD ($91CB),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8db7"></span>8DB7</td>
+<td class="instruction">LD BC,($91D3)</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/22AA.html">PIXEL_ADD</a> for the old position at *<a href="91C4.html#91d3">Sprite_Work_Old_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dbb"></span>8DBB</td>
+<td class="instruction">CALL $22AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dbe"></span>8DBE</td>
+<td class="instruction">LD ($91C4),HL</td>
+<td class="comment-1" rowspan="2">Write the screen address to *<a href="91C4.html">Sprite_Work</a> and the pixel offset to *<a href="91C4.html#91c6">Sprite_Work_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dc1"></span>8DC1</td>
+<td class="instruction">LD ($91C6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dc4"></span>8DC4</td>
+<td class="instruction">LD BC,($91D5)</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/22AA.html">PIXEL_ADD</a> for the new position at *<a href="91C4.html#91d5">Sprite_Work_New_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dc8"></span>8DC8</td>
+<td class="instruction">CALL $22AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dcb"></span>8DCB</td>
+<td class="instruction">LD ($91E7),HL</td>
+<td class="comment-1" rowspan="2">Write the screen address to *<a href="91E7.html">Sprite_New_Screen_Address</a> and the pixel offset to *<a href="91E9.html">Sprite_New_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dce"></span>8DCE</td>
+<td class="instruction">LD ($91E9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd1"></span>8DD1</td>
+<td class="instruction">JR <a href="8DB1.html#8de9">Draw_Sprite_Pair_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8DB1.html#8de9">Draw_Sprite_Pair_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8dd3"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="8E89.html">Update_Helicopter</a>.
+</div>
+<div class="paragraph">
+Build the collision masks for the pixel offset held at *<a href="91C4.html#91c6">Sprite_Work_Shift</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_Masks</td>
+<td class="address-2"><span id="8dd3"></span>8DD3</td>
+<td class="instruction">LD A,($91C6)</td>
+<td class="comment-1" rowspan="2">Fetch the pixel offset from *<a href="91C4.html#91c6">Sprite_Work_Shift</a> into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd6"></span>8DD6</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd7"></span>8DD7</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8DB1.html#8de1">Make_Masks_Store</a> if the pixel offset is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd9"></span>8DD9</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dda"></span>8DDA</td>
+<td class="instruction">JR Z,<a href="8DB1.html#8de1">Make_Masks_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label">Make_Masks_Loop</td>
+<td class="address-2"><span id="8ddc"></span>8DDC</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="2">Shift a set bit in from the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ddd"></span>8DDD</td>
+<td class="instruction">RR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ddf"></span>8DDF</td>
+<td class="instruction">DJNZ <a href="8DB1.html#8ddc">Make_Masks_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel offset by one and loop back to <a href="8DB1.html#8ddc">Make_Masks_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label">Make_Masks_Store</td>
+<td class="address-2"><span id="8de1"></span>8DE1</td>
+<td class="instruction">LD ($91EA),A</td>
+<td class="comment-1" rowspan="1">Write the mask to *<a href="91EA.html">Collision_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de4"></span>8DE4</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="2">Write the inverted mask to *<a href="91EB.html">Collision_Mask_Inverted</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de5"></span>8DE5</td>
+<td class="instruction">LD ($91EB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de8"></span>8DE8</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8de9"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one byte of each frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Pair_Loop</td>
+<td class="address-2"><span id="8de9"></span>8DE9</td>
+<td class="instruction">LD A,($91DF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8DB1.html#8e06">Draw_Sprite_Pair_New</a> if *<a href="91DF.html">Sprite_Single_Draw</a> is 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dec"></span>8DEC</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dee"></span>8DEE</td>
+<td class="instruction">JR Z,<a href="8DB1.html#8e06">Draw_Sprite_Pair_New</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df0"></span>8DF0</td>
+<td class="instruction">LD HL,($91E3)</td>
+<td class="comment-1" rowspan="3">Shift the next byte of the old frame at *<a href="91E3.html">Sprite_Old_Frame_Pointer</a> by the old pixel offset at *<a href="91C4.html#91c6">Sprite_Work_Shift</a>, using <a href="9109.html">Shift_Graphic_Byte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df3"></span>8DF3</td>
+<td class="instruction">LD A,($91C6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df6"></span>8DF6</td>
+<td class="instruction">CALL <a href="9109.html">Shift_Graphic_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df9"></span>8DF9</td>
+<td class="instruction">LD HL,($91C4)</td>
+<td class="comment-1" rowspan="8">Rub the old byte off the screen at *<a href="91C4.html">Sprite_Work</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dfc"></span>8DFC</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dfd"></span>8DFD</td>
+<td class="instruction">XOR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dfe"></span>8DFE</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dff"></span>8DFF</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e00"></span>8E00</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e01"></span>8E01</td>
+<td class="instruction">XOR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e02"></span>8E02</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e03"></span>8E03</td>
+<td class="instruction">LD ($91C4),HL</td>
+<td class="comment-1" rowspan="1">Move *<a href="91C4.html">Sprite_Work</a> on.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Pair_New</td>
+<td class="address-2"><span id="8e06"></span>8E06</td>
+<td class="instruction">LD HL,($91E5)</td>
+<td class="comment-1" rowspan="3">Shift the next byte of the new frame at *<a href="91E5.html">Sprite_New_Frame_Pointer</a> by the new pixel offset at *<a href="91E9.html">Sprite_New_Shift</a>, using <a href="9109.html">Shift_Graphic_Byte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e09"></span>8E09</td>
+<td class="instruction">LD A,($91E9)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e0c"></span>8E0C</td>
+<td class="instruction">CALL <a href="9109.html">Shift_Graphic_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e0f"></span>8E0F</td>
+<td class="instruction">LD HL,($91E7)</td>
+<td class="comment-1" rowspan="8">Draw the new byte on the screen at *<a href="91E7.html">Sprite_New_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e12"></span>8E12</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e13"></span>8E13</td>
+<td class="instruction">XOR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e14"></span>8E14</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e15"></span>8E15</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e16"></span>8E16</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e17"></span>8E17</td>
+<td class="instruction">XOR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e18"></span>8E18</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e19"></span>8E19</td>
+<td class="instruction">LD ($91E7),HL</td>
+<td class="comment-1" rowspan="1">Move *<a href="91E7.html">Sprite_New_Screen_Address</a> on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1c"></span>8E1C</td>
+<td class="instruction">LD HL,($91E3)</td>
+<td class="comment-1" rowspan="6">Move both graphic pointers, *<a href="91E3.html">Sprite_Old_Frame_Pointer</a> and *<a href="91E5.html">Sprite_New_Frame_Pointer</a>, on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1f"></span>8E1F</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e20"></span>8E20</td>
+<td class="instruction">LD ($91E3),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e23"></span>8E23</td>
+<td class="instruction">LD HL,($91E5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e26"></span>8E26</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e27"></span>8E27</td>
+<td class="instruction">LD ($91E5),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e2a"></span>8E2A</td>
+<td class="instruction">LD HL,$91CB</td>
+<td class="comment-1" rowspan="2">Decrease the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e2d"></span>8E2D</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e2e"></span>8E2E</td>
+<td class="instruction">JR Z,<a href="8DB1.html#8e32">Draw_Sprite_Pair_Row</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8DB1.html#8e32">Draw_Sprite_Pair_Row</a> if the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e30"></span>8E30</td>
+<td class="instruction">JR <a href="8DB1.html#8de9">Draw_Sprite_Pair_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8DB1.html#8de9">Draw_Sprite_Pair_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e32"></span>
+<div class="comments">
+<div class="paragraph">
+A row of both frames is finished, so move down to the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Pair_Row</td>
+<td class="address-2"><span id="8e32"></span>8E32</td>
+<td class="instruction">LD A,($91CD)</td>
+<td class="comment-1" rowspan="2">Reset the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> from the width at *<a href="91C4.html#91cd">Sprite_Work_Width</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e35"></span>8E35</td>
+<td class="instruction">LD ($91CB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e38"></span>8E38</td>
+<td class="instruction">LD HL,$91CC</td>
+<td class="comment-1" rowspan="2">Decrease the height counter at *<a href="91C4.html#91cc">Sprite_Work_Height_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e3b"></span>8E3B</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e3c"></span>8E3C</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if the sprite is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e3d"></span>8E3D</td>
+<td class="instruction">LD HL,($91C4)</td>
+<td class="comment-1" rowspan="5">Take the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> away from *<a href="91C4.html">Sprite_Work</a>, to move it back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e40"></span>8E40</td>
+<td class="instruction">LD DE,($91CB)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e44"></span>8E44</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e46"></span>8E46</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e48"></span>8E48</td>
+<td class="instruction">LD ($91C4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4b"></span>8E4B</td>
+<td class="instruction">LD HL,($91E7)</td>
+<td class="comment-1" rowspan="3">Move *<a href="91E7.html">Sprite_New_Screen_Address</a> back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4e"></span>8E4E</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e50"></span>8E50</td>
+<td class="instruction">LD ($91E7),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e53"></span>8E53</td>
+<td class="instruction">LD HL,($91C4)</td>
+<td class="comment-1" rowspan="3">Call <a href="8E67.html">Next_Pixel_Line</a> to move *<a href="91C4.html">Sprite_Work</a> down a pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e56"></span>8E56</td>
+<td class="instruction">CALL <a href="8E67.html">Next_Pixel_Line</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e59"></span>8E59</td>
+<td class="instruction">LD ($91C4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5c"></span>8E5C</td>
+<td class="instruction">LD HL,($91E7)</td>
+<td class="comment-1" rowspan="3">Call <a href="8E67.html">Next_Pixel_Line</a> to move *<a href="91E7.html">Sprite_New_Screen_Address</a> down a pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5f"></span>8E5F</td>
+<td class="instruction">CALL <a href="8E67.html">Next_Pixel_Line</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e62"></span>8E62</td>
+<td class="instruction">LD ($91E7),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e65"></span>8E65</td>
+<td class="instruction">JR <a href="8DB1.html#8de9">Draw_Sprite_Pair_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8DB1.html#8de9">Draw_Sprite_Pair_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8CD1.html">8CD1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8db1">Map</a></td>
+<td class="next">
+Next: <a href="8E67.html">8E67</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/36273.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

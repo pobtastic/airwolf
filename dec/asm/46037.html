@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 46037</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 46037. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 46037" />
+<meta property="og:description" content="Airwolf: Routine at 46037. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/46037.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/46037.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 46037",
+"name": "Airwolf: Routine at 46037",
+"description": "Airwolf: Routine at 46037. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/46037.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 46037"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/46037.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45958.html">45958</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46037">Map</a></td>
+<td class="next">
+Next: <a href="46312.html">46312</a>
+</td>
+</tr>
+</table>
+<div class="description">46037: Game Over</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="45958.html">Lose_Life</a>.
+</div>
+<div class="paragraph">
+Updates the high score, then shows it on an empty screen below the message at <a href="65353.html">Message_High_Score</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Over</td>
+<td class="address-2"><span id="46037"></span>46037</td>
+<td class="instruction">LD HL,42925</td>
+<td class="comment-1" rowspan="3">Call <a href="42925.html">Clear_Playing_Area</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46040"></span>46040</td>
+<td class="instruction">CALL <a href="62633.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46043"></span>46043</td>
+<td class="instruction">LD (60412),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46046"></span>46046</td>
+<td class="instruction">LD HL,59382</td>
+<td class="comment-1" rowspan="6">Write 7 to *<a href="59382.html">Message_Colours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46049"></span>46049</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46050"></span>46050</td>
+<td class="instruction">LD HL,7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46053"></span>46053</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46054"></span>46054</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46055"></span>46055</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46056"></span>46056</td>
+<td class="instruction">LD HL,59383</td>
+<td class="comment-1" rowspan="6">Write 6 to *<a href="59382.html#59383">59383</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46059"></span>46059</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46060"></span>46060</td>
+<td class="instruction">LD HL,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46063"></span>46063</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46064"></span>46064</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46065"></span>46065</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46066"></span>46066</td>
+<td class="instruction">LD HL,2</td>
+<td class="comment-1" rowspan="2">Write 0002 to *<a href="60000.html#60468">Parameter_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46069"></span>46069</td>
+<td class="instruction">LD (60468),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46072"></span>46072</td>
+<td class="instruction">LD HL,12</td>
+<td class="comment-1" rowspan="2">Write 0012 to *<a href="60000.html#60460">Parameter_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46075"></span>46075</td>
+<td class="instruction">LD (60460),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46078"></span>46078</td>
+<td class="instruction">LD HL,65353</td>
+<td class="comment-1" rowspan="2">Write <a href="65353.html">Message_High_Score</a> to *<a href="60000.html#60724">Parameter_Five</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46081"></span>46081</td>
+<td class="instruction">LD (60724),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46084"></span>46084</td>
+<td class="instruction">LD HL,59607</td>
+<td class="comment-1" rowspan="3">Call <a href="59607.html">Print_Message</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46087"></span>46087</td>
+<td class="instruction">CALL <a href="62633.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46090"></span>46090</td>
+<td class="instruction">LD (60412),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46093"></span>
+<div class="comments">
+<div class="paragraph">
+Update the high score at <a href="65527.html">High_Score</a> if the score beats it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46093"></span>46093</td>
+<td class="instruction">LD HL,23680</td>
+<td class="comment-1" rowspan="18">Write the word at <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23680.html">PR_CC</a> to *<a href="60000.html#60820">Score_Copy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46096"></span>46096</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46097"></span>46097</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46099"></span>46099</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46100"></span>46100</td>
+<td class="instruction">LD HL,23681</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46103"></span>46103</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46104"></span>46104</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46106"></span>46106</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46107"></span>46107</td>
+<td class="instruction">LD HL,256</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46110"></span>46110</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46111"></span>46111</td>
+<td class="instruction">CALL <a href="61279.html">Multiply_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46114"></span>46114</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46115"></span>46115</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46116"></span>46116</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46117"></span>46117</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46118"></span>46118</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46119"></span>46119</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46120"></span>46120</td>
+<td class="instruction">LD (60820),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46123"></span>46123</td>
+<td class="instruction">LD HL,65527</td>
+<td class="comment-1" rowspan="18">Write the word at <a href="65527.html">High_Score</a> to *<a href="60000.html#60596">High_Score_Copy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46126"></span>46126</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46127"></span>46127</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46129"></span>46129</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46130"></span>46130</td>
+<td class="instruction">LD HL,65528</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46133"></span>46133</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46134"></span>46134</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46136"></span>46136</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46137"></span>46137</td>
+<td class="instruction">LD HL,256</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46140"></span>46140</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46141"></span>46141</td>
+<td class="instruction">CALL <a href="61279.html">Multiply_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46144"></span>46144</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46145"></span>46145</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46146"></span>46146</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46147"></span>46147</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46148"></span>46148</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46149"></span>46149</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46150"></span>46150</td>
+<td class="instruction">LD (60596),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46153"></span>46153</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="6">Set INK to GREEN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46155"></span>46155</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46156"></span>46156</td>
+<td class="instruction">LD HL,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46159"></span>46159</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46160"></span>46160</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46161"></span>46161</td>
+<td class="instruction">CALL 7341</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46164"></span>46164</td>
+<td class="instruction">LD HL,13</td>
+<td class="comment-1" rowspan="2">Write 0013 to *<a href="60000.html#60716">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46167"></span>46167</td>
+<td class="instruction">LD (60716),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46170"></span>46170</td>
+<td class="instruction">LD HL,5</td>
+<td class="comment-1" rowspan="2">Write 0005 to *<a href="60000.html#60724">Parameter_Five</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46173"></span>46173</td>
+<td class="instruction">LD (60724),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46176"></span>46176</td>
+<td class="instruction">LD HL,(60820)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="46037.html#46198">Game_Over_High_Score</a> if *<a href="60000.html#60820">Score_Copy</a> is less than or equal to *<a href="60000.html#60596">High_Score_Copy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46179"></span>46179</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46180"></span>46180</td>
+<td class="instruction">LD HL,(60596)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46183"></span>46183</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46184"></span>46184</td>
+<td class="instruction">LD B,62</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46186"></span>46186</td>
+<td class="instruction">CALL <a href="61953.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46189"></span>46189</td>
+<td class="instruction">JP NC,<a href="46037.html#46198">Game_Over_High_Score</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46192"></span>46192</td>
+<td class="instruction">LD HL,(60820)</td>
+<td class="comment-1" rowspan="2">Write *<a href="60000.html#60820">Score_Copy</a> to *<a href="60000.html#60596">High_Score_Copy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46195"></span>46195</td>
+<td class="instruction">LD (60596),HL</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Over_High_Score</td>
+<td class="address-2"><span id="46198"></span>46198</td>
+<td class="instruction">LD HL,23608</td>
+<td class="comment-1" rowspan="26">Write *<a href="60000.html#60596">High_Score_Copy</a> minus (256 multiplied by the high byte of *<a href="60000.html#60596">High_Score_Copy</a>) to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23608.html">RASP</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46201"></span>46201</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46202"></span>46202</td>
+<td class="instruction">LD HL,(60596)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46205"></span>46205</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46206"></span>46206</td>
+<td class="instruction">LD HL,256</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46209"></span>46209</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46210"></span>46210</td>
+<td class="instruction">LD HL,(60596)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46213"></span>46213</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46214"></span>46214</td>
+<td class="instruction">LD HL,256</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46217"></span>46217</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46218"></span>46218</td>
+<td class="instruction">CALL <a href="61299.html">Divide_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46221"></span>46221</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46222"></span>46222</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46223"></span>46223</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46224"></span>46224</td>
+<td class="instruction">CALL <a href="61279.html">Multiply_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46227"></span>46227</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46228"></span>46228</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46229"></span>46229</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46230"></span>46230</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46231"></span>46231</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46232"></span>46232</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46233"></span>46233</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46234"></span>46234</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46236"></span>46236</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46237"></span>46237</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46238"></span>46238</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46239"></span>46239</td>
+<td class="instruction">LD HL,23609</td>
+<td class="comment-1" rowspan="12">Write the high byte of *<a href="60000.html#60596">High_Score_Copy</a> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23609.html">PIP</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46242"></span>46242</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46243"></span>46243</td>
+<td class="instruction">LD HL,(60596)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46246"></span>46246</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46247"></span>46247</td>
+<td class="instruction">LD HL,256</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46250"></span>46250</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46251"></span>46251</td>
+<td class="instruction">CALL <a href="61299.html">Divide_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46254"></span>46254</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46255"></span>46255</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46256"></span>46256</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46257"></span>46257</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46258"></span>46258</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46259"></span>46259</td>
+<td class="instruction">LD HL,65527</td>
+<td class="comment-1" rowspan="8">Write *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23608.html">RASP</a> to *<a href="65527.html">High_Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46262"></span>46262</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46263"></span>46263</td>
+<td class="instruction">LD HL,23608</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46266"></span>46266</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46267"></span>46267</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46269"></span>46269</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46270"></span>46270</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46271"></span>46271</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46272"></span>46272</td>
+<td class="instruction">LD HL,65528</td>
+<td class="comment-1" rowspan="8">Write *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23609.html">PIP</a> to *<a href="65527.html">65528</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46275"></span>46275</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46276"></span>46276</td>
+<td class="instruction">LD HL,23609</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46279"></span>46279</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46280"></span>46280</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46282"></span>46282</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46283"></span>46283</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46284"></span>46284</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46285"></span>46285</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="2">Write 0000 to *<a href="60000.html#60460">Parameter_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46288"></span>46288</td>
+<td class="instruction">LD (60460),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46291"></span>46291</td>
+<td class="instruction">LD HL,37457</td>
+<td class="comment-1" rowspan="3">Call <a href="37457.html">Add_To_Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46294"></span>46294</td>
+<td class="instruction">CALL <a href="62633.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46297"></span>46297</td>
+<td class="instruction">LD (60412),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46300"></span>46300</td>
+<td class="instruction">LD HL,43150</td>
+<td class="comment-1" rowspan="3">Call <a href="43150.html">Wait_For_Key</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46303"></span>46303</td>
+<td class="instruction">CALL <a href="62633.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46306"></span>46306</td>
+<td class="instruction">LD (60412),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46309"></span>46309</td>
+<td class="instruction">JP <a href="45017.html">New_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45017.html">New_Game</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45958.html">45958</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46037">Map</a></td>
+<td class="next">
+Next: <a href="46312.html">46312</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/B3D5.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

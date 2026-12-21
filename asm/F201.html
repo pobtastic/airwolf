@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at F201</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at F201. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at F201" />
+<meta property="og:description" content="Airwolf: Routine at F201. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/F201.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/F201.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at F201",
+"name": "Airwolf: Routine at F201",
+"description": "Airwolf: Routine at F201. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/F201.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F201"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/F201.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F06E.html">F06E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f201">Map</a></td>
+<td class="next">
+Next: <a href="F21D.html">F21D</a>
+</td>
+</tr>
+</table>
+<div class="description">F201: Compare Numbers</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="8B03.html">Room_Fourteen_Handler</a>, <a href="9251.html">Add_To_Score</a>, <a href="AD5E.html">Main_Loop</a>, <a href="AFD9.html">New_Game</a>, <a href="B386.html">Lose_Life</a>, <a href="B3D5.html">Game_Over</a>, <a href="B4E8.html">Hit_Target</a>, <a href="B5D3.html">Change_Room</a>, <a href="B6E7.html">Set_Room_Handlers</a>, <a href="B8C4.html">Pick_Up_Scientist</a>, <a href="B91E.html">Land_At_Base</a>, <a href="BB91.html">Change_Room_Walls</a>, <a href="C0AA.html">Draw_Control_Panel</a>, <a href="C1E5.html">Room_Ten_Handler</a>, <a href="C514.html">Show_Glow_Frame</a>, <a href="C607.html">Clear_Glow</a>, <a href="C685.html">Print_Glow_Diagonal</a>, <a href="C6F9.html">Fire_Gun</a>, <a href="CADB.html">Draw_Gun</a>, <a href="CCB7.html">Room_Sixteen_Handler</a>, <a href="CF8C.html">Sweep_Rising_Beam</a>, <a href="D17B.html">Sweep_Falling_Beam</a>, <a href="D59F.html">Destroy_Target</a>, <a href="D6A3.html">Flash_Vertical_Beam</a>, <a href="D755.html">Draw_Vertical_Beam</a>, <a href="D7CF.html">Flash_Horizontal_Beam</a>, <a href="D881.html">Draw_Horizontal_Beam</a>, <a href="D905.html">Flash_Lights</a>, <a href="DA13.html">Move_Missiles</a>, <a href="DFA9.html">Move_Helicopter</a>, <a href="E4DC.html">Turn_Helicopter</a>, <a href="E5BD.html">Climb_Or_Dive</a> and <a href="E8D7.html">Print_Message</a>.
+</div>
+<div class="paragraph">
+Compares two numbers.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">The comparison (3C for "&lt;", 3D for "=" or 3E for "&gt;")</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Second number</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">First number</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if the comparison is true</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Compare_Numbers</td>
+<td class="address-2"><span id="f201"></span>F201</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F201.html#f210">Compare_Numbers_Equal</a> if the comparison is "=".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f202"></span>F202</td>
+<td class="instruction">CP $3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f204"></span>F204</td>
+<td class="instruction">JR Z,<a href="F201.html#f210">Compare_Numbers_Equal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f206"></span>F206</td>
+<td class="instruction">CP $3C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F201.html#f216">Compare_Numbers_Less</a> if the comparison is "&lt;".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f208"></span>F208</td>
+<td class="instruction">JR Z,<a href="F201.html#f216">Compare_Numbers_Less</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f20a"></span>F20A</td>
+<td class="instruction">CP $3E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F201.html#f217">Compare_Numbers_Greater</a> if the comparison is "&gt;".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f20c"></span>F20C</td>
+<td class="instruction">JR Z,<a href="F201.html#f217">Compare_Numbers_Greater</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f20e"></span>F20E</td>
+<td class="instruction">RST $08</td>
+<td class="comment-1" rowspan="2">Report "Nonsense in BASIC" using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0008.html">ERROR_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f20f"></span>F20F</td>
+<td class="instruction">DEC BC</td>
+</tr>
+<tr>
+<td class="asm-label">Compare_Numbers_Equal</td>
+<td class="address-2"><span id="f210"></span>F210</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="3">Return with the carry flag set if the numbers are equal.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f212"></span>F212</td>
+<td class="instruction">SCF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f213"></span>F213</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f214"></span>F214</td>
+<td class="instruction">CCF</td>
+<td class="comment-1" rowspan="2">Otherwise return with the carry flag reset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f215"></span>F215</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f216"></span>
+<div class="comments">
+<div class="paragraph">
+This is the same as "&gt;" with the numbers the other way round.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Compare_Numbers_Less</td>
+<td class="address-2"><span id="f216"></span>F216</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Switch the numbers over.</td>
+</tr>
+<tr>
+<td class="asm-label">Compare_Numbers_Greater</td>
+<td class="address-2"><span id="f217"></span>F217</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="3">Return with the carry flag set if the first number is bigger.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f219"></span>F219</td>
+<td class="instruction">SCF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f21a"></span>F21A</td>
+<td class="instruction">RET M</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f21b"></span>F21B</td>
+<td class="instruction">CCF</td>
+<td class="comment-1" rowspan="2">Otherwise return with the carry flag reset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f21c"></span>F21C</td>
+<td class="instruction">RET</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F06E.html">F06E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f201">Map</a></td>
+<td class="next">
+Next: <a href="F21D.html">F21D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/61953.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

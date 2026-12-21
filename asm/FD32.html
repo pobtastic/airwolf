@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Data at FD32</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Data at FD32. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Data at FD32" />
+<meta property="og:description" content="Airwolf: Data at FD32. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/FD32.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/FD32.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Data at FD32",
+"name": "Airwolf: Data at FD32",
+"description": "Airwolf: Data at FD32. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/FD32.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at FD32"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/FD32.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FA32.html">FA32</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#fd32">Map</a></td>
+<td class="next">
+Next: <a href="FE3A.html">FE3A</a>
+</td>
+</tr>
+</table>
+<div class="description">FD32: Graphics: Title Characters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Characters 21 to 41 of the second set used by <a href="E8D7.html">Print_Message</a>, with *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a> pointing 0108 bytes before them, for message codes 60 to 80. Character 44 of the same set is at <a href="FE4A.html">Graphics_Solid_Block</a>, after the two frames of <a href="FE3A.html">Graphics_Missile</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Title_Characters</td>
+<td class="address-1"><span id="fd32"></span>FD32</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$FF,$7C,$7C,$7C</td>
+<td class="comment-1" rowspan="1">21: <img alt="udg64818_56x4" src="../images/udgs/udg64818_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd3a"></span>FD3A</td>
+<td class="instruction">DEFB $FC,$FE,$FE,$FF,$FF,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">22: <img alt="udg64826_56x4" src="../images/udgs/udg64826_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd42"></span>FD42</td>
+<td class="instruction">DEFB $00,$FC,$FE,$FE,$FF,$FF,$80,$80</td>
+<td class="comment-1" rowspan="1">23: <img alt="udg64834_56x4" src="../images/udgs/udg64834_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd4a"></span>FD4A</td>
+<td class="instruction">DEFB $80,$C0,$C0,$C0,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">24: <img alt="udg64842_56x4" src="../images/udgs/udg64842_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd52"></span>FD52</td>
+<td class="instruction">DEFB $0F,$06,$06,$06,$06,$06,$00,$00</td>
+<td class="comment-1" rowspan="1">25: <img alt="udg64850_56x4" src="../images/udgs/udg64850_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd5a"></span>FD5A</td>
+<td class="instruction">DEFB $ED,$6D,$7D,$6D,$6D,$6D,$00,$00</td>
+<td class="comment-1" rowspan="1">26: <img alt="udg64858_56x4" src="../images/udgs/udg64858_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd62"></span>FD62</td>
+<td class="instruction">DEFB $E0,$80,$E0,$80,$80,$E0,$00,$00</td>
+<td class="comment-1" rowspan="1">27: <img alt="udg64866_56x4" src="../images/udgs/udg64866_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd6a"></span>FD6A</td>
+<td class="instruction">DEFB $FB,$DB,$DB,$DB,$DB,$FB,$00,$00</td>
+<td class="comment-1" rowspan="1">28: <img alt="udg64874_56x4" src="../images/udgs/udg64874_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd72"></span>FD72</td>
+<td class="instruction">DEFB $DE,$18,$18,$DE,$18,$18,$00,$00</td>
+<td class="comment-1" rowspan="1">29: <img alt="udg64882_56x4" src="../images/udgs/udg64882_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd7a"></span>FD7A</td>
+<td class="instruction">DEFB $F7,$66,$66,$66,$66,$F7,$00,$00</td>
+<td class="comment-1" rowspan="1">2A: <img alt="udg64890_56x4" src="../images/udgs/udg64890_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd82"></span>FD82</td>
+<td class="instruction">DEFB $BD,$19,$19,$19,$19,$BD,$00,$00</td>
+<td class="comment-1" rowspan="1">2B: <img alt="udg64898_56x4" src="../images/udgs/udg64898_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd8a"></span>FD8A</td>
+<td class="instruction">DEFB $F6,$B6,$B6,$F6,$B6,$B7,$00,$00</td>
+<td class="comment-1" rowspan="1">2C: <img alt="udg64906_56x4" src="../images/udgs/udg64906_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd92"></span>FD92</td>
+<td class="instruction">DEFB $66,$66,$7E,$18,$18,$98,$00,$00</td>
+<td class="comment-1" rowspan="1">2D: <img alt="udg64914_56x4" src="../images/udgs/udg64914_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd9a"></span>FD9A</td>
+<td class="instruction">DEFB $C7,$C3,$C3,$C3,$C3,$F7,$00,$00</td>
+<td class="comment-1" rowspan="1">2E: <img alt="udg64922_56x4" src="../images/udgs/udg64922_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda2"></span>FDA2</td>
+<td class="instruction">DEFB $BD,$31,$31,$31,$31,$BD,$00,$00</td>
+<td class="comment-1" rowspan="1">2F: <img alt="udg64930_56x4" src="../images/udgs/udg64930_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdaa"></span>FDAA</td>
+<td class="instruction">DEFB $EF,$8D,$ED,$8D,$8D,$ED,$00,$00</td>
+<td class="comment-1" rowspan="1">30: <img alt="udg64938_56x4" src="../images/udgs/udg64938_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdb2"></span>FDB2</td>
+<td class="instruction">DEFB $BD,$B1,$BD,$8D,$8D,$BD,$00,$00</td>
+<td class="comment-1" rowspan="1">31: <img alt="udg64946_56x4" src="../images/udgs/udg64946_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdba"></span>FDBA</td>
+<td class="instruction">DEFB $EF,$8D,$ED,$8D,$8D,$EF,$00,$00</td>
+<td class="comment-1" rowspan="1">32: <img alt="udg64954_56x4" src="../images/udgs/udg64954_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdc2"></span>FDC2</td>
+<td class="instruction">DEFB $00,$80,$80,$80,$80,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">33: <img alt="udg64962_56x4" src="../images/udgs/udg64962_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdca"></span>FDCA</td>
+<td class="instruction">DEFB $C6,$EE,$EE,$EE,$EE,$FE,$FE,$FE</td>
+<td class="comment-1" rowspan="1">34: <img alt="udg64970_56x4" src="../images/udgs/udg64970_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdd2"></span>FDD2</td>
+<td class="instruction">DEFB $FE,$EE,$EE,$EE,$EE,$EE,$EE,$C6</td>
+<td class="comment-1" rowspan="1">35: <img alt="udg64978_56x4" src="../images/udgs/udg64978_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdda"></span>FDDA</td>
+<td class="instruction">DEFB $FE,$FE,$FE,$FE,$BA,$38,$38,$38</td>
+<td class="comment-1" rowspan="1">36: <img alt="udg64986_56x4" src="../images/udgs/udg64986_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fde2"></span>FDE2</td>
+<td class="instruction">DEFB $38,$38,$38,$BA,$FE,$FE,$FE,$FE</td>
+<td class="comment-1" rowspan="1">37: <img alt="udg64994_56x4" src="../images/udgs/udg64994_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdea"></span>FDEA</td>
+<td class="instruction">DEFB $7C,$7E,$FE,$E2,$E0,$E0,$E0,$E0</td>
+<td class="comment-1" rowspan="1">38: <img alt="udg65002_56x4" src="../images/udgs/udg65002_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdf2"></span>FDF2</td>
+<td class="instruction">DEFB $E0,$E0,$E0,$E2,$FE,$FE,$7E,$7C</td>
+<td class="comment-1" rowspan="1">39: <img alt="udg65010_56x4" src="../images/udgs/udg65010_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdfa"></span>FDFA</td>
+<td class="instruction">DEFB $78,$FC,$FC,$FE,$EE,$EE,$EE,$EE</td>
+<td class="comment-1" rowspan="1">3A: <img alt="udg65018_56x4" src="../images/udgs/udg65018_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe02"></span>FE02</td>
+<td class="instruction">DEFB $EE,$EE,$EE,$EE,$EE,$EE,$EE,$C6</td>
+<td class="comment-1" rowspan="1">3B: <img alt="udg65026_56x4" src="../images/udgs/udg65026_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe0a"></span>FE0A</td>
+<td class="instruction">DEFB $7C,$7E,$FE,$E2,$E0,$E0,$E0,$E0</td>
+<td class="comment-1" rowspan="1">3C: <img alt="udg65034_56x4" src="../images/udgs/udg65034_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe12"></span>FE12</td>
+<td class="instruction">DEFB $EE,$EE,$EE,$E6,$FE,$FE,$7E,$7C</td>
+<td class="comment-1" rowspan="1">3D: <img alt="udg65042_56x4" src="../images/udgs/udg65042_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe1a"></span>FE1A</td>
+<td class="instruction">DEFB $C6,$EE,$EE,$EE,$EE,$EE,$EE,$EE</td>
+<td class="comment-1" rowspan="1">3E: <img alt="udg65050_56x4" src="../images/udgs/udg65050_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe22"></span>FE22</td>
+<td class="instruction">DEFB $EE,$EE,$EE,$EE,$EE,$EE,$7C,$7C</td>
+<td class="comment-1" rowspan="1">3F: <img alt="udg65058_56x4" src="../images/udgs/udg65058_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe2a"></span>FE2A</td>
+<td class="instruction">DEFB $C0,$E0,$E0,$E0,$E0,$E0,$E0,$E0</td>
+<td class="comment-1" rowspan="1">40: <img alt="udg65066_56x4" src="../images/udgs/udg65066_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe32"></span>FE32</td>
+<td class="instruction">DEFB $E0,$E0,$E0,$FC,$FE,$FE,$FE,$E6</td>
+<td class="comment-1" rowspan="1">41: <img alt="udg65074_56x4" src="../images/udgs/udg65074_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FA32.html">FA32</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#fd32">Map</a></td>
+<td class="next">
+Next: <a href="FE3A.html">FE3A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/64818.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

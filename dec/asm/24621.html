@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 24621</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 24621. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 24621" />
+<meta property="og:description" content="Airwolf: Routine at 24621. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/24621.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/24621.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 24621",
+"name": "Airwolf: Routine at 24621",
+"description": "Airwolf: Routine at 24621. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/24621.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 24621"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/24621.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24009.html">24009</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#24621">Map</a></td>
+<td class="next">
+Next: <a href="24884.html">24884</a>
+</td>
+</tr>
+</table>
+<div class="description">24621: Decode Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="24000.html">Draw_Room</a> and <a href="24009.html">Scroll_Room</a>.
+</div>
+<div class="paragraph">
+Decodes the room numbered at *<a href="59401.html">Room</a> into the buffer at <a href="60000.html">Room_Buffer</a>, and also prints it if *<a href="24884.html">Room_Draw_Flag</a> is 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24621"></span>
+<div class="comments">
+<div class="paragraph">
+Each room is a run-length list of three-byte entries: attribute, tile and count. The tiles are printed first, then the list is read again for the attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room</td>
+<td class="address-2"><span id="24621"></span>24621</td>
+<td class="instruction">LD HL,60000</td>
+<td class="comment-1" rowspan="2">Point *<a href="24885.html">Room_Buffer_Pointer</a> at the start of the buffer (<a href="60000.html">Room_Buffer</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24624"></span>24624</td>
+<td class="instruction">LD (24885),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24627"></span>
+<div class="comments">
+<div class="paragraph">
+Make the printing colours black on black, so the tiles can't be seen on the screen until they're coloured at the end.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24627"></span>24627</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="3">Write INK:BLACK, PAPER:BLACK to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23695.html">ATTR_T</a> and *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23693.html">ATTR_P</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24629"></span>24629</td>
+<td class="instruction">LD (23695),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24632"></span>24632</td>
+<td class="instruction">LD (23693),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24635"></span>
+<div class="comments">
+<div class="paragraph">
+Find the entry for this room in the table at <a href="59500.html">Room_Table</a>. Each entry is four bytes long, and starts with the number of the tile set to use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24635"></span>24635</td>
+<td class="instruction">LD A,(59401)</td>
+<td class="comment-1" rowspan="6">Calculate the offset of the room at *<a href="59401.html">Room</a> in the table at <a href="59500.html">Room_Table</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24638"></span>24638</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24639"></span>24639</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24641"></span>24641</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24643"></span>24643</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24644"></span>24644</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24646"></span>24646</td>
+<td class="instruction">LD HL,59500</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the entry in <a href="59500.html">Room_Table</a> and stash it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24649"></span>24649</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24650"></span>24650</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24651"></span>24651</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the tile set number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24652"></span>24652</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24621.html#24662">Decode_Room_Tiles_One</a> if it's tile set 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24654"></span>24654</td>
+<td class="instruction">JR Z,<a href="24621.html#24662">Decode_Room_Tiles_One</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24656"></span>24656</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24621.html#24667">Decode_Room_Tiles_Two</a> if it's tile set 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24658"></span>24658</td>
+<td class="instruction">JR Z,<a href="24621.html#24667">Decode_Room_Tiles_Two</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24660"></span>24660</td>
+<td class="instruction">JR <a href="24621.html#24672">Decode_Room_Tiles_Three</a></td>
+<td class="comment-1" rowspan="1">Else jump to <a href="24621.html#24672">Decode_Room_Tiles_Three</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24662"></span>
+<div class="comments">
+<div class="paragraph">
+Tile set 1 was chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Tiles_One</td>
+<td class="address-2"><span id="24662"></span>24662</td>
+<td class="instruction">LD HL,38200</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="38200.html">Graphics_Tile_Set_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24665"></span>24665</td>
+<td class="instruction">JR <a href="24621.html#24675">Decode_Room_Set_Font</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24621.html#24675">Decode_Room_Set_Font</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24667"></span>
+<div class="comments">
+<div class="paragraph">
+Tile set 2 was chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Tiles_Two</td>
+<td class="address-2"><span id="24667"></span>24667</td>
+<td class="instruction">LD HL,39728</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="39728.html">Graphics_Tile_Set_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24670"></span>24670</td>
+<td class="instruction">JR <a href="24621.html#24675">Decode_Room_Set_Font</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24621.html#24675">Decode_Room_Set_Font</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24672"></span>
+<div class="comments">
+<div class="paragraph">
+Any other number uses the third tile set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Tiles_Three</td>
+<td class="address-2"><span id="24672"></span>24672</td>
+<td class="instruction">LD HL,41256</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="41256.html">Graphics_Tile_Set_Three</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24675"></span>
+<div class="comments">
+<div class="paragraph">
+All three choices meet here, with <span class="register">HL</span> pointing at the tile set. The first tile is character 32, so the font has to start 256 bytes earlier.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Set_Font</td>
+<td class="address-2"><span id="24675"></span>24675</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="3">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> 256 bytes before the tile set, and keep a copy in *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23728.html">NMIADD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24676"></span>24676</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24679"></span>24679</td>
+<td class="instruction">LD (23728),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24682"></span>
+<div class="comments">
+<div class="paragraph">
+The last two bytes of the table entry are the address of the room data. Two pointers to it are kept: *<a href="59492.html">Room_Tile_Pointer</a> for printing the tiles, and *<a href="59494.html">Room_Attribute_Pointer</a> for reading the attributes afterwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24682"></span>24682</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the table entry from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24683"></span>24683</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="7">Fetch the address of the room data (high byte first).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24684"></span>24684</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24685"></span>24685</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24686"></span>24686</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24687"></span>24687</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24688"></span>24688</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24689"></span>24689</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24690"></span>24690</td>
+<td class="instruction">LD (59492),DE</td>
+<td class="comment-1" rowspan="2">Write it to both *<a href="59492.html">Room_Tile_Pointer</a> and *<a href="59494.html">Room_Attribute_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24694"></span>24694</td>
+<td class="instruction">LD (59494),DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24698"></span>
+<div class="comments">
+<div class="paragraph">
+Get ready to print from the top left corner, with no cells done yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24698"></span>24698</td>
+<td class="instruction">LD A,22</td>
+<td class="comment-1" rowspan="6">Print AT 0, 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24700"></span>24700</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24701"></span>24701</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24703"></span>24703</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24704"></span>24704</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24706"></span>24706</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24707"></span>24707</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="2">Write 0000 to *<a href="59496.html">Room_Cell_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24710"></span>24710</td>
+<td class="instruction">LD (59496),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24713"></span>
+<div class="comments">
+<div class="paragraph">
+The first pass handles the tiles. This is the start of the loop for each entry in the room data.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Tiles</td>
+<td class="address-2"><span id="24713"></span>24713</td>
+<td class="instruction">LD HL,(59492)</td>
+<td class="comment-1" rowspan="4">Fetch the tile from the current entry at *<a href="59492.html">Room_Tile_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24716"></span>24716</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24717"></span>24717</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24718"></span>24718</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24719"></span>24719</td>
+<td class="instruction">LD (24887),A</td>
+<td class="comment-1" rowspan="1">Keep a copy of the tile in *<a href="24887.html">Room_Tile</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24722"></span>24722</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24621.html#24736">Decode_Room_Count</a> if bit 7 of the tile is not set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24724"></span>24724</td>
+<td class="instruction">JR Z,<a href="24621.html#24736">Decode_Room_Count</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24726"></span>
+<div class="comments">
+<div class="paragraph">
+Printable characters stop at 127, so tiles from 128 upwards are printed as lower characters, from a font further on in the tile set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24726"></span>24726</td>
+<td class="instruction">LD HL,23607</td>
+<td class="comment-1" rowspan="4">Move *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> on by 768.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24729"></span>24729</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24730"></span>24730</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24731"></span>24731</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24732"></span>24732</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Tiles 128 and above are 96 lower in that part of the font.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24733"></span>24733</td>
+<td class="instruction">SUB 96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24735"></span>24735</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24736"></span>
+<div class="comments">
+<div class="paragraph">
+Both kinds of tile continue here, with the character to print in <span class="register">D</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Count</td>
+<td class="address-2"><span id="24736"></span>24736</td>
+<td class="instruction">LD BC,32766</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">SPACE</td>
+<td class="centre" colspan="1" rowspan="1">FULL-STOP</td>
+<td class="centre" colspan="1" rowspan="1">M</td>
+<td class="centre" colspan="1" rowspan="1">N</td>
+<td class="centre" colspan="1" rowspan="1">B</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24739"></span>24739</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24741"></span>24741</td>
+<td class="instruction">BIT 0,A</td>
+<td class="comment-1" rowspan="1">Test bit 0 (SPACE), though nothing uses the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24743"></span>24743</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24744"></span>24744</td>
+<td class="instruction">LD HL,(59492)</td>
+<td class="comment-1" rowspan="6">Fetch the count from the current entry at *<a href="59492.html">Room_Tile_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24747"></span>24747</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24748"></span>24748</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24749"></span>24749</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24750"></span>24750</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24751"></span>24751</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24752"></span>
+<div class="comments">
+<div class="paragraph">
+This loop repeats the tile for each cell in the run.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Tile_Loop</td>
+<td class="address-2"><span id="24752"></span>24752</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the count and the tile on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24753"></span>24753</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24754"></span>24754</td>
+<td class="instruction">LD A,(24884)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="24621.html#24764">Decode_Room_Buffer_Tile</a> if *<a href="24884.html">Room_Draw_Flag</a> is not 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24757"></span>24757</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24759"></span>24759</td>
+<td class="instruction">JR NZ,<a href="24621.html#24764">Decode_Room_Buffer_Tile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24761"></span>24761</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="3">Print the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24762"></span>24762</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24763"></span>24763</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24764"></span>
+<div class="comments">
+<div class="paragraph">
+The tile always goes into the buffer, whether or not it was printed. This uses the original tile number, not the character it was printed as.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Buffer_Tile</td>
+<td class="address-2"><span id="24764"></span>24764</td>
+<td class="instruction">LD HL,(24885)</td>
+<td class="comment-1" rowspan="3">Write the original tile from *<a href="24887.html">Room_Tile</a> to the buffer at *<a href="24885.html">Room_Buffer_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24767"></span>24767</td>
+<td class="instruction">LD A,(24887)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24770"></span>24770</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24771"></span>24771</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move *<a href="24885.html">Room_Buffer_Pointer</a> on to the next cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24772"></span>24772</td>
+<td class="instruction">LD (24885),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24775"></span>24775</td>
+<td class="instruction">LD HL,(59496)</td>
+<td class="comment-1" rowspan="3">Increment the cell counter at *<a href="59496.html">Room_Cell_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24778"></span>24778</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24779"></span>24779</td>
+<td class="instruction">LD (59496),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24782"></span>24782</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="3">Jump to <a href="24621.html#24808">Decode_Room_Attributes</a> once all 512 cells have been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24784"></span>24784</td>
+<td class="instruction">CP H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24785"></span>24785</td>
+<td class="instruction">JR Z,<a href="24621.html#24808">Decode_Room_Attributes</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24787"></span>
+<div class="comments">
+<div class="paragraph">
+The room isn't finished, so carry on with the run.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24787"></span>24787</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the tile and the count from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24788"></span>24788</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24789"></span>24789</td>
+<td class="instruction">DJNZ <a href="24621.html#24752">Decode_Room_Tile_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the count by one and loop back to <a href="24621.html#24752">Decode_Room_Tile_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24791"></span>
+<div class="comments">
+<div class="paragraph">
+The run is finished. Undo any change made to the font for tiles 128 and above, then move on to the next entry.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24791"></span>24791</td>
+<td class="instruction">LD HL,(23728)</td>
+<td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> back at the tile set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24794"></span>24794</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24797"></span>24797</td>
+<td class="instruction">LD HL,(59492)</td>
+<td class="comment-1" rowspan="5">Move *<a href="59492.html">Room_Tile_Pointer</a> on to the next entry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24800"></span>24800</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24801"></span>24801</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24802"></span>24802</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24803"></span>24803</td>
+<td class="instruction">LD (59492),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24806"></span>24806</td>
+<td class="instruction">JR <a href="24621.html#24713">Decode_Room_Tiles</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24621.html#24713">Decode_Room_Tiles</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24808"></span>
+<div class="comments">
+<div class="paragraph">
+All of the tiles are done. The second pass reads the room data again from the start, this time for the attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Attributes</td>
+<td class="address-2"><span id="24808"></span>24808</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Discard the tile and the count from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24809"></span>24809</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24810"></span>24810</td>
+<td class="instruction">LD HL,15360</td>
+<td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> at the ROM font.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24813"></span>24813</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24816"></span>24816</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="2">Write 0000 to *<a href="59496.html">Room_Cell_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24819"></span>24819</td>
+<td class="instruction">LD (59496),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24822"></span>24822</td>
+<td class="instruction">LD A,(24884)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="24621.html#24835">Decode_Room_Attributes_Screen</a> if *<a href="24884.html">Room_Draw_Flag</a> is 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24825"></span>24825</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24827"></span>24827</td>
+<td class="instruction">JR Z,<a href="24621.html#24835">Decode_Room_Attributes_Screen</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24829"></span>
+<div class="comments">
+<div class="paragraph">
+The room is only being buffered, so the attributes go there too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24829"></span>24829</td>
+<td class="instruction">LD HL,(24885)</td>
+<td class="comment-1" rowspan="2">The attributes follow the tiles in the buffer, so start one byte after *<a href="24885.html">Room_Buffer_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24832"></span>24832</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24833"></span>24833</td>
+<td class="instruction">JR <a href="24621.html#24838">Decode_Room_Attributes_Start</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24621.html#24838">Decode_Room_Attributes_Start</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24835"></span>
+<div class="comments">
+<div class="paragraph">
+The room is being printed, so colour the screen directly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Attributes_Screen</td>
+<td class="address-2"><span id="24835"></span>24835</td>
+<td class="instruction">LD HL,22528</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22528 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24838"></span>
+<div class="comments">
+<div class="paragraph">
+Both choices meet here, with <span class="register">HL</span> pointing at the first attribute.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Attributes_Start</td>
+<td class="address-2"><span id="24838"></span>24838</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the destination on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24839"></span>
+<div class="comments">
+<div class="paragraph">
+This is the start of the loop for each entry in the room data.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Attributes_Loop</td>
+<td class="address-2"><span id="24839"></span>24839</td>
+<td class="instruction">LD HL,(59494)</td>
+<td class="comment-1" rowspan="3">Fetch the attribute from the current entry at *<a href="59494.html">Room_Attribute_Pointer</a> into <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24842"></span>24842</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24843"></span>24843</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24844"></span>24844</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="5">Fetch the count from the same entry into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24845"></span>24845</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24846"></span>24846</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24847"></span>24847</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24848"></span>24848</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24849"></span>24849</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the destination from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24850"></span>
+<div class="comments">
+<div class="paragraph">
+This loop repeats the attribute for each cell in the run.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Attributes_Write</td>
+<td class="address-2"><span id="24850"></span>24850</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the attribute to the destination.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24851"></span>24851</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the destination on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24852"></span>24852</td>
+<td class="instruction">LD HL,(59496)</td>
+<td class="comment-1" rowspan="3">Increment the cell counter at *<a href="59496.html">Room_Cell_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24855"></span>24855</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24856"></span>24856</td>
+<td class="instruction">LD (59496),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24859"></span>24859</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="4">Jump to <a href="24621.html#24882">Decode_Room_Done</a> once all 512 cells have been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24860"></span>24860</td>
+<td class="instruction">LD A,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24862"></span>24862</td>
+<td class="instruction">CP H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24863"></span>24863</td>
+<td class="instruction">JR Z,<a href="24621.html#24882">Decode_Room_Done</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24865"></span>
+<div class="comments">
+<div class="paragraph">
+The room isn't finished, so carry on with the run.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24865"></span>24865</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="2">Restore the attribute and the destination.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24866"></span>24866</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24867"></span>24867</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24868"></span>24868</td>
+<td class="instruction">DJNZ <a href="24621.html#24850">Decode_Room_Attributes_Write</a></td>
+<td class="comment-1" rowspan="1">Decrease the count by one and loop back to <a href="24621.html#24850">Decode_Room_Attributes_Write</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24870"></span>
+<div class="comments">
+<div class="paragraph">
+The run is finished, so move on to the next entry.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24870"></span>24870</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the destination on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24871"></span>24871</td>
+<td class="instruction">LD HL,(59494)</td>
+<td class="comment-1" rowspan="5">Move *<a href="59494.html">Room_Attribute_Pointer</a> on to the next entry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24874"></span>24874</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24875"></span>24875</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24876"></span>24876</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24877"></span>24877</td>
+<td class="instruction">LD (59494),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24880"></span>24880</td>
+<td class="instruction">JR <a href="24621.html#24839">Decode_Room_Attributes_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="24621.html#24839">Decode_Room_Attributes_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24882"></span>
+<div class="comments">
+<div class="paragraph">
+All of the attributes are done, so tidy up the stack and finish.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decode_Room_Done</td>
+<td class="address-2"><span id="24882"></span>24882</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Discard the destination from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24883"></span>24883</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24009.html">24009</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#24621">Map</a></td>
+<td class="next">
+Next: <a href="24884.html">24884</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/602D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

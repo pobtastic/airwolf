@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at D368</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at D368. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at D368" />
+<meta property="og:description" content="Airwolf: Routine at D368. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/D368.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/D368.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at D368",
+"name": "Airwolf: Routine at D368",
+"description": "Airwolf: Routine at D368. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/D368.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D368"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/D368.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D35E.html">D35E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d368">Map</a></td>
+<td class="next">
+Next: <a href="D503.html">D503</a>
+</td>
+</tr>
+</table>
+<div class="description">D368: Set Up Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sets the starting values used by the handlers for the current room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Room</td>
+<td class="address-2"><span id="d368"></span>D368</td>
+<td class="instruction">LD A,($E809)</td>
+<td class="comment-1" rowspan="1">Fetch the room number from *<a href="E809.html">Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d36b"></span>D36B</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D368.html#d38c">Set_Up_Room_Seven</a> if this is room 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d36d"></span>D36D</td>
+<td class="instruction">JR Z,<a href="D368.html#d38c">Set_Up_Room_Seven</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d36f"></span>D36F</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D368.html#d3be">Set_Up_Room_Eight</a> if this is room 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d371"></span>D371</td>
+<td class="instruction">JR Z,<a href="D368.html#d3be">Set_Up_Room_Eight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d373"></span>D373</td>
+<td class="instruction">CP $0A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D368.html#d3ef">Set_Up_Room_Ten</a> if this is room 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d375"></span>D375</td>
+<td class="instruction">JR Z,<a href="D368.html#d3ef">Set_Up_Room_Ten</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d377"></span>D377</td>
+<td class="instruction">CP $0B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D368.html#d41e">Set_Up_Room_Eleven</a> if this is room 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d379"></span>D379</td>
+<td class="instruction">JP Z,<a href="D368.html#d41e">Set_Up_Room_Eleven</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d37c"></span>D37C</td>
+<td class="instruction">CP $0C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D368.html#d45d">Set_Up_Room_Twelve</a> if this is room 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d37e"></span>D37E</td>
+<td class="instruction">JP Z,<a href="D368.html#d45d">Set_Up_Room_Twelve</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d381"></span>D381</td>
+<td class="instruction">CP $0E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D368.html#d4a1">Set_Up_Room_Fourteen</a> if this is room 0E.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d383"></span>D383</td>
+<td class="instruction">JP Z,<a href="D368.html#d4a1">Set_Up_Room_Fourteen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d386"></span>D386</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D368.html#d4d6">Set_Up_Room_Sixteen</a> if this is room 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d388"></span>D388</td>
+<td class="instruction">JP Z,<a href="D368.html#d4d6">Set_Up_Room_Sixteen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d38b"></span>D38B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d38c"></span>
+<div class="comments">
+<div class="paragraph">
+Room 07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Room_Seven</td>
+<td class="address-2"><span id="d38c"></span>D38C</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="3">Write 02 to *<a href="E7BC.html#e7bd">E7BD</a> and *<a href="E7C0.html#e7c1">E7C1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d38e"></span>D38E</td>
+<td class="instruction">LD ($E7BD),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d391"></span>D391</td>
+<td class="instruction">LD ($E7C1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d394"></span>D394</td>
+<td class="instruction">LD A,$19</td>
+<td class="comment-1" rowspan="2">Write 19 to *<a href="E7BC.html#e7be">E7BE</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d396"></span>D396</td>
+<td class="instruction">LD ($E7BE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d399"></span>D399</td>
+<td class="instruction">LD A,$14</td>
+<td class="comment-1" rowspan="2">Write 14 to *<a href="E7C0.html#e7c2">E7C2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d39b"></span>D39B</td>
+<td class="instruction">LD ($E7C2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d39e"></span>D39E</td>
+<td class="instruction">LD A,$0E</td>
+<td class="comment-1" rowspan="2">Write 0E to *<a href="E7C0.html#e7c3">E7C3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a0"></span>D3A0</td>
+<td class="instruction">LD ($E7C3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a3"></span>D3A3</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Write 01 to *<a href="E7DE.html">Lights</a> and *<a href="E7DE.html#e7df">E7DF</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a5"></span>D3A5</td>
+<td class="instruction">LD ($E7DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a8"></span>D3A8</td>
+<td class="instruction">LD ($E7DF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ab"></span>D3AB</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="2">Write 0B to *<a href="E7DE.html#e7e0">E7E0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ad"></span>D3AD</td>
+<td class="instruction">LD ($E7E0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b0"></span>D3B0</td>
+<td class="instruction">LD A,$09</td>
+<td class="comment-1" rowspan="3">Write 09 to *<a href="E7DE.html#e7e1">E7E1</a> and *<a href="E7DE.html#e7e3">E7E3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b2"></span>D3B2</td>
+<td class="instruction">LD ($E7E1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b5"></span>D3B5</td>
+<td class="instruction">LD ($E7E3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b8"></span>D3B8</td>
+<td class="instruction">LD A,$17</td>
+<td class="comment-1" rowspan="2">Write 17 to *<a href="E7DE.html#e7e2">E7E2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ba"></span>D3BA</td>
+<td class="instruction">LD ($E7E2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3bd"></span>D3BD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d3be"></span>
+<div class="comments">
+<div class="paragraph">
+Room 08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Room_Eight</td>
+<td class="address-2"><span id="d3be"></span>D3BE</td>
+<td class="instruction">LD A,$13</td>
+<td class="comment-1" rowspan="2">Write 13 to *<a href="E7B3.html">Vertical_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3c0"></span>D3C0</td>
+<td class="instruction">LD ($E7B3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3c3"></span>D3C3</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="2">Write 06 to *<a href="E7B3.html#e7b4">E7B4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3c5"></span>D3C5</td>
+<td class="instruction">LD ($E7B4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3c8"></span>D3C8</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Write 07 to *<a href="E7B3.html#e7b5">E7B5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ca"></span>D3CA</td>
+<td class="instruction">LD ($E7B5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3cd"></span>D3CD</td>
+<td class="instruction">LD A,$0A</td>
+<td class="comment-1" rowspan="3">Write 0A to *<a href="E7B3.html#e7b6">E7B6</a> and *<a href="E7AE.html">Horizontal_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3cf"></span>D3CF</td>
+<td class="instruction">LD ($E7B6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3d2"></span>D3D2</td>
+<td class="instruction">LD ($E7AE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3d5"></span>D3D5</td>
+<td class="instruction">LD A,$14</td>
+<td class="comment-1" rowspan="2">Write 14 to *<a href="E7B3.html#e7b7">E7B7</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3d7"></span>D3D7</td>
+<td class="instruction">LD ($E7B7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3da"></span>D3DA</td>
+<td class="instruction">LD A,$0D</td>
+<td class="comment-1" rowspan="2">Write 0D to *<a href="E7AE.html#e7af">E7AF</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3dc"></span>D3DC</td>
+<td class="instruction">LD ($E7AF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3df"></span>D3DF</td>
+<td class="instruction">LD A,$09</td>
+<td class="comment-1" rowspan="2">Write 09 to *<a href="E7AE.html#e7b0">E7B0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3e1"></span>D3E1</td>
+<td class="instruction">LD ($E7B0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3e4"></span>D3E4</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="2">Write 28 to *<a href="E7AE.html#e7b1">E7B1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3e6"></span>D3E6</td>
+<td class="instruction">LD ($E7B1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3e9"></span>D3E9</td>
+<td class="instruction">LD A,$21</td>
+<td class="comment-1" rowspan="2">Write 21 to *<a href="E7AE.html#e7b2">E7B2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3eb"></span>D3EB</td>
+<td class="instruction">LD ($E7B2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ee"></span>D3EE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d3ef"></span>
+<div class="comments">
+<div class="paragraph">
+Room 0A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Room_Ten</td>
+<td class="address-2"><span id="d3ef"></span>D3EF</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Write 01 to *<a href="E7D7.html">Room_Ten</a> and *<a href="E7D7.html#e7d8">E7D8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3f1"></span>D3F1</td>
+<td class="instruction">LD ($E7D7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3f4"></span>D3F4</td>
+<td class="instruction">LD ($E7D8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3f7"></span>D3F7</td>
+<td class="instruction">LD A,$A0</td>
+<td class="comment-1" rowspan="3">Write A0 to *<a href="E7D7.html#e7d9">E7D9</a> and *<a href="E7D7.html#e7da">E7DA</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3f9"></span>D3F9</td>
+<td class="instruction">LD ($E7D9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3fc"></span>D3FC</td>
+<td class="instruction">LD ($E7DA),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ff"></span>D3FF</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="E7D7.html#e7db">E7DB</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d401"></span>D401</td>
+<td class="instruction">LD ($E7DB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d404"></span>D404</td>
+<td class="instruction">LD A,$13</td>
+<td class="comment-1" rowspan="2">Write 13 to *<a href="E7AE.html">Horizontal_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d406"></span>D406</td>
+<td class="instruction">LD ($E7AE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d409"></span>D409</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="2">Write 0B to *<a href="E7AE.html#e7af">E7AF</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d40b"></span>D40B</td>
+<td class="instruction">LD ($E7AF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d40e"></span>D40E</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Write 07 to *<a href="E7AE.html#e7b0">E7B0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d410"></span>D410</td>
+<td class="instruction">LD ($E7B0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d413"></span>D413</td>
+<td class="instruction">LD A,$14</td>
+<td class="comment-1" rowspan="2">Write 14 to *<a href="E7AE.html#e7b1">E7B1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d415"></span>D415</td>
+<td class="instruction">LD ($E7B1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d418"></span>D418</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="2">Write 28 to *<a href="E7AE.html#e7b2">E7B2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d41a"></span>D41A</td>
+<td class="instruction">LD ($E7B2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d41d"></span>D41D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d41e"></span>
+<div class="comments">
+<div class="paragraph">
+Room 0B.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Room_Eleven</td>
+<td class="address-2"><span id="d41e"></span>D41E</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E7C8.html#e7cc">E7CC</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d420"></span>D420</td>
+<td class="instruction">LD ($E7CC),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d423"></span>D423</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="3">Write 0C to *<a href="E7C8.html">Gun</a> and *<a href="E7C8.html#e7cb">E7CB</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d425"></span>D425</td>
+<td class="instruction">LD ($E7C8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d428"></span>D428</td>
+<td class="instruction">LD ($E7CB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d42b"></span>D42B</td>
+<td class="instruction">LD A,$4B</td>
+<td class="comment-1" rowspan="2">Write 4B to *<a href="E7C8.html#e7c9">E7C9</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d42d"></span>D42D</td>
+<td class="instruction">LD ($E7C9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d430"></span>D430</td>
+<td class="instruction">LD A,$0A</td>
+<td class="comment-1" rowspan="3">Write 0A to *<a href="E7C8.html#e7ca">E7CA</a> and *<a href="E7C8.html#e7d1">E7D1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d432"></span>D432</td>
+<td class="instruction">LD ($E7CA),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d435"></span>D435</td>
+<td class="instruction">LD ($E7D1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d438"></span>D438</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Write 07 to *<a href="E7C8.html#e7d2">E7D2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d43a"></span>D43A</td>
+<td class="instruction">LD ($E7D2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d43d"></span>D43D</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="3">Write 03 to *<a href="E7C8.html#e7d3">E7D3</a> and *<a href="E7B3.html#e7b4">E7B4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d43f"></span>D43F</td>
+<td class="instruction">LD ($E7D3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d442"></span>D442</td>
+<td class="instruction">LD ($E7B4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d445"></span>D445</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="E7C8.html#e7d4">E7D4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d447"></span>D447</td>
+<td class="instruction">LD ($E7D4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d44a"></span>D44A</td>
+<td class="instruction">LD A,$14</td>
+<td class="comment-1" rowspan="2">Write 14 to *<a href="E7B3.html">Vertical_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d44c"></span>D44C</td>
+<td class="instruction">LD ($E7B3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d44f"></span>D44F</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="2">Write 06 to *<a href="E7B3.html#e7b5">E7B5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d451"></span>D451</td>
+<td class="instruction">LD ($E7B5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d454"></span>D454</td>
+<td class="instruction">LD A,$1C</td>
+<td class="comment-1" rowspan="3">Write 1C to *<a href="E7B3.html#e7b6">E7B6</a> and *<a href="E7B3.html#e7b7">E7B7</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d456"></span>D456</td>
+<td class="instruction">LD ($E7B6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d459"></span>D459</td>
+<td class="instruction">LD ($E7B7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d45c"></span>D45C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d45d"></span>
+<div class="comments">
+<div class="paragraph">
+Room 0C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Room_Twelve</td>
+<td class="address-2"><span id="d45d"></span>D45D</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="E7C8.html#e7cc">E7CC</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d45f"></span>D45F</td>
+<td class="instruction">LD ($E7CC),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d462"></span>D462</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="2">Write 80 to *<a href="E7C8.html">Gun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d464"></span>D464</td>
+<td class="instruction">LD ($E7C8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d467"></span>D467</td>
+<td class="instruction">LD A,$BE</td>
+<td class="comment-1" rowspan="2">Write BE to *<a href="E7C8.html#e7c9">E7C9</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d469"></span>D469</td>
+<td class="instruction">LD ($E7C9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d46c"></span>D46C</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="2">Write 05 to *<a href="E7C8.html#e7ca">E7CA</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d46e"></span>D46E</td>
+<td class="instruction">LD ($E7CA),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d471"></span>D471</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="3">Write 07 to *<a href="E7C8.html#e7cb">E7CB</a> and *<a href="E7C8.html#e7d2">E7D2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d473"></span>D473</td>
+<td class="instruction">LD ($E7CB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d476"></span>D476</td>
+<td class="instruction">LD ($E7D2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d479"></span>D479</td>
+<td class="instruction">LD A,$19</td>
+<td class="comment-1" rowspan="2">Write 19 to *<a href="E7C8.html#e7d1">E7D1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d47b"></span>D47B</td>
+<td class="instruction">LD ($E7D1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d47e"></span>D47E</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="2">Write 03 to *<a href="E7C8.html#e7d3">E7D3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d480"></span>D480</td>
+<td class="instruction">LD ($E7D3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d483"></span>D483</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="E7C8.html#e7d4">E7D4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d485"></span>D485</td>
+<td class="instruction">LD ($E7D4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d488"></span>D488</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="3">Write 08 to *<a href="E7AE.html">Horizontal_Beam</a> and *<a href="E7AE.html#e7b0">E7B0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d48a"></span>D48A</td>
+<td class="instruction">LD ($E7AE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d48d"></span>D48D</td>
+<td class="instruction">LD ($E7B0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d490"></span>D490</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="2">Write 0B to *<a href="E7AE.html#e7af">E7AF</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d492"></span>D492</td>
+<td class="instruction">LD ($E7AF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d495"></span>D495</td>
+<td class="instruction">LD A,$12</td>
+<td class="comment-1" rowspan="2">Write 12 to *<a href="E7AE.html#e7b1">E7B1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d497"></span>D497</td>
+<td class="instruction">LD ($E7B1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d49a"></span>D49A</td>
+<td class="instruction">LD A,($5C09)</td>
+<td class="comment-1" rowspan="2">Copy *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C09.html">REPDEL</a> to *<a href="E7AE.html#e7b2">E7B2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d49d"></span>D49D</td>
+<td class="instruction">LD ($E7B2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a0"></span>D4A0</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4a1"></span>
+<div class="comments">
+<div class="paragraph">
+Room 0E.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Room_Fourteen</td>
+<td class="address-2"><span id="d4a1"></span>D4A1</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="3">Write 02 to *<a href="9200.html#9245">9245</a> and *<a href="9200.html#922c">922C</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a3"></span>D4A3</td>
+<td class="instruction">LD ($9245),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a6"></span>D4A6</td>
+<td class="instruction">LD ($922C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a9"></span>D4A9</td>
+<td class="instruction">LD A,$50</td>
+<td class="comment-1" rowspan="2">Write 50 to *<a href="9200.html#922a">922A</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ab"></span>D4AB</td>
+<td class="instruction">LD ($922A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ae"></span>D4AE</td>
+<td class="instruction">LD A,$64</td>
+<td class="comment-1" rowspan="3">Write 64 to *<a href="9200.html#922b">922B</a> and *<a href="E80E.html#e80f">E80F</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b0"></span>D4B0</td>
+<td class="instruction">LD ($922B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b3"></span>D4B3</td>
+<td class="instruction">LD ($E80F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b6"></span>D4B6</td>
+<td class="instruction">LD A,$14</td>
+<td class="comment-1" rowspan="2">Write 14 to *<a href="E7AE.html">Horizontal_Beam</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b8"></span>D4B8</td>
+<td class="instruction">LD ($E7AE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4bb"></span>D4BB</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="2">Write 08 to *<a href="E7AE.html#e7af">E7AF</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4bd"></span>D4BD</td>
+<td class="instruction">LD ($E7AF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c0"></span>D4C0</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Write 07 to *<a href="E7AE.html#e7b0">E7B0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c2"></span>D4C2</td>
+<td class="instruction">LD ($E7B0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c5"></span>D4C5</td>
+<td class="instruction">LD A,$16</td>
+<td class="comment-1" rowspan="3">Write 16 to *<a href="E7AE.html#e7b1">E7B1</a> and *<a href="E7AE.html#e7b2">E7B2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c7"></span>D4C7</td>
+<td class="instruction">LD ($E7B1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ca"></span>D4CA</td>
+<td class="instruction">LD ($E7B2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4cd"></span>D4CD</td>
+<td class="instruction">LD A,$42</td>
+<td class="comment-1" rowspan="2">Write 42 to *<a href="E80E.html">Room_Fourteen_Box</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4cf"></span>D4CF</td>
+<td class="instruction">LD ($E80E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d2"></span>D4D2</td>
+<td class="instruction">CALL <a href="A8C3.html">Close_Barrier</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A8C3.html">Close_Barrier</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d5"></span>D4D5</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4d6"></span>
+<div class="comments">
+<div class="paragraph">
+Room 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Room_Sixteen</td>
+<td class="address-2"><span id="d4d6"></span>D4D6</td>
+<td class="instruction">LD A,$1E</td>
+<td class="comment-1" rowspan="3">Write 1E to *<a href="E7C4.html#e7c6">E7C6</a> and *<a href="E7C4.html#e7c7">E7C7</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d8"></span>D4D8</td>
+<td class="instruction">LD ($E7C6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4db"></span>D4DB</td>
+<td class="instruction">LD ($E7C7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4de"></span>D4DE</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Write 01 to *<a href="E7DE.html">Lights</a> and *<a href="E7DE.html#e7df">E7DF</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4e0"></span>D4E0</td>
+<td class="instruction">LD ($E7DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4e3"></span>D4E3</td>
+<td class="instruction">LD ($E7DF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4e6"></span>D4E6</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="3">Write 06 to *<a href="E7DE.html#e7e0">E7E0</a> and *<a href="E7DE.html#e7e1">E7E1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4e8"></span>D4E8</td>
+<td class="instruction">LD ($E7E0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4eb"></span>D4EB</td>
+<td class="instruction">LD ($E7E1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ee"></span>D4EE</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="2">Write 08 to *<a href="E7DE.html#e7e2">E7E2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4f0"></span>D4F0</td>
+<td class="instruction">LD ($E7E2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4f3"></span>D4F3</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="2">Write 0B to *<a href="E7DE.html#e7e3">E7E3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4f5"></span>D4F5</td>
+<td class="instruction">LD ($E7E3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4f8"></span>D4F8</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Write 07 to *<a href="8227.html#851b">851B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4fa"></span>D4FA</td>
+<td class="instruction">LD ($851B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4fd"></span>D4FD</td>
+<td class="instruction">LD A,$20</td>
+<td class="comment-1" rowspan="2">Write 20 to *<a href="8227.html">851C</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ff"></span>D4FF</td>
+<td class="instruction">LD ($851C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d502"></span>D502</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D35E.html">D35E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d368">Map</a></td>
+<td class="next">
+Next: <a href="D503.html">D503</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/54120.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

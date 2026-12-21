@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Data at 684D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Data at 684D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Data at 684D" />
+<meta property="og:description" content="Airwolf: Data at 684D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/684D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/684D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Data at 684D",
+"name": "Airwolf: Data at 684D",
+"description": "Airwolf: Data at 684D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/684D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 684D"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/684D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64B1.html">64B1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#684d">Map</a></td>
+<td class="next">
+Next: <a href="6B6E.html">6B6E</a>
+</td>
+</tr>
+</table>
+<div class="description">684D: Room Data: Room 03</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Room 03, drawn using the tiles at <a href="9538.html">Graphics_Tile_Set_One</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="684d"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="room-03" src="../images/scr/room-03.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Each entry is the attribute, the tile and the count.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Room_Data_Three</td>
+<td class="address-1"><span id="684d"></span>684D</td>
+<td class="instruction">DEFB $08,$23,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38224_8x4" src="../images/udgs/udg38224_8x4.png" /> Tile 23 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6850"></span>6850</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6853"></span>6853</td>
+<td class="instruction">DEFB $17,$31,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38336_23x4" src="../images/udgs/udg38336_23x4.png" /> Tile 31 in INK:WHITE, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6856"></span>6856</td>
+<td class="instruction">DEFB $10,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_16x4" src="../images/udgs/udg38304_16x4.png" /> Tile 2D in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6859"></span>6859</td>
+<td class="instruction">DEFB $10,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_16x4" src="../images/udgs/udg38296_16x4.png" /> Tile 2C in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="685c"></span>685C</td>
+<td class="instruction">DEFB $0A,$2A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38280_10x4" src="../images/udgs/udg38280_10x4.png" /> Tile 2A in INK:RED, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="685f"></span>685F</td>
+<td class="instruction">DEFB $0B,$D2,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39624_11x4" src="../images/udgs/udg39624_11x4.png" /> Tile D2 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6862"></span>6862</td>
+<td class="instruction">DEFB $0B,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_11x4" src="../images/udgs/udg38768_11x4.png" /> Tile 67 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6865"></span>6865</td>
+<td class="instruction">DEFB $0B,$D3,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39632_11x4" src="../images/udgs/udg39632_11x4.png" /> Tile D3 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6868"></span>6868</td>
+<td class="instruction">DEFB $0B,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_11x4" src="../images/udgs/udg38768_11x4.png" /> Tile 67 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="686b"></span>686B</td>
+<td class="instruction">DEFB $0B,$D4,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39640_11x4" src="../images/udgs/udg39640_11x4.png" /> Tile D4 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="686e"></span>686E</td>
+<td class="instruction">DEFB $08,$23,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38224_8x4" src="../images/udgs/udg38224_8x4.png" /> Tile 23 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6871"></span>6871</td>
+<td class="instruction">DEFB $10,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_16x4" src="../images/udgs/udg38216_16x4.png" /> Tile 22 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6874"></span>6874</td>
+<td class="instruction">DEFB $17,$39,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38400_23x4" src="../images/udgs/udg38400_23x4.png" /> Tile 39 in INK:WHITE, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6877"></span>6877</td>
+<td class="instruction">DEFB $17,$35,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38368_23x4" src="../images/udgs/udg38368_23x4.png" /> Tile 35 in INK:WHITE, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="687a"></span>687A</td>
+<td class="instruction">DEFB $17,$36,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38376_23x4" src="../images/udgs/udg38376_23x4.png" /> Tile 36 in INK:WHITE, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="687d"></span>687D</td>
+<td class="instruction">DEFB $17,$37,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38384_23x4" src="../images/udgs/udg38384_23x4.png" /> Tile 37 in INK:WHITE, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6880"></span>6880</td>
+<td class="instruction">DEFB $0A,$2E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38312_10x4" src="../images/udgs/udg38312_10x4.png" /> Tile 2E in INK:RED, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6883"></span>6883</td>
+<td class="instruction">DEFB $0B,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_11x4" src="../images/udgs/udg38768_11x4.png" /> Tile 67 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6886"></span>6886</td>
+<td class="instruction">DEFB $0B,$A4,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39256_11x4" src="../images/udgs/udg39256_11x4.png" /> Tile A4 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6889"></span>6889</td>
+<td class="instruction">DEFB $0F,$75,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38880_15x4" src="../images/udgs/udg38880_15x4.png" /> Tile 75 in INK:WHITE, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="688c"></span>688C</td>
+<td class="instruction">DEFB $0F,$76,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38888_15x4" src="../images/udgs/udg38888_15x4.png" /> Tile 76 in INK:WHITE, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="688f"></span>688F</td>
+<td class="instruction">DEFB $0F,$77,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38896_15x4" src="../images/udgs/udg38896_15x4.png" /> Tile 77 in INK:WHITE, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6892"></span>6892</td>
+<td class="instruction">DEFB $0B,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_11x4" src="../images/udgs/udg38768_11x4.png" /> Tile 67 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6895"></span>6895</td>
+<td class="instruction">DEFB $0B,$D2,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39624_11x4" src="../images/udgs/udg39624_11x4.png" /> Tile D2 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6898"></span>6898</td>
+<td class="instruction">DEFB $08,$26,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38248_8x4" src="../images/udgs/udg38248_8x4.png" /> Tile 26 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="689b"></span>689B</td>
+<td class="instruction">DEFB $08,$30,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38328_8x4" src="../images/udgs/udg38328_8x4.png" /> Tile 30 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="689e"></span>689E</td>
+<td class="instruction">DEFB $08,$23,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38224_8x4" src="../images/udgs/udg38224_8x4.png" /> Tile 23 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68a1"></span>68A1</td>
+<td class="instruction">DEFB $10,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_16x4" src="../images/udgs/udg38216_16x4.png" /> Tile 22 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68a4"></span>68A4</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68a7"></span>68A7</td>
+<td class="instruction">DEFB $10,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_16x4" src="../images/udgs/udg38768_16x4.png" /> Tile 67 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68aa"></span>68AA</td>
+<td class="instruction">DEFB $17,$33,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38352_23x4" src="../images/udgs/udg38352_23x4.png" /> Tile 33 in INK:WHITE, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68ad"></span>68AD</td>
+<td class="instruction">DEFB $10,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_16x4" src="../images/udgs/udg38216_16x4.png" /> Tile 22 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68b0"></span>68B0</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68b3"></span>68B3</td>
+<td class="instruction">DEFB $10,$27,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38256_16x4" src="../images/udgs/udg38256_16x4.png" /> Tile 27 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68b6"></span>68B6</td>
+<td class="instruction">DEFB $10,$28,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38264_16x4" src="../images/udgs/udg38264_16x4.png" /> Tile 28 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68b9"></span>68B9</td>
+<td class="instruction">DEFB $10,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_16x4" src="../images/udgs/udg38304_16x4.png" /> Tile 2D in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68bc"></span>68BC</td>
+<td class="instruction">DEFB $10,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_16x4" src="../images/udgs/udg38296_16x4.png" /> Tile 2C in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68bf"></span>68BF</td>
+<td class="instruction">DEFB $3A,$2A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38280_58x4" src="../images/udgs/udg38280_58x4.png" /> Tile 2A in INK:RED, PAPER:WHITE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68c2"></span>68C2</td>
+<td class="instruction">DEFB $0F,$3D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38432_15x4" src="../images/udgs/udg38432_15x4.png" /> Tile 3D in INK:WHITE, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68c5"></span>68C5</td>
+<td class="instruction">DEFB $0F,$3E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38440_15x4" src="../images/udgs/udg38440_15x4.png" /> Tile 3E in INK:WHITE, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68c8"></span>68C8</td>
+<td class="instruction">DEFB $0B,$D2,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39624_11x4" src="../images/udgs/udg39624_11x4.png" /> Tile D2 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68cb"></span>68CB</td>
+<td class="instruction">DEFB $08,$23,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38224_8x4" src="../images/udgs/udg38224_8x4.png" /> Tile 23 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68ce"></span>68CE</td>
+<td class="instruction">DEFB $10,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_16x4" src="../images/udgs/udg38216_16x4.png" /> Tile 22 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68d1"></span>68D1</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68d4"></span>68D4</td>
+<td class="instruction">DEFB $10,$31,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38336_16x4" src="../images/udgs/udg38336_16x4.png" /> Tile 31 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68d7"></span>68D7</td>
+<td class="instruction">DEFB $10,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_16x4" src="../images/udgs/udg38200_16x4.png" /> Tile 20 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68da"></span>68DA</td>
+<td class="instruction">DEFB $10,$32,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38344_16x4" src="../images/udgs/udg38344_16x4.png" /> Tile 32 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68dd"></span>68DD</td>
+<td class="instruction">DEFB $17,$3A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38408_23x4" src="../images/udgs/udg38408_23x4.png" /> Tile 3A in INK:WHITE, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68e0"></span>68E0</td>
+<td class="instruction">DEFB $10,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_16x4" src="../images/udgs/udg38768_16x4.png" /> Tile 67 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68e3"></span>68E3</td>
+<td class="instruction">DEFB $0A,$2F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38320_10x4" src="../images/udgs/udg38320_10x4.png" /> Tile 2F in INK:RED, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68e6"></span>68E6</td>
+<td class="instruction">DEFB $0B,$D4,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39640_11x4" src="../images/udgs/udg39640_11x4.png" /> Tile D4 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68e9"></span>68E9</td>
+<td class="instruction">DEFB $0B,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_11x4" src="../images/udgs/udg38768_11x4.png" /> Tile 67 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68ec"></span>68EC</td>
+<td class="instruction">DEFB $0B,$D2,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39624_11x4" src="../images/udgs/udg39624_11x4.png" /> Tile D2 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68ef"></span>68EF</td>
+<td class="instruction">DEFB $0B,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_11x4" src="../images/udgs/udg38768_11x4.png" /> Tile 67 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68f2"></span>68F2</td>
+<td class="instruction">DEFB $0B,$D4,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39640_11x4" src="../images/udgs/udg39640_11x4.png" /> Tile D4 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68f5"></span>68F5</td>
+<td class="instruction">DEFB $08,$27,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38256_8x4" src="../images/udgs/udg38256_8x4.png" /> Tile 27 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68f8"></span>68F8</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68fb"></span>68FB</td>
+<td class="instruction">DEFB $10,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_16x4" src="../images/udgs/udg38216_16x4.png" /> Tile 22 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68fe"></span>68FE</td>
+<td class="instruction">DEFB $10,$35,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38368_16x4" src="../images/udgs/udg38368_16x4.png" /> Tile 35 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6901"></span>6901</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6904"></span>6904</td>
+<td class="instruction">DEFB $10,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_16x4" src="../images/udgs/udg38200_16x4.png" /> Tile 20 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6907"></span>6907</td>
+<td class="instruction">DEFB $10,$32,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38344_16x4" src="../images/udgs/udg38344_16x4.png" /> Tile 32 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="690a"></span>690A</td>
+<td class="instruction">DEFB $10,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_16x4" src="../images/udgs/udg38200_16x4.png" /> Tile 20 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="690d"></span>690D</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6910"></span>6910</td>
+<td class="instruction">DEFB $10,$32,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38344_16x4" src="../images/udgs/udg38344_16x4.png" /> Tile 32 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6913"></span>6913</td>
+<td class="instruction">DEFB $10,$29,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38272_16x4" src="../images/udgs/udg38272_16x4.png" /> Tile 29 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6916"></span>6916</td>
+<td class="instruction">DEFB $10,$2A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38280_16x4" src="../images/udgs/udg38280_16x4.png" /> Tile 2A in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6919"></span>6919</td>
+<td class="instruction">DEFB $10,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_16x4" src="../images/udgs/udg38768_16x4.png" /> Tile 67 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="691c"></span>691C</td>
+<td class="instruction">DEFB $10,$32,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38344_16x4" src="../images/udgs/udg38344_16x4.png" /> Tile 32 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="691f"></span>691F</td>
+<td class="instruction">DEFB $10,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_16x4" src="../images/udgs/udg38304_16x4.png" /> Tile 2D in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6922"></span>6922</td>
+<td class="instruction">DEFB $10,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_16x4" src="../images/udgs/udg38296_16x4.png" /> Tile 2C in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6925"></span>6925</td>
+<td class="instruction">DEFB $0A,$2A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38280_10x4" src="../images/udgs/udg38280_10x4.png" /> Tile 2A in INK:RED, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6928"></span>6928</td>
+<td class="instruction">DEFB $08,$23,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38224_8x4" src="../images/udgs/udg38224_8x4.png" /> Tile 23 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="692b"></span>692B</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="692e"></span>692E</td>
+<td class="instruction">DEFB $10,$50,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38584_16x4" src="../images/udgs/udg38584_16x4.png" /> Tile 50 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6931"></span>6931</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6934"></span>6934</td>
+<td class="instruction">DEFB $10,$26,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38248_16x4" src="../images/udgs/udg38248_16x4.png" /> Tile 26 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6937"></span>6937</td>
+<td class="instruction">DEFB $10,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_16x4" src="../images/udgs/udg38768_16x4.png" /> Tile 67 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="693a"></span>693A</td>
+<td class="instruction">DEFB $10,$33,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38352_16x4" src="../images/udgs/udg38352_16x4.png" /> Tile 33 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="693d"></span>693D</td>
+<td class="instruction">DEFB $10,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_16x4" src="../images/udgs/udg38200_16x4.png" /> Tile 20 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6940"></span>6940</td>
+<td class="instruction">DEFB $10,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_16x4" src="../images/udgs/udg38768_16x4.png" /> Tile 67 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6943"></span>6943</td>
+<td class="instruction">DEFB $10,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_16x4" src="../images/udgs/udg38296_16x4.png" /> Tile 2C in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6946"></span>6946</td>
+<td class="instruction">DEFB $0A,$2A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38280_10x4" src="../images/udgs/udg38280_10x4.png" /> Tile 2A in INK:RED, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6949"></span>6949</td>
+<td class="instruction">DEFB $0A,$26,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38248_10x4" src="../images/udgs/udg38248_10x4.png" /> Tile 26 in INK:RED, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="694c"></span>694C</td>
+<td class="instruction">DEFB $0B,$D3,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39632_11x4" src="../images/udgs/udg39632_11x4.png" /> Tile D3 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="694f"></span>694F</td>
+<td class="instruction">DEFB $0B,$D2,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39624_11x4" src="../images/udgs/udg39624_11x4.png" /> Tile D2 in INK:MAGENTA, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6952"></span>6952</td>
+<td class="instruction">DEFB $08,$24,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38232_8x4" src="../images/udgs/udg38232_8x4.png" /> Tile 24 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6955"></span>6955</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6958"></span>6958</td>
+<td class="instruction">DEFB $10,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_16x4" src="../images/udgs/udg38216_16x4.png" /> Tile 22 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="695b"></span>695B</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="695e"></span>695E</td>
+<td class="instruction">DEFB $10,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_16x4" src="../images/udgs/udg38200_16x4.png" /> Tile 20 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6961"></span>6961</td>
+<td class="instruction">DEFB $10,$31,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38336_16x4" src="../images/udgs/udg38336_16x4.png" /> Tile 31 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6964"></span>6964</td>
+<td class="instruction">DEFB $10,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_16x4" src="../images/udgs/udg38200_16x4.png" /> Tile 20 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6967"></span>6967</td>
+<td class="instruction">DEFB $10,$33,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38352_16x4" src="../images/udgs/udg38352_16x4.png" /> Tile 33 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="696a"></span>696A</td>
+<td class="instruction">DEFB $10,$67,$02</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_16x4" src="../images/udgs/udg38768_16x4.png" /> Tile 67 in INK:BLACK, PAPER:RED, repeated 02 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="696d"></span>696D</td>
+<td class="instruction">DEFB $10,$33,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38352_16x4" src="../images/udgs/udg38352_16x4.png" /> Tile 33 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6970"></span>6970</td>
+<td class="instruction">DEFB $10,$29,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38272_16x4" src="../images/udgs/udg38272_16x4.png" /> Tile 29 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6973"></span>6973</td>
+<td class="instruction">DEFB $02,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_2x4" src="../images/udgs/udg38208_2x4.png" /> Tile 21 in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6976"></span>6976</td>
+<td class="instruction">DEFB $10,$2A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38280_16x4" src="../images/udgs/udg38280_16x4.png" /> Tile 2A in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6979"></span>6979</td>
+<td class="instruction">DEFB $10,$34,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38360_16x4" src="../images/udgs/udg38360_16x4.png" /> Tile 34 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697c"></span>697C</td>
+<td class="instruction">DEFB $10,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_16x4" src="../images/udgs/udg38304_16x4.png" /> Tile 2D in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697f"></span>697F</td>
+<td class="instruction">DEFB $10,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_16x4" src="../images/udgs/udg38296_16x4.png" /> Tile 2C in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6982"></span>6982</td>
+<td class="instruction">DEFB $10,$23,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38224_16x4" src="../images/udgs/udg38224_16x4.png" /> Tile 23 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6985"></span>6985</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6988"></span>6988</td>
+<td class="instruction">DEFB $10,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_16x4" src="../images/udgs/udg38216_16x4.png" /> Tile 22 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698b"></span>698B</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698e"></span>698E</td>
+<td class="instruction">DEFB $10,$23,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38224_16x4" src="../images/udgs/udg38224_16x4.png" /> Tile 23 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6991"></span>6991</td>
+<td class="instruction">DEFB $10,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_16x4" src="../images/udgs/udg38216_16x4.png" /> Tile 22 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6994"></span>6994</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6997"></span>6997</td>
+<td class="instruction">DEFB $10,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_16x4" src="../images/udgs/udg38200_16x4.png" /> Tile 20 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="699a"></span>699A</td>
+<td class="instruction">DEFB $10,$26,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38248_16x4" src="../images/udgs/udg38248_16x4.png" /> Tile 26 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="699d"></span>699D</td>
+<td class="instruction">DEFB $10,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_16x4" src="../images/udgs/udg38200_16x4.png" /> Tile 20 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a0"></span>69A0</td>
+<td class="instruction">DEFB $10,$34,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38360_16x4" src="../images/udgs/udg38360_16x4.png" /> Tile 34 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a3"></span>69A3</td>
+<td class="instruction">DEFB $10,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_16x4" src="../images/udgs/udg38304_16x4.png" /> Tile 2D in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a6"></span>69A6</td>
+<td class="instruction">DEFB $10,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_16x4" src="../images/udgs/udg38296_16x4.png" /> Tile 2C in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a9"></span>69A9</td>
+<td class="instruction">DEFB $0A,$2E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38312_10x4" src="../images/udgs/udg38312_10x4.png" /> Tile 2E in INK:RED, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ac"></span>69AC</td>
+<td class="instruction">DEFB $08,$23,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38224_8x4" src="../images/udgs/udg38224_8x4.png" /> Tile 23 in INK:BLACK, PAPER:BLUE, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69af"></span>69AF</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69b2"></span>69B2</td>
+<td class="instruction">DEFB $10,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_16x4" src="../images/udgs/udg38216_16x4.png" /> Tile 22 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69b5"></span>69B5</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69b8"></span>69B8</td>
+<td class="instruction">DEFB $10,$27,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38256_16x4" src="../images/udgs/udg38256_16x4.png" /> Tile 27 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69bb"></span>69BB</td>
+<td class="instruction">DEFB $02,$22,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38216_2x4" src="../images/udgs/udg38216_2x4.png" /> Tile 22 in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69be"></span>69BE</td>
+<td class="instruction">DEFB $10,$21,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38208_16x4" src="../images/udgs/udg38208_16x4.png" /> Tile 21 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c1"></span>69C1</td>
+<td class="instruction">DEFB $10,$27,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38256_16x4" src="../images/udgs/udg38256_16x4.png" /> Tile 27 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c4"></span>69C4</td>
+<td class="instruction">DEFB $10,$28,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38264_16x4" src="../images/udgs/udg38264_16x4.png" /> Tile 28 in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c7"></span>69C7</td>
+<td class="instruction">DEFB $10,$2B,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38288_16x4" src="../images/udgs/udg38288_16x4.png" /> Tile 2B in INK:BLACK, PAPER:RED, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ca"></span>69CA</td>
+<td class="instruction">DEFB $07,$20,$C0</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_7x4" src="../images/udgs/udg38200_7x4.png" /> Tile 20 in INK:WHITE, PAPER:BLACK, repeated C0 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69cd"></span>69CD</td>
+<td class="instruction">DEFB $07,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_7x4" src="../images/udgs/udg38296_7x4.png" /> Tile 2C in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d0"></span>69D0</td>
+<td class="instruction">DEFB $07,$4E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38568_7x4" src="../images/udgs/udg38568_7x4.png" /> Tile 4E in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d3"></span>69D3</td>
+<td class="instruction">DEFB $04,$4F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38576_4x4" src="../images/udgs/udg38576_4x4.png" /> Tile 4F in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d6"></span>69D6</td>
+<td class="instruction">DEFB $06,$4C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38552_6x4" src="../images/udgs/udg38552_6x4.png" /> Tile 4C in INK:YELLOW, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d9"></span>69D9</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69dc"></span>69DC</td>
+<td class="instruction">DEFB $07,$48,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38520_7x4" src="../images/udgs/udg38520_7x4.png" /> Tile 48 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69df"></span>69DF</td>
+<td class="instruction">DEFB $04,$49,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38528_4x4" src="../images/udgs/udg38528_4x4.png" /> Tile 49 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e2"></span>69E2</td>
+<td class="instruction">DEFB $07,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_7x4" src="../images/udgs/udg38296_7x4.png" /> Tile 2C in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e5"></span>69E5</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e8"></span>69E8</td>
+<td class="instruction">DEFB $07,$D2,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39624_7x4" src="../images/udgs/udg39624_7x4.png" /> Tile D2 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69eb"></span>69EB</td>
+<td class="instruction">DEFB $07,$20,$08</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_7x4" src="../images/udgs/udg38200_7x4.png" /> Tile 20 in INK:WHITE, PAPER:BLACK, repeated 08 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ee"></span>69EE</td>
+<td class="instruction">DEFB $04,$4C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38552_4x4" src="../images/udgs/udg38552_4x4.png" /> Tile 4C in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f1"></span>69F1</td>
+<td class="instruction">DEFB $07,$6B,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38800_7x4" src="../images/udgs/udg38800_7x4.png" /> Tile 6B in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f4"></span>69F4</td>
+<td class="instruction">DEFB $04,$6C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38808_4x4" src="../images/udgs/udg38808_4x4.png" /> Tile 6C in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f7"></span>69F7</td>
+<td class="instruction">DEFB $07,$20,$03</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_7x4" src="../images/udgs/udg38200_7x4.png" /> Tile 20 in INK:WHITE, PAPER:BLACK, repeated 03 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69fa"></span>69FA</td>
+<td class="instruction">DEFB $02,$5F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38704_2x4" src="../images/udgs/udg38704_2x4.png" /> Tile 5F in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69fd"></span>69FD</td>
+<td class="instruction">DEFB $04,$52,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38600_4x4" src="../images/udgs/udg38600_4x4.png" /> Tile 52 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a00"></span>6A00</td>
+<td class="instruction">DEFB $06,$4C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38552_6x4" src="../images/udgs/udg38552_6x4.png" /> Tile 4C in INK:YELLOW, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a03"></span>6A03</td>
+<td class="instruction">DEFB $07,$4E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38568_7x4" src="../images/udgs/udg38568_7x4.png" /> Tile 4E in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a06"></span>6A06</td>
+<td class="instruction">DEFB $04,$4F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38576_4x4" src="../images/udgs/udg38576_4x4.png" /> Tile 4F in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a09"></span>6A09</td>
+<td class="instruction">DEFB $07,$6B,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38800_7x4" src="../images/udgs/udg38800_7x4.png" /> Tile 6B in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a0c"></span>6A0C</td>
+<td class="instruction">DEFB $04,$6C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38808_4x4" src="../images/udgs/udg38808_4x4.png" /> Tile 6C in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a0f"></span>6A0F</td>
+<td class="instruction">DEFB $04,$51,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38592_4x4" src="../images/udgs/udg38592_4x4.png" /> Tile 51 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a12"></span>6A12</td>
+<td class="instruction">DEFB $05,$86,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39016_5x4" src="../images/udgs/udg39016_5x4.png" /> Tile 86 in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a15"></span>6A15</td>
+<td class="instruction">DEFB $05,$85,$02</td>
+<td class="comment-1" rowspan="1"><img alt="udg39008_5x4" src="../images/udgs/udg39008_5x4.png" /> Tile 85 in INK:CYAN, PAPER:BLACK, repeated 02 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a18"></span>6A18</td>
+<td class="instruction">DEFB $05,$84,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39000_5x4" src="../images/udgs/udg39000_5x4.png" /> Tile 84 in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a1b"></span>6A1B</td>
+<td class="instruction">DEFB $07,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_7x4" src="../images/udgs/udg38296_7x4.png" /> Tile 2C in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a1e"></span>6A1E</td>
+<td class="instruction">DEFB $04,$4A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38536_4x4" src="../images/udgs/udg38536_4x4.png" /> Tile 4A in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a21"></span>6A21</td>
+<td class="instruction">DEFB $04,$4B,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38544_4x4" src="../images/udgs/udg38544_4x4.png" /> Tile 4B in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a24"></span>6A24</td>
+<td class="instruction">DEFB $07,$2D,$02</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 02 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a27"></span>6A27</td>
+<td class="instruction">DEFB $06,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_6x4" src="../images/udgs/udg38768_6x4.png" /> Tile 67 in INK:YELLOW, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a2a"></span>6A2A</td>
+<td class="instruction">DEFB $07,$20,$08</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_7x4" src="../images/udgs/udg38200_7x4.png" /> Tile 20 in INK:WHITE, PAPER:BLACK, repeated 08 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a2d"></span>6A2D</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a30"></span>6A30</td>
+<td class="instruction">DEFB $07,$6D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38816_7x4" src="../images/udgs/udg38816_7x4.png" /> Tile 6D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a33"></span>6A33</td>
+<td class="instruction">DEFB $04,$6E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38824_4x4" src="../images/udgs/udg38824_4x4.png" /> Tile 6E in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a36"></span>6A36</td>
+<td class="instruction">DEFB $07,$48,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38520_7x4" src="../images/udgs/udg38520_7x4.png" /> Tile 48 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a39"></span>6A39</td>
+<td class="instruction">DEFB $04,$49,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38528_4x4" src="../images/udgs/udg38528_4x4.png" /> Tile 49 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a3c"></span>6A3C</td>
+<td class="instruction">DEFB $07,$6B,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38800_7x4" src="../images/udgs/udg38800_7x4.png" /> Tile 6B in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a3f"></span>6A3F</td>
+<td class="instruction">DEFB $04,$6C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38808_4x4" src="../images/udgs/udg38808_4x4.png" /> Tile 6C in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a42"></span>6A42</td>
+<td class="instruction">DEFB $02,$5F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38704_2x4" src="../images/udgs/udg38704_2x4.png" /> Tile 5F in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a45"></span>6A45</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a48"></span>6A48</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a4b"></span>6A4B</td>
+<td class="instruction">DEFB $04,$51,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38592_4x4" src="../images/udgs/udg38592_4x4.png" /> Tile 51 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a4e"></span>6A4E</td>
+<td class="instruction">DEFB $07,$6D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38816_7x4" src="../images/udgs/udg38816_7x4.png" /> Tile 6D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a51"></span>6A51</td>
+<td class="instruction">DEFB $04,$6E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38824_4x4" src="../images/udgs/udg38824_4x4.png" /> Tile 6E in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a54"></span>6A54</td>
+<td class="instruction">DEFB $07,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_7x4" src="../images/udgs/udg38768_7x4.png" /> Tile 67 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a57"></span>6A57</td>
+<td class="instruction">DEFB $2F,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_47x4" src="../images/udgs/udg38304_47x4.png" /> Tile 2D in INK:WHITE, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a5a"></span>6A5A</td>
+<td class="instruction">DEFB $2F,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_47x4" src="../images/udgs/udg38296_47x4.png" /> Tile 2C in INK:WHITE, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a5d"></span>6A5D</td>
+<td class="instruction">DEFB $28,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_40x4" src="../images/udgs/udg38200_40x4.png" /> Tile 20 in INK:BLACK, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a60"></span>6A60</td>
+<td class="instruction">DEFB $2F,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_47x4" src="../images/udgs/udg38296_47x4.png" /> Tile 2C in INK:WHITE, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a63"></span>6A63</td>
+<td class="instruction">DEFB $05,$78,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38904_5x4" src="../images/udgs/udg38904_5x4.png" /> Tile 78 in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a66"></span>6A66</td>
+<td class="instruction">DEFB $05,$79,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38912_5x4" src="../images/udgs/udg38912_5x4.png" /> Tile 79 in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a69"></span>6A69</td>
+<td class="instruction">DEFB $05,$7A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38920_5x4" src="../images/udgs/udg38920_5x4.png" /> Tile 7A in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a6c"></span>6A6C</td>
+<td class="instruction">DEFB $07,$74,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38872_7x4" src="../images/udgs/udg38872_7x4.png" /> Tile 74 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a6f"></span>6A6F</td>
+<td class="instruction">DEFB $07,$D2,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39624_7x4" src="../images/udgs/udg39624_7x4.png" /> Tile D2 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a72"></span>6A72</td>
+<td class="instruction">DEFB $06,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_6x4" src="../images/udgs/udg38768_6x4.png" /> Tile 67 in INK:YELLOW, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a75"></span>6A75</td>
+<td class="instruction">DEFB $07,$20,$08</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_7x4" src="../images/udgs/udg38200_7x4.png" /> Tile 20 in INK:WHITE, PAPER:BLACK, repeated 08 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a78"></span>6A78</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a7b"></span>6A7B</td>
+<td class="instruction">DEFB $07,$6F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38832_7x4" src="../images/udgs/udg38832_7x4.png" /> Tile 6F in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a7e"></span>6A7E</td>
+<td class="instruction">DEFB $04,$70,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38840_4x4" src="../images/udgs/udg38840_4x4.png" /> Tile 70 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a81"></span>6A81</td>
+<td class="instruction">DEFB $04,$4A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38536_4x4" src="../images/udgs/udg38536_4x4.png" /> Tile 4A in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a84"></span>6A84</td>
+<td class="instruction">DEFB $04,$4B,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38544_4x4" src="../images/udgs/udg38544_4x4.png" /> Tile 4B in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a87"></span>6A87</td>
+<td class="instruction">DEFB $07,$6D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38816_7x4" src="../images/udgs/udg38816_7x4.png" /> Tile 6D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a8a"></span>6A8A</td>
+<td class="instruction">DEFB $04,$6E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38824_4x4" src="../images/udgs/udg38824_4x4.png" /> Tile 6E in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a8d"></span>6A8D</td>
+<td class="instruction">DEFB $07,$48,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38520_7x4" src="../images/udgs/udg38520_7x4.png" /> Tile 48 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a90"></span>6A90</td>
+<td class="instruction">DEFB $04,$49,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38528_4x4" src="../images/udgs/udg38528_4x4.png" /> Tile 49 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a93"></span>6A93</td>
+<td class="instruction">DEFB $05,$4C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38552_5x4" src="../images/udgs/udg38552_5x4.png" /> Tile 4C in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a96"></span>6A96</td>
+<td class="instruction">DEFB $07,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_7x4" src="../images/udgs/udg38296_7x4.png" /> Tile 2C in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a99"></span>6A99</td>
+<td class="instruction">DEFB $07,$6F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38832_7x4" src="../images/udgs/udg38832_7x4.png" /> Tile 6F in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a9c"></span>6A9C</td>
+<td class="instruction">DEFB $04,$70,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38840_4x4" src="../images/udgs/udg38840_4x4.png" /> Tile 70 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a9f"></span>6A9F</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6aa2"></span>6AA2</td>
+<td class="instruction">DEFB $2F,$3B,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38416_47x4" src="../images/udgs/udg38416_47x4.png" /> Tile 3B in INK:WHITE, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6aa5"></span>6AA5</td>
+<td class="instruction">DEFB $2F,$3C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38424_47x4" src="../images/udgs/udg38424_47x4.png" /> Tile 3C in INK:WHITE, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6aa8"></span>6AA8</td>
+<td class="instruction">DEFB $2F,$3D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38432_47x4" src="../images/udgs/udg38432_47x4.png" /> Tile 3D in INK:WHITE, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6aab"></span>6AAB</td>
+<td class="instruction">DEFB $2F,$3E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38440_47x4" src="../images/udgs/udg38440_47x4.png" /> Tile 3E in INK:WHITE, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6aae"></span>6AAE</td>
+<td class="instruction">DEFB $2F,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_47x4" src="../images/udgs/udg38296_47x4.png" /> Tile 2C in INK:WHITE, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ab1"></span>6AB1</td>
+<td class="instruction">DEFB $2F,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_47x4" src="../images/udgs/udg38304_47x4.png" /> Tile 2D in INK:WHITE, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ab4"></span>6AB4</td>
+<td class="instruction">DEFB $05,$7D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38944_5x4" src="../images/udgs/udg38944_5x4.png" /> Tile 7D in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ab7"></span>6AB7</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6aba"></span>6ABA</td>
+<td class="instruction">DEFB $07,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_7x4" src="../images/udgs/udg38768_7x4.png" /> Tile 67 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6abd"></span>6ABD</td>
+<td class="instruction">DEFB $07,$20,$09</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_7x4" src="../images/udgs/udg38200_7x4.png" /> Tile 20 in INK:WHITE, PAPER:BLACK, repeated 09 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ac0"></span>6AC0</td>
+<td class="instruction">DEFB $07,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_7x4" src="../images/udgs/udg38296_7x4.png" /> Tile 2C in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ac3"></span>6AC3</td>
+<td class="instruction">DEFB $02,$73,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38864_2x4" src="../images/udgs/udg38864_2x4.png" /> Tile 73 in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ac6"></span>6AC6</td>
+<td class="instruction">DEFB $03,$74,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38872_3x4" src="../images/udgs/udg38872_3x4.png" /> Tile 74 in INK:MAGENTA, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ac9"></span>6AC9</td>
+<td class="instruction">DEFB $07,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_7x4" src="../images/udgs/udg38768_7x4.png" /> Tile 67 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6acc"></span>6ACC</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6acf"></span>6ACF</td>
+<td class="instruction">DEFB $07,$6F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38832_7x4" src="../images/udgs/udg38832_7x4.png" /> Tile 6F in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ad2"></span>6AD2</td>
+<td class="instruction">DEFB $04,$70,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38840_4x4" src="../images/udgs/udg38840_4x4.png" /> Tile 70 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ad5"></span>6AD5</td>
+<td class="instruction">DEFB $04,$4A,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38536_4x4" src="../images/udgs/udg38536_4x4.png" /> Tile 4A in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ad8"></span>6AD8</td>
+<td class="instruction">DEFB $04,$4B,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38544_4x4" src="../images/udgs/udg38544_4x4.png" /> Tile 4B in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6adb"></span>6ADB</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ade"></span>6ADE</td>
+<td class="instruction">DEFB $07,$3F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38448_7x4" src="../images/udgs/udg38448_7x4.png" /> Tile 3F in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ae1"></span>6AE1</td>
+<td class="instruction">DEFB $07,$40,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38456_7x4" src="../images/udgs/udg38456_7x4.png" /> Tile 40 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ae4"></span>6AE4</td>
+<td class="instruction">DEFB $04,$41,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38464_4x4" src="../images/udgs/udg38464_4x4.png" /> Tile 41 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ae7"></span>6AE7</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6aea"></span>6AEA</td>
+<td class="instruction">DEFB $05,$83,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38992_5x4" src="../images/udgs/udg38992_5x4.png" /> Tile 83 in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6aed"></span>6AED</td>
+<td class="instruction">DEFB $28,$30,$02</td>
+<td class="comment-1" rowspan="1"><img alt="udg38328_40x4" src="../images/udgs/udg38328_40x4.png" /> Tile 30 in INK:BLACK, PAPER:CYAN, repeated 02 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6af0"></span>6AF0</td>
+<td class="instruction">DEFB $28,$7C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38936_40x4" src="../images/udgs/udg38936_40x4.png" /> Tile 7C in INK:BLACK, PAPER:CYAN, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6af3"></span>6AF3</td>
+<td class="instruction">DEFB $05,$80,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38968_5x4" src="../images/udgs/udg38968_5x4.png" /> Tile 80 in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6af6"></span>6AF6</td>
+<td class="instruction">DEFB $05,$7F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38960_5x4" src="../images/udgs/udg38960_5x4.png" /> Tile 7F in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6af9"></span>6AF9</td>
+<td class="instruction">DEFB $05,$7E,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38952_5x4" src="../images/udgs/udg38952_5x4.png" /> Tile 7E in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6afc"></span>6AFC</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6aff"></span>6AFF</td>
+<td class="instruction">DEFB $07,$20,$0A</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_7x4" src="../images/udgs/udg38200_7x4.png" /> Tile 20 in INK:WHITE, PAPER:BLACK, repeated 0A times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b02"></span>6B02</td>
+<td class="instruction">DEFB $07,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_7x4" src="../images/udgs/udg38768_7x4.png" /> Tile 67 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b05"></span>6B05</td>
+<td class="instruction">DEFB $05,$4D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38560_5x4" src="../images/udgs/udg38560_5x4.png" /> Tile 4D in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b08"></span>6B08</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b0b"></span>6B0B</td>
+<td class="instruction">DEFB $04,$52,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38600_4x4" src="../images/udgs/udg38600_4x4.png" /> Tile 52 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b0e"></span>6B0E</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b11"></span>6B11</td>
+<td class="instruction">DEFB $02,$71,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38848_2x4" src="../images/udgs/udg38848_2x4.png" /> Tile 71 in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b14"></span>6B14</td>
+<td class="instruction">DEFB $03,$72,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38856_3x4" src="../images/udgs/udg38856_3x4.png" /> Tile 72 in INK:MAGENTA, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b17"></span>6B17</td>
+<td class="instruction">DEFB $05,$4D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38560_5x4" src="../images/udgs/udg38560_5x4.png" /> Tile 4D in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b1a"></span>6B1A</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b1d"></span>6B1D</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b20"></span>6B20</td>
+<td class="instruction">DEFB $07,$42,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38472_7x4" src="../images/udgs/udg38472_7x4.png" /> Tile 42 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b23"></span>6B23</td>
+<td class="instruction">DEFB $02,$43,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38480_2x4" src="../images/udgs/udg38480_2x4.png" /> Tile 43 in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b26"></span>6B26</td>
+<td class="instruction">DEFB $04,$44,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38488_4x4" src="../images/udgs/udg38488_4x4.png" /> Tile 44 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b29"></span>6B29</td>
+<td class="instruction">DEFB $04,$52,$02</td>
+<td class="comment-1" rowspan="1"><img alt="udg38600_4x4" src="../images/udgs/udg38600_4x4.png" /> Tile 52 in INK:GREEN, PAPER:BLACK, repeated 02 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b2c"></span>6B2C</td>
+<td class="instruction">DEFB $07,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_7x4" src="../images/udgs/udg38768_7x4.png" /> Tile 67 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b2f"></span>6B2F</td>
+<td class="instruction">DEFB $02,$5F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38704_2x4" src="../images/udgs/udg38704_2x4.png" /> Tile 5F in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b32"></span>6B32</td>
+<td class="instruction">DEFB $07,$67,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38768_7x4" src="../images/udgs/udg38768_7x4.png" /> Tile 67 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b35"></span>6B35</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b38"></span>6B38</td>
+<td class="instruction">DEFB $05,$4D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38560_5x4" src="../images/udgs/udg38560_5x4.png" /> Tile 4D in INK:CYAN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b3b"></span>6B3B</td>
+<td class="instruction">DEFB $07,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_7x4" src="../images/udgs/udg38296_7x4.png" /> Tile 2C in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b3e"></span>6B3E</td>
+<td class="instruction">DEFB $07,$D2,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg39624_7x4" src="../images/udgs/udg39624_7x4.png" /> Tile D2 in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b41"></span>6B41</td>
+<td class="instruction">DEFB $07,$20,$0A</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_7x4" src="../images/udgs/udg38200_7x4.png" /> Tile 20 in INK:WHITE, PAPER:BLACK, repeated 0A times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b44"></span>6B44</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b47"></span>6B47</td>
+<td class="instruction">DEFB $07,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_7x4" src="../images/udgs/udg38296_7x4.png" /> Tile 2C in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b4a"></span>6B4A</td>
+<td class="instruction">DEFB $02,$5F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38704_2x4" src="../images/udgs/udg38704_2x4.png" /> Tile 5F in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b4d"></span>6B4D</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b50"></span>6B50</td>
+<td class="instruction">DEFB $07,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_7x4" src="../images/udgs/udg38296_7x4.png" /> Tile 2C in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b53"></span>6B53</td>
+<td class="instruction">DEFB $02,$73,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38864_2x4" src="../images/udgs/udg38864_2x4.png" /> Tile 73 in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b56"></span>6B56</td>
+<td class="instruction">DEFB $03,$74,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38872_3x4" src="../images/udgs/udg38872_3x4.png" /> Tile 74 in INK:MAGENTA, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b59"></span>6B59</td>
+<td class="instruction">DEFB $00,$20,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38200_0x4" src="../images/udgs/udg38200_0x4.png" /> Tile 20 in INK:BLACK, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b5c"></span>6B5C</td>
+<td class="instruction">DEFB $02,$5F,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38704_2x4" src="../images/udgs/udg38704_2x4.png" /> Tile 5F in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b5f"></span>6B5F</td>
+<td class="instruction">DEFB $07,$2C,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38296_7x4" src="../images/udgs/udg38296_7x4.png" /> Tile 2C in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b62"></span>6B62</td>
+<td class="instruction">DEFB $04,$45,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38496_4x4" src="../images/udgs/udg38496_4x4.png" /> Tile 45 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b65"></span>6B65</td>
+<td class="instruction">DEFB $02,$46,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38504_2x4" src="../images/udgs/udg38504_2x4.png" /> Tile 46 in INK:RED, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b68"></span>6B68</td>
+<td class="instruction">DEFB $04,$47,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38512_4x4" src="../images/udgs/udg38512_4x4.png" /> Tile 47 in INK:GREEN, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b6b"></span>6B6B</td>
+<td class="instruction">DEFB $07,$2D,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg38304_7x4" src="../images/udgs/udg38304_7x4.png" /> Tile 2D in INK:WHITE, PAPER:BLACK, repeated 01 times.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64B1.html">64B1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#684d">Map</a></td>
+<td class="next">
+Next: <a href="6B6E.html">6B6E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/26701.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

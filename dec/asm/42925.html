@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 42925</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 42925. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 42925" />
+<meta property="og:description" content="Airwolf: Routine at 42925. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/42925.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/42925.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 42925",
+"name": "Airwolf: Routine at 42925",
+"description": "Airwolf: Routine at 42925. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/42925.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 42925"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/42925.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42914.html">42914</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42925">Map</a></td>
+<td class="next">
+Next: <a href="42958.html">42958</a>
+</td>
+</tr>
+</table>
+<div class="description">42925: Clear Playing Area</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Clears the top two thirds of the screen, above the control panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Playing_Area</td>
+<td class="address-2"><span id="42925"></span>42925</td>
+<td class="instruction">LD HL,22528</td>
+<td class="comment-1" rowspan="2">Set a pointer to 22528 (attribute buffer) and a counter in <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42928"></span>42928</td>
+<td class="instruction">LD BC,0</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Playing_Area_Attributes</td>
+<td class="address-2"><span id="42931"></span>42931</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Write INK:BLACK, PAPER:BLACK to the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42933"></span>42933</td>
+<td class="instruction">INC BC</td>
+<td class="comment-1" rowspan="2">Increase the counter and move on to the next attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42934"></span>42934</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42935"></span>42935</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42925.html#42931">Clear_Playing_Area_Attributes</a> until 512 attributes have been cleared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42937"></span>42937</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42938"></span>42938</td>
+<td class="instruction">JR NZ,<a href="42925.html#42931">Clear_Playing_Area_Attributes</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42940"></span>42940</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42941"></span>42941</td>
+<td class="instruction">LD HL,16384</td>
+<td class="comment-1" rowspan="2">Set a pointer to 16384 (screen buffer) and a counter in <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42944"></span>42944</td>
+<td class="instruction">LD BC,0</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Playing_Area_Screen</td>
+<td class="address-2"><span id="42947"></span>42947</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Write 0 to the screen buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42949"></span>42949</td>
+<td class="instruction">INC BC</td>
+<td class="comment-1" rowspan="2">Increase the counter and move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42950"></span>42950</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42951"></span>42951</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42925.html#42947">Clear_Playing_Area_Screen</a> until 4096 bytes have been cleared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42953"></span>42953</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42954"></span>42954</td>
+<td class="instruction">JR NZ,<a href="42925.html#42947">Clear_Playing_Area_Screen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42956"></span>42956</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Write 0 to <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42957"></span>42957</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42914.html">42914</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42925">Map</a></td>
+<td class="next">
+Next: <a href="42958.html">42958</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/A7AD.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

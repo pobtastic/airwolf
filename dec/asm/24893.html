@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 24893</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 24893. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 24893" />
+<meta property="og:description" content="Airwolf: Routine at 24893. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/24893.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/24893.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 24893",
+"name": "Airwolf: Routine at 24893",
+"description": "Airwolf: Routine at 24893. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/24893.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 24893"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/24893.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24892.html">24892</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#24893">Map</a></td>
+<td class="next">
+Next: <a href="24987.html">24987</a>
+</td>
+</tr>
+</table>
+<div class="description">24893: Scroll Rows</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="24009.html">Scroll_Room</a>.
+</div>
+<div class="paragraph">
+Scrolls in the 16 rows of a new room, one row of 32 tiles at a time, for <a href="24009.html">Scroll_Room</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Rows</td>
+<td class="address-2"><span id="24893"></span>24893</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="1">Set a row counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24895"></span>
+<div class="comments">
+<div class="paragraph">
+Each time round this loop, the whole screen moves up or down by one character, which leaves a row free for the next part of the new room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Rows_Loop</td>
+<td class="address-2"><span id="24895"></span>24895</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24896"></span>24896</td>
+<td class="instruction">CALL <a href="24009.html#24019">Scroll_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="24009.html#24019">Scroll_Screen</a> to scroll the screen by one character.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24899"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the new row from left to right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24899"></span>24899</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="1">Set a column counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Rows_Tile</td>
+<td class="address-2"><span id="24901"></span>24901</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24902"></span>24902</td>
+<td class="instruction">LD HL,(24890)</td>
+<td class="comment-1" rowspan="2">Fetch the next tile from the buffer, using the pointer at *<a href="24890.html">Scroll_Buffer_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24905"></span>24905</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24906"></span>24906</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="24893.html#24918">Scroll_Rows_Draw_Tile</a> if bit 7 of the tile is not set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24908"></span>24908</td>
+<td class="instruction">JR Z,<a href="24893.html#24918">Scroll_Rows_Draw_Tile</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24910"></span>
+<div class="comments">
+<div class="paragraph">
+Printable characters stop at 127, so tiles from 128 upwards are drawn as lower characters, from a font further on in the tile set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24910"></span>24910</td>
+<td class="instruction">SUB 96</td>
+<td class="comment-1" rowspan="1">Tiles 128 and above are 96 lower, in the font 768 bytes higher.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24912"></span>24912</td>
+<td class="instruction">LD HL,23607</td>
+<td class="comment-1" rowspan="4">Move *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> on by 768.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24915"></span>24915</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24916"></span>24916</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24917"></span>24917</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24918"></span>
+<div class="comments">
+<div class="paragraph">
+Both kinds of tile continue here, with the character to draw in <span class="register">A</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Rows_Draw_Tile</td>
+<td class="address-2"><span id="24918"></span>24918</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the tile on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24919"></span>24919</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="3">Convert the column counter into the column number in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24921"></span>24921</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24922"></span>24922</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24923"></span>24923</td>
+<td class="instruction">LD A,(24892)</td>
+<td class="comment-1" rowspan="2">Fetch the row number from *<a href="24892.html">Scroll_Position</a> into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24926"></span>24926</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24927"></span>24927</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the tile from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24928"></span>24928</td>
+<td class="instruction">CALL <a href="49200.html">Draw_Tile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49200.html">Draw_Tile</a> to draw the tile.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24931"></span>
+<div class="comments">
+<div class="paragraph">
+The tile has been drawn. Undo any change made to the font, then colour the tile using its attribute from the second half of the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24931"></span>24931</td>
+<td class="instruction">LD A,(23729)</td>
+<td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> back at the tile set of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24934"></span>24934</td>
+<td class="instruction">LD (23607),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24937"></span>24937</td>
+<td class="instruction">LD HL,(24890)</td>
+<td class="comment-1" rowspan="3">Move *<a href="24890.html">Scroll_Buffer_Pointer</a> on to the next tile in the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24940"></span>24940</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24941"></span>24941</td>
+<td class="instruction">LD (24890),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24944"></span>24944</td>
+<td class="instruction">LD DE,512</td>
+<td class="comment-1" rowspan="3">Fetch the attribute that goes with the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24947"></span>24947</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24948"></span>24948</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24949"></span>24949</td>
+<td class="instruction">LD HL,(24987)</td>
+<td class="comment-1" rowspan="2">Write it to the attribute buffer at *<a href="24987.html">Scroll_Attribute_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24952"></span>24952</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24953"></span>24953</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move *<a href="24987.html">Scroll_Attribute_Pointer</a> on to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24954"></span>24954</td>
+<td class="instruction">LD (24987),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24957"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on until the row is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24957"></span>24957</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the column counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24958"></span>24958</td>
+<td class="instruction">DJNZ <a href="24893.html#24901">Scroll_Rows_Tile</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="24893.html#24901">Scroll_Rows_Tile</a> until all 32 columns are done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24960"></span>
+<div class="comments">
+<div class="paragraph">
+The row is finished. The buffer pointer has already reached the start of the row below, which is the next one when moving down. When moving up, *<a href="24888.html">Scroll_Buffer_Step</a> takes it back two rows, to the row above the one just drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24960"></span>24960</td>
+<td class="instruction">LD HL,(24890)</td>
+<td class="comment-1" rowspan="4">Take *<a href="24888.html">Scroll_Buffer_Step</a> away from *<a href="24890.html">Scroll_Buffer_Pointer</a>, to move it to the start of the next row of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24963"></span>24963</td>
+<td class="instruction">LD DE,(24888)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24967"></span>24967</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24969"></span>24969</td>
+<td class="instruction">LD (24890),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24972"></span>
+<div class="comments">
+<div class="paragraph">
+The new row is always drawn in the same place, so go back to the start of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24972"></span>24972</td>
+<td class="instruction">LD HL,(24987)</td>
+<td class="comment-1" rowspan="4">Move *<a href="24987.html">Scroll_Attribute_Pointer</a> back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24975"></span>24975</td>
+<td class="instruction">LD DE,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24978"></span>24978</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24980"></span>24980</td>
+<td class="instruction">LD (24987),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24983"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on until the whole room is on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24983"></span>24983</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24984"></span>24984</td>
+<td class="instruction">DJNZ <a href="24893.html#24895">Scroll_Rows_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="24893.html#24895">Scroll_Rows_Loop</a> until all 16 rows are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="24986"></span>24986</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24892.html">24892</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#24893">Map</a></td>
+<td class="next">
+Next: <a href="24987.html">24987</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/613D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

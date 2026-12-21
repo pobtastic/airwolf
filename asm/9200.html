@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Game status buffer entry at 9200</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Game status buffer entry at 9200. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Game status buffer entry at 9200" />
+<meta property="og:description" content="Airwolf: Game status buffer entry at 9200. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/9200.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/9200.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Game status buffer entry at 9200",
+"name": "Airwolf: Game status buffer entry at 9200",
+"description": "Airwolf: Game status buffer entry at 9200. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/9200.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 9200"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/9200.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="91FE.html">91FE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9200">Map</a></td>
+<td class="next">
+Next: <a href="924B.html">924B</a>
+</td>
+</tr>
+</table>
+<div class="description">9200: Sprite Table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Three entries of 19 bytes, laid out as the work area at <a href="91C4.html">Sprite_Work</a>. The first is always the helicopter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9200"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sprite_Table</td>
+<td class="address-1"><span id="9200"></span>9200</td>
+<td class="instruction">DEFW $4D02</td>
+<td class="comment-1" rowspan="1">The screen address of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9202"></span>9202</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">The pixel offset of the sprite within the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9203"></span>9203</td>
+<td class="instruction">DEFW $4873</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9205"></span>9205</td>
+<td class="instruction">DEFW $3C00</td>
+<td class="comment-1" rowspan="1">A copy of the graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9207"></span>9207</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Width counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9208"></span>9208</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Height counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9209"></span>9209</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920a"></span>920A</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Height in pixel lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920b"></span>920B</td>
+<td class="instruction">DEFW $0DDA</td>
+<td class="comment-1" rowspan="1">Screen order of the position (see <a href="91AF.html">Screen_Order</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920d"></span>920D</td>
+<td class="instruction">DEFB $78</td>
+<td class="comment-1" rowspan="1">Low byte of the graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920e"></span>920E</td>
+<td class="instruction">DEFB $F7</td>
+<td class="comment-1" rowspan="1">High byte of the graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920f"></span>920F</td>
+<td class="instruction">DEFW $435A</td>
+<td class="comment-1" rowspan="1">Old position (<span class="register">C</span> across, <span class="register">B</span> up from the bottom).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9211"></span>9211</td>
+<td class="instruction">DEFB $5A</td>
+<td class="comment-1" rowspan="1">Low byte of the new position (the column).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9212"></span>9212</td>
+<td class="instruction">DEFB $43</td>
+<td class="comment-1" rowspan="1">High byte of the new position (the pixel line up from the bottom).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9213"></span>9213</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">State (see <a href="8CD1.html">Update_Sprite</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9214"></span>9214</td>
+<td class="instruction">DEFW <a href="F578.html#f778">$F778</a></td>
+<td class="comment-1" rowspan="1">Old graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9216"></span>9216</td>
+<td class="instruction">DEFB $17</td>
+<td class="comment-1" rowspan="1">Colour (INK).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9217"></span>9217</td>
+<td class="instruction">DEFB $DC</td>
+<td class="comment-1" rowspan="1">Background colour (INK).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9218"></span>9218</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1">Saved colour.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9219"></span>
+<div class="comments">
+<div class="paragraph">
+The second sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sprite_Second</td>
+<td class="address-1"><span id="9219"></span>9219</td>
+<td class="instruction">DEFW $4F6E</td>
+<td class="comment-1" rowspan="1">The screen address of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="921b"></span>921B</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">The pixel offset of the sprite within the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="921c"></span>921C</td>
+<td class="instruction">DEFW $1650</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="921e"></span>921E</td>
+<td class="instruction">DEFW <a href="F9F8.html">$F9F8</a></td>
+<td class="comment-1" rowspan="1">A copy of the graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9220"></span>9220</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9221"></span>9221</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Height counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9222"></span>9222</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9223"></span>9223</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Height in pixel lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9224"></span>9224</td>
+<td class="instruction">DEFW $D433</td>
+<td class="comment-1" rowspan="1">Screen order of the position (see <a href="91AF.html">Screen_Order</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9226"></span>9226</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Low byte of the graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9227"></span>9227</td>
+<td class="instruction">DEFB $FA</td>
+<td class="comment-1" rowspan="1">High byte of the graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9228"></span>9228</td>
+<td class="instruction">DEFW <a href="4000.html#5660">$5660</a></td>
+<td class="comment-1" rowspan="1">Old position (<span class="register">C</span> across, <span class="register">B</span> up from the bottom).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922a"></span>922A</td>
+<td class="instruction">DEFB $60</td>
+<td class="comment-1" rowspan="1">Low byte of the new position (the column).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922b"></span>922B</td>
+<td class="instruction">DEFB $56</td>
+<td class="comment-1" rowspan="1">High byte of the new position (the pixel line up from the bottom).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922c"></span>922C</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">State (see <a href="8CD1.html">Update_Sprite</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922d"></span>922D</td>
+<td class="instruction">DEFW <a href="F9F8.html#fa08">$FA08</a></td>
+<td class="comment-1" rowspan="1">Old graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922f"></span>922F</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Colour (INK).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9230"></span>9230</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Background colour (INK).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9231"></span>9231</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Saved colour.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9232"></span>
+<div class="comments">
+<div class="paragraph">
+The third sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sprite_Third</td>
+<td class="address-1"><span id="9232"></span>9232</td>
+<td class="instruction">DEFW $4EA5</td>
+<td class="comment-1" rowspan="1">The screen address of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9234"></span>9234</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">The pixel offset of the sprite within the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9235"></span>9235</td>
+<td class="instruction">DEFW $020C</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9237"></span>9237</td>
+<td class="instruction">DEFW $A91A</td>
+<td class="comment-1" rowspan="1">A copy of the graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9239"></span>9239</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923a"></span>923A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Height counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923b"></span>923B</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923c"></span>923C</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Height in pixel lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923d"></span>923D</td>
+<td class="instruction">DEFW $0DF3</td>
+<td class="comment-1" rowspan="1">Screen order of the position (see <a href="91AF.html">Screen_Order</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923f"></span>923F</td>
+<td class="instruction">DEFB $1A</td>
+<td class="comment-1" rowspan="1">Low byte of the graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9240"></span>9240</td>
+<td class="instruction">DEFB $A9</td>
+<td class="comment-1" rowspan="1">High byte of the graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9241"></span>9241</td>
+<td class="instruction">DEFW $4818</td>
+<td class="comment-1" rowspan="1">Old position (<span class="register">C</span> across, <span class="register">B</span> up from the bottom).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9243"></span>9243</td>
+<td class="instruction">DEFB $18</td>
+<td class="comment-1" rowspan="1">Low byte of the new position (the column).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9244"></span>9244</td>
+<td class="instruction">DEFB $48</td>
+<td class="comment-1" rowspan="1">High byte of the new position (the pixel line up from the bottom).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9245"></span>9245</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">State (see <a href="8CD1.html">Update_Sprite</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9246"></span>9246</td>
+<td class="instruction">DEFW $A91A</td>
+<td class="comment-1" rowspan="1">Old graphic pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9248"></span>9248</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Colour (INK).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9249"></span>9249</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Background colour (INK).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="924a"></span>924A</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Saved colour.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="91FE.html">91FE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9200">Map</a></td>
+<td class="next">
+Next: <a href="924B.html">924B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/37376.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Data at 93A8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Data at 93A8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Data at 93A8" />
+<meta property="og:description" content="Airwolf: Data at 93A8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/93A8.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/93A8.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Data at 93A8",
+"name": "Airwolf: Data at 93A8",
+"description": "Airwolf: Data at 93A8. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/93A8.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 93A8"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/93A8.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="93A6.html">93A6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#93a8">Map</a></td>
+<td class="next">
+Next: <a href="94F2.html">94F2</a>
+</td>
+</tr>
+</table>
+<div class="description">93A8: Graphics: Glow</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Five frames of attributes which <a href="C1E5.html">Room_Ten_Handler</a> pokes into the attribute buffer in room 0A, to make a glow that grows and shrinks. Each frame is the number of rows followed by 0D attributes for each row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="93a8"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-1" src="../images/udgs/glow-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-2" src="../images/udgs/glow-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-3" src="../images/udgs/glow-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-4" src="../images/udgs/glow-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="glow-5" src="../images/udgs/glow-5.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Frame 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Glow</td>
+<td class="address-1"><span id="93a8"></span>93A8</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a9"></span>93A9</td>
+<td class="instruction">DEFB $07,$06,$00,$00,$07,$06,$00,$00,$07,$06,$00,$00,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="93b6"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b6"></span>93B6</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b7"></span>93B7</td>
+<td class="instruction">DEFB $07,$06,$00,$38,$3F,$3E,$00,$00,$07,$06,$00,$00,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c4"></span>93C4</td>
+<td class="instruction">DEFB $00,$00,$10,$30,$38,$38,$30,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d1"></span>93D1</td>
+<td class="instruction">DEFB $00,$00,$00,$10,$30,$30,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="93de"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93de"></span>93DE</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93df"></span>93DF</td>
+<td class="instruction">DEFB $07,$06,$38,$38,$3F,$3E,$30,$00,$07,$06,$00,$00,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ec"></span>93EC</td>
+<td class="instruction">DEFB $00,$10,$30,$38,$30,$38,$10,$10,$10,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f9"></span>93F9</td>
+<td class="instruction">DEFB $00,$00,$10,$10,$10,$30,$30,$30,$10,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9406"></span>9406</td>
+<td class="instruction">DEFB $00,$00,$00,$10,$30,$10,$30,$10,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9413"></span>9413</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$10,$10,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9420"></span>9420</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9421"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9421"></span>9421</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9422"></span>9422</td>
+<td class="instruction">DEFB $07,$16,$30,$38,$3F,$3E,$38,$38,$37,$16,$16,$00,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="942f"></span>942F</td>
+<td class="instruction">DEFB $30,$10,$30,$30,$38,$30,$38,$30,$30,$30,$10,$10,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="943c"></span>943C</td>
+<td class="instruction">DEFB $10,$30,$10,$30,$38,$38,$30,$10,$30,$30,$10,$10,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9449"></span>9449</td>
+<td class="instruction">DEFB $10,$10,$30,$30,$10,$30,$30,$10,$10,$10,$10,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9456"></span>9456</td>
+<td class="instruction">DEFB $00,$10,$10,$10,$30,$10,$30,$30,$10,$30,$10,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9463"></span>9463</td>
+<td class="instruction">DEFB $00,$00,$00,$10,$30,$30,$10,$10,$10,$10,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9470"></span>9470</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$10,$10,$30,$10,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="947d"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="947d"></span>947D</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1">Number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="947e"></span>947E</td>
+<td class="instruction">DEFB $07,$16,$38,$38,$3F,$3E,$38,$38,$3F,$36,$30,$10,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="948b"></span>948B</td>
+<td class="instruction">DEFB $10,$10,$30,$38,$30,$38,$38,$30,$38,$30,$10,$30,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9498"></span>9498</td>
+<td class="instruction">DEFB $10,$30,$10,$30,$38,$38,$30,$38,$30,$30,$30,$30,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94a5"></span>94A5</td>
+<td class="instruction">DEFB $10,$10,$30,$30,$30,$30,$38,$30,$30,$30,$10,$30,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94b2"></span>94B2</td>
+<td class="instruction">DEFB $00,$10,$30,$10,$30,$30,$10,$10,$30,$10,$30,$10,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94bf"></span>94BF</td>
+<td class="instruction">DEFB $10,$30,$10,$10,$10,$10,$30,$30,$10,$10,$30,$10,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94cc"></span>94CC</td>
+<td class="instruction">DEFB $00,$10,$30,$10,$30,$30,$10,$30,$10,$30,$10,$10,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94d9"></span>94D9</td>
+<td class="instruction">DEFB $00,$00,$00,$10,$30,$10,$10,$10,$30,$10,$10,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94e6"></span>94E6</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$10,$10,$00,$10,$10,$10,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="93A6.html">93A6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#93a8">Map</a></td>
+<td class="next">
+Next: <a href="94F2.html">94F2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/37800.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

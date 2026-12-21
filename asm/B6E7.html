@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at B6E7</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at B6E7. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at B6E7" />
+<meta property="og:description" content="Airwolf: Routine at B6E7. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/B6E7.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/B6E7.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at B6E7",
+"name": "Airwolf: Routine at B6E7",
+"description": "Airwolf: Routine at B6E7. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/B6E7.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B6E7"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/B6E7.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B5D3.html">B5D3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b6e7">Map</a></td>
+<td class="next">
+Next: <a href="B8C4.html">B8C4</a>
+</td>
+</tr>
+</table>
+<div class="description">B6E7: Set Room Handlers</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B260.html">Start_Life</a>.
+</div>
+<div class="paragraph">
+Sets the routines which <a href="AD5E.html">Main_Loop</a> calls every time round the loop while the helicopter is in a room. Most rooms have none, so all of them point at <a href="E7E6.html">Do_Nothing</a>, which just returns.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">EC54</td>
+<td class="register-desc">Room number</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers</td>
+<td class="address-2"><span id="b6e7"></span>B6E7</td>
+<td class="instruction">LD HL,$E7E4</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a href="E7E4.html">E7E4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6ea"></span>B6EA</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6eb"></span>B6EB</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6ee"></span>B6EE</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6ef"></span>B6EF</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6f0"></span>B6F0</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6f1"></span>B6F1</td>
+<td class="instruction">LD HL,$E7E6</td>
+<td class="comment-1" rowspan="2">Write <a href="E7E6.html">Do_Nothing</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6f4"></span>B6F4</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6f7"></span>B6F7</td>
+<td class="instruction">LD HL,$E7E6</td>
+<td class="comment-1" rowspan="2">Write <a href="E7E6.html">Do_Nothing</a> to *<a href="EA60.html#ec8c">Room_Handler_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6fa"></span>B6FA</td>
+<td class="instruction">LD ($EC8C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b6fd"></span>B6FD</td>
+<td class="instruction">LD HL,$E7E6</td>
+<td class="comment-1" rowspan="2">Write <a href="E7E6.html">Do_Nothing</a> to *<a href="EA60.html#eca4">Room_Handler_Three</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b700"></span>B700</td>
+<td class="instruction">LD ($ECA4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b703"></span>B703</td>
+<td class="instruction">LD HL,$E7E6</td>
+<td class="comment-1" rowspan="2">Write <a href="E7E6.html">Do_Nothing</a> to *<a href="EA60.html#ecac">Room_Handler_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b706"></span>B706</td>
+<td class="instruction">LD ($ECAC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b709"></span>B709</td>
+<td class="instruction">LD HL,($EC54)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b71c">Set_Room_Handlers_Test_Room_Three</a> if *<a href="EA60.html#ec54">Room_Parameter</a> is not equal to 0002.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b70c"></span>B70C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b70d"></span>B70D</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b710"></span>B710</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b711"></span>B711</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b713"></span>B713</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b716"></span>B716</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b71c">Set_Room_Handlers_Test_Room_Three</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b719"></span>B719</td>
+<td class="instruction">JP <a href="B6E7.html#b7b5">Set_Room_Handlers_Room_Two</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b7b5">Set_Room_Handlers_Room_Two</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b71c"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't room 02, so check for room 03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Test_Room_Three</td>
+<td class="address-2"><span id="b71c"></span>B71C</td>
+<td class="instruction">LD HL,($EC54)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b72f">Set_Room_Handlers_Test_Room_Seven</a> if *<a href="EA60.html#ec54">Room_Parameter</a> is not equal to 0003.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b71f"></span>B71F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b720"></span>B720</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b723"></span>B723</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b724"></span>B724</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b726"></span>B726</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b729"></span>B729</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b72f">Set_Room_Handlers_Test_Room_Seven</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b72c"></span>B72C</td>
+<td class="instruction">JP <a href="B6E7.html#b7d0">Set_Room_Handlers_Room_Three</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b7d0">Set_Room_Handlers_Room_Three</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b72f"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't room 03, so check for room 07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Test_Room_Seven</td>
+<td class="address-2"><span id="b72f"></span>B72F</td>
+<td class="instruction">LD HL,($EC54)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b742">Set_Room_Handlers_Test_Room_Eight</a> if *<a href="EA60.html#ec54">Room_Parameter</a> is not equal to 0007.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b732"></span>B732</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b733"></span>B733</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b736"></span>B736</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b737"></span>B737</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b739"></span>B739</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b73c"></span>B73C</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b742">Set_Room_Handlers_Test_Room_Eight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b73f"></span>B73F</td>
+<td class="instruction">JP <a href="B6E7.html#b7eb">Set_Room_Handlers_Room_Seven</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b7eb">Set_Room_Handlers_Room_Seven</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b742"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't room 07, so check for room 08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Test_Room_Eight</td>
+<td class="address-2"><span id="b742"></span>B742</td>
+<td class="instruction">LD HL,($EC54)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b755">Set_Room_Handlers_Test_Room_Ten</a> if *<a href="EA60.html#ec54">Room_Parameter</a> is not equal to 0008.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b745"></span>B745</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b746"></span>B746</td>
+<td class="instruction">LD HL,$0008</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b749"></span>B749</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b74a"></span>B74A</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b74c"></span>B74C</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b74f"></span>B74F</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b755">Set_Room_Handlers_Test_Room_Ten</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b752"></span>B752</td>
+<td class="instruction">JP <a href="B6E7.html#b800">Set_Room_Handlers_Room_Eight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b800">Set_Room_Handlers_Room_Eight</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b755"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't room 08, so check for room 0A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Test_Room_Ten</td>
+<td class="address-2"><span id="b755"></span>B755</td>
+<td class="instruction">LD HL,($EC54)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b768">Set_Room_Handlers_Test_Room_Eleven</a> if *<a href="EA60.html#ec54">Room_Parameter</a> is not equal to 000A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b758"></span>B758</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b759"></span>B759</td>
+<td class="instruction">LD HL,$000A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b75c"></span>B75C</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b75d"></span>B75D</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b75f"></span>B75F</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b762"></span>B762</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b768">Set_Room_Handlers_Test_Room_Eleven</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b765"></span>B765</td>
+<td class="instruction">JP <a href="B6E7.html#b80f">Set_Room_Handlers_Room_Ten</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b80f">Set_Room_Handlers_Room_Ten</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b768"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't room 0A, so check for room 0B.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Test_Room_Eleven</td>
+<td class="address-2"><span id="b768"></span>B768</td>
+<td class="instruction">LD HL,($EC54)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b77b">Set_Room_Handlers_Test_Room_Twelve</a> if *<a href="EA60.html#ec54">Room_Parameter</a> is not equal to 000B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b76b"></span>B76B</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b76c"></span>B76C</td>
+<td class="instruction">LD HL,$000B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b76f"></span>B76F</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b770"></span>B770</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b772"></span>B772</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b775"></span>B775</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b77b">Set_Room_Handlers_Test_Room_Twelve</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b778"></span>B778</td>
+<td class="instruction">JP <a href="B6E7.html#b81e">Set_Room_Handlers_Room_Eleven</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b81e">Set_Room_Handlers_Room_Eleven</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b77b"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't room 0B, so check for room 0C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Test_Room_Twelve</td>
+<td class="address-2"><span id="b77b"></span>B77B</td>
+<td class="instruction">LD HL,($EC54)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b78e">Set_Room_Handlers_Test_Room_Fourteen</a> if *<a href="EA60.html#ec54">Room_Parameter</a> is not equal to 000C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b77e"></span>B77E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b77f"></span>B77F</td>
+<td class="instruction">LD HL,$000C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b782"></span>B782</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b783"></span>B783</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b785"></span>B785</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b788"></span>B788</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b78e">Set_Room_Handlers_Test_Room_Fourteen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b78b"></span>B78B</td>
+<td class="instruction">JP <a href="B6E7.html#b82d">Set_Room_Handlers_Room_Twelve</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b82d">Set_Room_Handlers_Room_Twelve</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b78e"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't room 0C, so check for room 0E.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Test_Room_Fourteen</td>
+<td class="address-2"><span id="b78e"></span>B78E</td>
+<td class="instruction">LD HL,($EC54)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b7a1">Set_Room_Handlers_Test_Room_Sixteen</a> if *<a href="EA60.html#ec54">Room_Parameter</a> is not equal to 000E.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b791"></span>B791</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b792"></span>B792</td>
+<td class="instruction">LD HL,$000E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b795"></span>B795</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b796"></span>B796</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b798"></span>B798</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b79b"></span>B79B</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b7a1">Set_Room_Handlers_Test_Room_Sixteen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b79e"></span>B79E</td>
+<td class="instruction">JP <a href="B6E7.html#b83c">Set_Room_Handlers_Room_Fourteen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b83c">Set_Room_Handlers_Room_Fourteen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b7a1"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't room 0E, so check for room 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Test_Room_Sixteen</td>
+<td class="address-2"><span id="b7a1"></span>B7A1</td>
+<td class="instruction">LD HL,($EC54)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b7b4">Set_Room_Handlers_Return</a> if *<a href="EA60.html#ec54">Room_Parameter</a> is not equal to 0010.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7a4"></span>B7A4</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7a5"></span>B7A5</td>
+<td class="instruction">LD HL,$0010</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7a8"></span>B7A8</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7a9"></span>B7A9</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7ab"></span>B7AB</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7ae"></span>B7AE</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b7b4">Set_Room_Handlers_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7b1"></span>B7B1</td>
+<td class="instruction">JP <a href="B6E7.html#b869">Set_Room_Handlers_Room_Sixteen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b869">Set_Room_Handlers_Room_Sixteen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b7b4"></span>
+<div class="comments">
+<div class="paragraph">
+Either the handlers have been set up, or the room doesn't have any.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Return</td>
+<td class="address-2"><span id="b7b4"></span>B7B4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b7b5"></span>
+<div class="comments">
+<div class="paragraph">
+Room 02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Two</td>
+<td class="address-2"><span id="b7b5"></span>B7B5</td>
+<td class="instruction">LD HL,$A942</td>
+<td class="comment-1" rowspan="2">Write <a href="A942.html">Room_Two_Handler</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7b8"></span>B7B8</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7bb"></span>B7BB</td>
+<td class="instruction">LD HL,$FFFD</td>
+<td class="comment-1" rowspan="6">Write 02 to *<a href="FFFD.html">Room_Two_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7be"></span>B7BE</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7bf"></span>B7BF</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7c2"></span>B7C2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7c3"></span>B7C3</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7c4"></span>B7C4</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7c5"></span>B7C5</td>
+<td class="instruction">LD HL,$FFFC</td>
+<td class="comment-1" rowspan="6">Write 0A to *<a href="FFFC.html">Room_Two_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7c8"></span>B7C8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7c9"></span>B7C9</td>
+<td class="instruction">LD HL,$000A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7cc"></span>B7CC</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7cd"></span>B7CD</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7ce"></span>B7CE</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7cf"></span>B7CF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b7d0"></span>
+<div class="comments">
+<div class="paragraph">
+Room 03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Three</td>
+<td class="address-2"><span id="b7d0"></span>B7D0</td>
+<td class="instruction">LD HL,$A98A</td>
+<td class="comment-1" rowspan="2">Write <a href="A98A.html">Room_Three_Handler</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7d3"></span>B7D3</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7d6"></span>B7D6</td>
+<td class="instruction">LD HL,$FFFB</td>
+<td class="comment-1" rowspan="6">Write 03 to *<a href="FFFB.html">Room_Three_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7d9"></span>B7D9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7da"></span>B7DA</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7dd"></span>B7DD</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7de"></span>B7DE</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7df"></span>B7DF</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e0"></span>B7E0</td>
+<td class="instruction">LD HL,$FFFA</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a href="FFFA.html">Room_Three_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e3"></span>B7E3</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e4"></span>B7E4</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e7"></span>B7E7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e8"></span>B7E8</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e9"></span>B7E9</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7ea"></span>B7EA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b7eb"></span>
+<div class="comments">
+<div class="paragraph">
+Room 07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Seven</td>
+<td class="address-2"><span id="b7eb"></span>B7EB</td>
+<td class="instruction">LD HL,$D17B</td>
+<td class="comment-1" rowspan="2">Write <a href="D17B.html">Sweep_Falling_Beam</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7ee"></span>B7EE</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7f1"></span>B7F1</td>
+<td class="instruction">LD HL,$CF8C</td>
+<td class="comment-1" rowspan="2">Write <a href="CF8C.html">Sweep_Rising_Beam</a> to *<a href="EA60.html#ec8c">Room_Handler_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7f4"></span>B7F4</td>
+<td class="instruction">LD ($EC8C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7f7"></span>B7F7</td>
+<td class="instruction">LD HL,$D905</td>
+<td class="comment-1" rowspan="2">Write <a href="D905.html">Flash_Lights</a> to *<a href="EA60.html#eca4">Room_Handler_Three</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7fa"></span>B7FA</td>
+<td class="instruction">LD ($ECA4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7fd"></span>B7FD</td>
+<td class="instruction">JP <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b800"></span>
+<div class="comments">
+<div class="paragraph">
+Room 08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Eight</td>
+<td class="address-2"><span id="b800"></span>B800</td>
+<td class="instruction">LD HL,$D6A3</td>
+<td class="comment-1" rowspan="2">Write <a href="D6A3.html">Flash_Vertical_Beam</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b803"></span>B803</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b806"></span>B806</td>
+<td class="instruction">LD HL,$D7CF</td>
+<td class="comment-1" rowspan="2">Write <a href="D7CF.html">Flash_Horizontal_Beam</a> to *<a href="EA60.html#ec8c">Room_Handler_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b809"></span>B809</td>
+<td class="instruction">LD ($EC8C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b80c"></span>B80C</td>
+<td class="instruction">JP <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b80f"></span>
+<div class="comments">
+<div class="paragraph">
+Room 0A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Ten</td>
+<td class="address-2"><span id="b80f"></span>B80F</td>
+<td class="instruction">LD HL,$C1E5</td>
+<td class="comment-1" rowspan="2">Write <a href="C1E5.html">Room_Ten_Handler</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b812"></span>B812</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b815"></span>B815</td>
+<td class="instruction">LD HL,$D7CF</td>
+<td class="comment-1" rowspan="2">Write <a href="D7CF.html">Flash_Horizontal_Beam</a> to *<a href="EA60.html#ec8c">Room_Handler_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b818"></span>B818</td>
+<td class="instruction">LD ($EC8C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b81b"></span>B81B</td>
+<td class="instruction">JP <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b81e"></span>
+<div class="comments">
+<div class="paragraph">
+Room 0B.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Eleven</td>
+<td class="address-2"><span id="b81e"></span>B81E</td>
+<td class="instruction">LD HL,$C6F9</td>
+<td class="comment-1" rowspan="2">Write <a href="C6F9.html">Fire_Gun</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b821"></span>B821</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b824"></span>B824</td>
+<td class="instruction">LD HL,$D6A3</td>
+<td class="comment-1" rowspan="2">Write <a href="D6A3.html">Flash_Vertical_Beam</a> to *<a href="EA60.html#ec8c">Room_Handler_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b827"></span>B827</td>
+<td class="instruction">LD ($EC8C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b82a"></span>B82A</td>
+<td class="instruction">JP <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b82d"></span>
+<div class="comments">
+<div class="paragraph">
+Room 0C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Twelve</td>
+<td class="address-2"><span id="b82d"></span>B82D</td>
+<td class="instruction">LD HL,$C6F9</td>
+<td class="comment-1" rowspan="2">Write <a href="C6F9.html">Fire_Gun</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b830"></span>B830</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b833"></span>B833</td>
+<td class="instruction">LD HL,$D7CF</td>
+<td class="comment-1" rowspan="2">Write <a href="D7CF.html">Flash_Horizontal_Beam</a> to *<a href="EA60.html#ec8c">Room_Handler_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b836"></span>B836</td>
+<td class="instruction">LD ($EC8C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b839"></span>B839</td>
+<td class="instruction">JP <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b83c"></span>
+<div class="comments">
+<div class="paragraph">
+Room 0E, which also has a third sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Fourteen</td>
+<td class="address-2"><span id="b83c"></span>B83C</td>
+<td class="instruction">LD HL,$91C3</td>
+<td class="comment-1" rowspan="6">Write 03 to *<a href="91C3.html">Sprite_Count</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b83f"></span>B83F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b840"></span>B840</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b843"></span>B843</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b844"></span>B844</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b845"></span>B845</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b846"></span>B846</td>
+<td class="instruction">LD HL,$E80E</td>
+<td class="comment-1" rowspan="6">Write 42 to *<a href="E80E.html">Room_Fourteen_Box</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b849"></span>B849</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84a"></span>B84A</td>
+<td class="instruction">LD HL,$0042</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84d"></span>B84D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84e"></span>B84E</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84f"></span>B84F</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b850"></span>B850</td>
+<td class="instruction">LD HL,$E80F</td>
+<td class="comment-1" rowspan="6">Write 64 to *<a href="E80E.html#e80f">E80F</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b853"></span>B853</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b854"></span>B854</td>
+<td class="instruction">LD HL,$0064</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b857"></span>B857</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b858"></span>B858</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b859"></span>B859</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b85a"></span>B85A</td>
+<td class="instruction">LD HL,$8B03</td>
+<td class="comment-1" rowspan="2">Write <a href="8B03.html">Room_Fourteen_Handler</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b85d"></span>B85D</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b860"></span>B860</td>
+<td class="instruction">LD HL,$D7CF</td>
+<td class="comment-1" rowspan="2">Write <a href="D7CF.html">Flash_Horizontal_Beam</a> to *<a href="EA60.html#ec8c">Room_Handler_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b863"></span>B863</td>
+<td class="instruction">LD ($EC8C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b866"></span>B866</td>
+<td class="instruction">JP <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b8b8">Set_Room_Handlers_Setup</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b869"></span>
+<div class="comments">
+<div class="paragraph">
+Room 10, which also blanks out tiles in room 0C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Sixteen</td>
+<td class="address-2"><span id="b869"></span>B869</td>
+<td class="instruction">LD HL,$84C1</td>
+<td class="comment-1" rowspan="2">Write <a href="8227.html#84c1">84C1</a> to *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b86c"></span>B86C</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Tiles</td>
+<td class="address-2"><span id="b86f"></span>B86F</td>
+<td class="instruction">LD HL,($ED2C)</td>
+<td class="comment-1" rowspan="6">Write 07 to the address held in *<a href="EA60.html#ed2c">Parameter_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b872"></span>B872</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b873"></span>B873</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b876"></span>B876</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b877"></span>B877</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b878"></span>B878</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b879"></span>B879</td>
+<td class="instruction">LD HL,($ED2C)</td>
+<td class="comment-1" rowspan="12">Write 20 to *(*<a href="EA60.html#ed2c">Parameter_Four</a> plus 01).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87c"></span>B87C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87d"></span>B87D</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b880"></span>B880</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b881"></span>B881</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b882"></span>B882</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b883"></span>B883</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b884"></span>B884</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b885"></span>B885</td>
+<td class="instruction">LD HL,$0020</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b888"></span>B888</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b889"></span>B889</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b88a"></span>B88A</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b88b"></span>B88B</td>
+<td class="instruction">LD HL,($ED2C)</td>
+<td class="comment-1" rowspan="8">Increase *<a href="EA60.html#ed2c">Parameter_Four</a> by 0003.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b88e"></span>B88E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b88f"></span>B88F</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b892"></span>B892</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b893"></span>B893</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b894"></span>B894</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b895"></span>B895</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b896"></span>B896</td>
+<td class="instruction">LD ($ED2C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b899"></span>B899</td>
+<td class="instruction">LD HL,($ED2C)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="B6E7.html#b8ac">Set_Room_Handlers_Room_Sixteen_Store</a> if *<a href="EA60.html#ed2c">Parameter_Four</a> is greater than or equal to <a href="8227.html">84D7</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b89c"></span>B89C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b89d"></span>B89D</td>
+<td class="instruction">LD HL,$84D7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a0"></span>B8A0</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a1"></span>B8A1</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a3"></span>B8A3</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a6"></span>B8A6</td>
+<td class="instruction">JP NC,<a href="B6E7.html#b8ac">Set_Room_Handlers_Room_Sixteen_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a9"></span>B8A9</td>
+<td class="instruction">JP <a href="B6E7.html#b86f">Set_Room_Handlers_Tiles</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b86f">Set_Room_Handlers_Tiles</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b8ac"></span>
+<div class="comments">
+<div class="paragraph">
+The tiles have all been blanked out, so set the handlers for room 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Room_Sixteen_Store</td>
+<td class="address-2"><span id="b8ac"></span>B8AC</td>
+<td class="instruction">LD HL,$CCB7</td>
+<td class="comment-1" rowspan="2">Write <a href="CCB7.html">Room_Sixteen_Handler</a> to *<a href="EA60.html#ec94">Room_Handler_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8af"></span>B8AF</td>
+<td class="instruction">LD ($EC94),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8b2"></span>B8B2</td>
+<td class="instruction">LD HL,$D905</td>
+<td class="comment-1" rowspan="2">Write <a href="D905.html">Flash_Lights</a> to *<a href="EA60.html#ec8c">Room_Handler_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8b5"></span>B8B5</td>
+<td class="instruction">LD ($EC8C),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b8b8"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the rest of the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Room_Handlers_Setup</td>
+<td class="address-2"><span id="b8b8"></span>B8B8</td>
+<td class="instruction">LD HL,$D368</td>
+<td class="comment-1" rowspan="3">Call <a href="D368.html">Set_Up_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8bb"></span>B8BB</td>
+<td class="instruction">CALL <a href="F4A9.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8be"></span>B8BE</td>
+<td class="instruction">LD ($EBFC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8c1"></span>B8C1</td>
+<td class="instruction">JP <a href="B6E7.html#b7b4">Set_Room_Handlers_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6E7.html#b7b4">Set_Room_Handlers_Return</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B5D3.html">B5D3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b6e7">Map</a></td>
+<td class="next">
+Next: <a href="B8C4.html">B8C4</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/46823.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

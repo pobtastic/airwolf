@@ -1,0 +1,4078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at DFA9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at DFA9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at DFA9" />
+<meta property="og:description" content="Airwolf: Routine at DFA9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/DFA9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/DFA9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at DFA9",
+"name": "Airwolf: Routine at DFA9",
+"description": "Airwolf: Routine at DFA9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/DFA9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DFA9"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/DFA9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DF9A.html">DF9A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dfa9">Map</a></td>
+<td class="next">
+Next: <a href="E4C5.html">E4C5</a>
+</td>
+</tr>
+</table>
+<div class="description">DFA9: Move Helicopter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reads the controls, then moves the helicopter and picks the frame to show for the way it is facing, turning and tilting. Finally the helicopter is drawn by <a href="8CA0.html">Update_Sprites</a>, and if it touched anything other than the landing pad *<a href="E7A5.html">Crash_Flag</a> is set to show that it has crashed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dfa9"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">*<a href="E7FF.html">Helicopter_Facing</a></th>
+<th colspan="1" rowspan="1">Facing</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">Left</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Facing the screen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">Right</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Turning between left and the screen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">05</td>
+<td class="centre" colspan="1" rowspan="1">Turning between right and the screen</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter</td>
+<td class="address-2"><span id="dfa9"></span>DFA9</td>
+<td class="instruction">LD L,E</td>
+<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfaa"></span>DFAA</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfab"></span>DFAB</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Open channel 02 (the upper screen) using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/1601.html">CHAN_OPEN</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfad"></span>DFAD</td>
+<td class="instruction">CALL $1601</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfb0"></span>DFB0</td>
+<td class="instruction">LD HL,($EDE7)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="EA60.html#ede7">Data_Pointer_Start</a> to *<a href="EA60.html#ede9">Data_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfb3"></span>DFB3</td>
+<td class="instruction">LD ($EDE9),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfb6"></span>DFB6</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="3">Set the border colour to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfb9"></span>DFB9</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfba"></span>DFBA</td>
+<td class="instruction">CALL $229B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfbd"></span>DFBD</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#dfd3">Move_Helicopter_Controls</a> if *<a href="E7FF.html">Helicopter_Facing</a> is less than or equal to 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfc0"></span>DFC0</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfc1"></span>DFC1</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfc3"></span>DFC3</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfc4"></span>DFC4</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfc7"></span>DFC7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfc8"></span>DFC8</td>
+<td class="instruction">LD B,$3E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfca"></span>DFCA</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfcd"></span>DFCD</td>
+<td class="instruction">JP NC,<a href="DFA9.html#dfd3">Move_Helicopter_Controls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd0"></span>DFD0</td>
+<td class="instruction">JP <a href="E4DC.html">Turn_Helicopter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E4DC.html">Turn_Helicopter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dfd3"></span>
+<div class="comments">
+<div class="paragraph">
+Read the controls, and animate the rotor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Controls</td>
+<td class="address-2"><span id="dfd3"></span>DFD3</td>
+<td class="instruction">CALL <a href="E4C5.html">Read_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E4C5.html">Read_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd6"></span>DFD6</td>
+<td class="instruction">LD HL,$E7FC</td>
+<td class="comment-1" rowspan="16">Increment *<a href="E7FC.html">Rotor_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfd9"></span>DFD9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfda"></span>DFDA</td>
+<td class="instruction">LD HL,$E7FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfdd"></span>DFDD</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfde"></span>DFDE</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe0"></span>DFE0</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe1"></span>DFE1</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe2"></span>DFE2</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe3"></span>DFE3</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe6"></span>DFE6</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe7"></span>DFE7</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe8"></span>DFE8</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfe9"></span>DFE9</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfea"></span>DFEA</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfeb"></span>DFEB</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfec"></span>DFEC</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dfed"></span>DFED</td>
+<td class="instruction">LD HL,$E7FC</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e00a">Move_Helicopter_Vertical</a> if *<a href="E7FC.html">Rotor_Frame</a> is not equal to 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff0"></span>DFF0</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff1"></span>DFF1</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff3"></span>DFF3</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff4"></span>DFF4</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff7"></span>DFF7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dff8"></span>DFF8</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dffa"></span>DFFA</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dffd"></span>DFFD</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e00a">Move_Helicopter_Vertical</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e000"></span>E000</td>
+<td class="instruction">LD HL,$E7FC</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a href="E7FC.html">Rotor_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e003"></span>E003</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e004"></span>E004</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e007"></span>E007</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e008"></span>E008</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e009"></span>E009</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Vertical</td>
+<td class="address-2"><span id="e00a"></span>E00A</td>
+<td class="instruction">LD HL,$E7FA</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e020">Move_Helicopter_Horizontal</a> if *<a href="E7FA.html">Control_Vertical</a> is greater than or equal to 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e00d"></span>E00D</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e00e"></span>E00E</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e010"></span>E010</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e011"></span>E011</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e014"></span>E014</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e015"></span>E015</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e017"></span>E017</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e01a"></span>E01A</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e020">Move_Helicopter_Horizontal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e01d"></span>E01D</td>
+<td class="instruction">JP <a href="E5BD.html">Climb_Or_Dive</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E5BD.html">Climb_Or_Dive</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e020"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="E5BD.html">Climb_Or_Dive</a>.
+</div>
+<div class="paragraph">
+Check for left and right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Horizontal</td>
+<td class="address-2"><span id="e020"></span>E020</td>
+<td class="instruction">LD HL,$E7F9</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e036">Move_Helicopter_Across</a> if *<a href="E7F9.html">Control_Horizontal</a> is not equal to 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e023"></span>E023</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e024"></span>E024</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e026"></span>E026</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e027"></span>E027</td>
+<td class="instruction">LD HL,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e02a"></span>E02A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e02b"></span>E02B</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e02d"></span>E02D</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e030"></span>E030</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e036">Move_Helicopter_Across</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e033"></span>E033</td>
+<td class="instruction">JP <a href="DFA9.html#e2cf">Move_Helicopter_Hover</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e2cf">Move_Helicopter_Hover</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e036"></span>
+<div class="comments">
+<div class="paragraph">
+Left or right is being pressed, so find out which.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Across</td>
+<td class="address-2"><span id="e036"></span>E036</td>
+<td class="instruction">LD HL,$E7FE</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a href="E7FE.html">Hover_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e039"></span>E039</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e03a"></span>E03A</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e03d"></span>E03D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e03e"></span>E03E</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e03f"></span>E03F</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e040"></span>E040</td>
+<td class="instruction">LD HL,$E7F9</td>
+<td class="comment-1" rowspan="4">Write *<a href="E7F9.html">Control_Horizontal</a> to *<a href="EA60.html#ed34">Parameter_Five</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e043"></span>E043</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e044"></span>E044</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e046"></span>E046</td>
+<td class="instruction">LD ($ED34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e049"></span>E049</td>
+<td class="instruction">LD HL,($ED34)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="DFA9.html#e05c">Move_Helicopter_Left</a> if *<a href="EA60.html#ed34">Parameter_Five</a> is not equal to 0002.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e04c"></span>E04C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e04d"></span>E04D</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e050"></span>E050</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e051"></span>E051</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e053"></span>E053</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e056"></span>E056</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e05c">Move_Helicopter_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e059"></span>E059</td>
+<td class="instruction">JP <a href="DFA9.html#e18a">Move_Helicopter_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e18a">Move_Helicopter_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e05c"></span>
+<div class="comments">
+<div class="paragraph">
+Move left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Left</td>
+<td class="address-2"><span id="e05c"></span>E05C</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e072">Move_Helicopter_Left_Test_Turn</a> if *<a href="E7FF.html">Helicopter_Facing</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e05f"></span>E05F</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e060"></span>E060</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e062"></span>E062</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e063"></span>E063</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e066"></span>E066</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e067"></span>E067</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e069"></span>E069</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e06c"></span>E06C</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e072">Move_Helicopter_Left_Test_Turn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e06f"></span>E06F</td>
+<td class="instruction">JP <a href="DFA9.html#e0d1">Move_Helicopter_Left_Moving</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e0d1">Move_Helicopter_Left_Moving</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e072"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter isn't facing left yet, so it needs to turn first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Left_Test_Turn</td>
+<td class="address-2"><span id="e072"></span>E072</td>
+<td class="instruction">LD HL,$E7FD</td>
+<td class="comment-1" rowspan="6">Write 01 to *<a href="E7FD.html">Helicopter_Speed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e075"></span>E075</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e076"></span>E076</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e079"></span>E079</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e07a"></span>E07A</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e07b"></span>E07B</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e07c"></span>E07C</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e0b0">Move_Helicopter_Turn_Left</a> if *<a href="E7FF.html">Helicopter_Facing</a> is not equal to 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e07f"></span>E07F</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e080"></span>E080</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e082"></span>E082</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e083"></span>E083</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e086"></span>E086</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e087"></span>E087</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e089"></span>E089</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e08c"></span>E08C</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e0b0">Move_Helicopter_Turn_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e08f"></span>E08F</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="6">Write 05 to *<a href="E7FF.html">Helicopter_Facing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e092"></span>E092</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e093"></span>E093</td>
+<td class="instruction">LD HL,$0005</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e096"></span>E096</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e097"></span>E097</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e098"></span>E098</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e099"></span>E099</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 38 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e09c"></span>E09C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e09d"></span>E09D</td>
+<td class="instruction">LD HL,$0038</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0a0"></span>E0A0</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0a1"></span>E0A1</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0a2"></span>E0A2</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0a3"></span>E0A3</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F9 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0a6"></span>E0A6</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0a7"></span>E0A7</td>
+<td class="instruction">LD HL,$00F9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0aa"></span>E0AA</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ab"></span>E0AB</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ac"></span>E0AC</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ad"></span>E0AD</td>
+<td class="instruction">JP <a href="DFA9.html#e445">Move_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e445">Move_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e0b0"></span>
+<div class="comments">
+<div class="paragraph">
+It is facing the screen, so start the second half of the turn to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Turn_Left</td>
+<td class="address-2"><span id="e0b0"></span>E0B0</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="6">Write 04 to *<a href="E7FF.html">Helicopter_Facing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0b3"></span>E0B3</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0b4"></span>E0B4</td>
+<td class="instruction">LD HL,$0004</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0b7"></span>E0B7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0b8"></span>E0B8</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0b9"></span>E0B9</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ba"></span>E0BA</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 38 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0bd"></span>E0BD</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0be"></span>E0BE</td>
+<td class="instruction">LD HL,$0038</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0c1"></span>E0C1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0c2"></span>E0C2</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0c3"></span>E0C3</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0c4"></span>E0C4</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F7 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0c7"></span>E0C7</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0c8"></span>E0C8</td>
+<td class="instruction">LD HL,$00F7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0cb"></span>E0CB</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0cc"></span>E0CC</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0cd"></span>E0CD</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ce"></span>E0CE</td>
+<td class="instruction">JP <a href="DFA9.html#e445">Move_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e445">Move_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e0d1"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter is already facing left. Show one extra frame if it has only just finished turning.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Left_Moving</td>
+<td class="address-2"><span id="e0d1"></span>E0D1</td>
+<td class="instruction">LD HL,$E801</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e105">Move_Helicopter_Left_Fly</a> if *<a href="E801.html">Turn_Flag</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0d4"></span>E0D4</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0d5"></span>E0D5</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0d7"></span>E0D7</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0d8"></span>E0D8</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0db"></span>E0DB</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0dc"></span>E0DC</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0de"></span>E0DE</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0e1"></span>E0E1</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e105">Move_Helicopter_Left_Fly</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0e4"></span>E0E4</td>
+<td class="instruction">LD HL,$E801</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a href="E801.html">Turn_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0e7"></span>E0E7</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0e8"></span>E0E8</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0eb"></span>E0EB</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ec"></span>E0EC</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ed"></span>E0ED</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ee"></span>E0EE</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 78 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f1"></span>E0F1</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f2"></span>E0F2</td>
+<td class="instruction">LD HL,$0078</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f5"></span>E0F5</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f6"></span>E0F6</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f7"></span>E0F7</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f8"></span>E0F8</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F6 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0fb"></span>E0FB</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0fc"></span>E0FC</td>
+<td class="instruction">LD HL,$00F6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ff"></span>E0FF</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e100"></span>E100</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e101"></span>E101</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e102"></span>E102</td>
+<td class="instruction">JP <a href="DFA9.html#e445">Move_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e445">Move_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e105"></span>
+<div class="comments">
+<div class="paragraph">
+Fly left, choosing the frame which matches the rotor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Left_Fly</td>
+<td class="address-2"><span id="e105"></span>E105</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write F8 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e108"></span>E108</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e109"></span>E109</td>
+<td class="instruction">LD HL,$00F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e10c"></span>E10C</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e10d"></span>E10D</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e10e"></span>E10E</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e10f"></span>E10F</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F5 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e112"></span>E112</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e113"></span>E113</td>
+<td class="instruction">LD HL,$00F5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e116"></span>E116</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e117"></span>E117</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e118"></span>E118</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e119"></span>E119</td>
+<td class="instruction">LD HL,$E7FC</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e140">Move_Helicopter_Left_Speed</a> if *<a href="E7FC.html">Rotor_Frame</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e11c"></span>E11C</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e11d"></span>E11D</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e11f"></span>E11F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e120"></span>E120</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e123"></span>E123</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e124"></span>E124</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e126"></span>E126</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e129"></span>E129</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e140">Move_Helicopter_Left_Speed</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e12c"></span>E12C</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 38 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e12f"></span>E12F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e130"></span>E130</td>
+<td class="instruction">LD HL,$0038</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e133"></span>E133</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e134"></span>E134</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e135"></span>E135</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e136"></span>E136</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F6 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e139"></span>E139</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e13a"></span>E13A</td>
+<td class="instruction">LD HL,$00F6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e13d"></span>E13D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e13e"></span>E13E</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e13f"></span>E13F</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Left_Speed</td>
+<td class="address-2"><span id="e140"></span>E140</td>
+<td class="instruction">LD HL,$9211</td>
+<td class="comment-1" rowspan="20">Decrease *<a href="9200.html#9211">9211</a> by *<a href="E7FD.html">Helicopter_Speed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e143"></span>E143</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e144"></span>E144</td>
+<td class="instruction">LD HL,$9211</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e147"></span>E147</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e148"></span>E148</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e14a"></span>E14A</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e14b"></span>E14B</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e14c"></span>E14C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e14d"></span>E14D</td>
+<td class="instruction">LD HL,$E7FD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e150"></span>E150</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e151"></span>E151</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e153"></span>E153</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e154"></span>E154</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e155"></span>E155</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e156"></span>E156</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e157"></span>E157</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e158"></span>E158</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e15a"></span>E15A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e15b"></span>E15B</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e15c"></span>E15C</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e15d"></span>E15D</td>
+<td class="instruction">LD HL,$E7FD</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e187">Move_Helicopter_Left_Done</a> if *<a href="E7FD.html">Helicopter_Speed</a> is greater than or equal to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e160"></span>E160</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e161"></span>E161</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e163"></span>E163</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e164"></span>E164</td>
+<td class="instruction">LD HL,$0004</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e167"></span>E167</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e168"></span>E168</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e16a"></span>E16A</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e16d"></span>E16D</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e187">Move_Helicopter_Left_Done</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e170"></span>E170</td>
+<td class="instruction">LD HL,$E7FD</td>
+<td class="comment-1" rowspan="16">Increment *<a href="E7FD.html">Helicopter_Speed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e173"></span>E173</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e174"></span>E174</td>
+<td class="instruction">LD HL,$E7FD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e177"></span>E177</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e178"></span>E178</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e17a"></span>E17A</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e17b"></span>E17B</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e17c"></span>E17C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e17d"></span>E17D</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e180"></span>E180</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e181"></span>E181</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e182"></span>E182</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e183"></span>E183</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e184"></span>E184</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e185"></span>E185</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e186"></span>E186</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Left_Done</td>
+<td class="address-2"><span id="e187"></span>E187</td>
+<td class="instruction">JP <a href="DFA9.html#e445">Move_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e445">Move_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e18a"></span>
+<div class="comments">
+<div class="paragraph">
+Move right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Right</td>
+<td class="address-2"><span id="e18a"></span>E18A</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e1a0">Move_Helicopter_Right_Test_Turn</a> if *<a href="E7FF.html">Helicopter_Facing</a> is not equal to 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e18d"></span>E18D</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e18e"></span>E18E</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e190"></span>E190</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e191"></span>E191</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e194"></span>E194</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e195"></span>E195</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e197"></span>E197</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e19a"></span>E19A</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e1a0">Move_Helicopter_Right_Test_Turn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e19d"></span>E19D</td>
+<td class="instruction">JP <a href="DFA9.html#e219">Move_Helicopter_Right_Moving</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e219">Move_Helicopter_Right_Moving</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e1a0"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter isn't facing right yet, so it needs to turn first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Right_Test_Turn</td>
+<td class="address-2"><span id="e1a0"></span>E1A0</td>
+<td class="instruction">LD HL,$E7FD</td>
+<td class="comment-1" rowspan="6">Write 01 to *<a href="E7FD.html">Helicopter_Speed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1a3"></span>E1A3</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1a4"></span>E1A4</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1a7"></span>E1A7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1a8"></span>E1A8</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1a9"></span>E1A9</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1aa"></span>E1AA</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e1de">Move_Helicopter_Turn_Right</a> if *<a href="E7FF.html">Helicopter_Facing</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1ad"></span>E1AD</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1ae"></span>E1AE</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1b0"></span>E1B0</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1b1"></span>E1B1</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1b4"></span>E1B4</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1b5"></span>E1B5</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1b7"></span>E1B7</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1ba"></span>E1BA</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e1de">Move_Helicopter_Turn_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1bd"></span>E1BD</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="6">Write 04 to *<a href="E7FF.html">Helicopter_Facing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1c0"></span>E1C0</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1c1"></span>E1C1</td>
+<td class="instruction">LD HL,$0004</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1c4"></span>E1C4</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1c5"></span>E1C5</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1c6"></span>E1C6</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1c7"></span>E1C7</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 38 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1ca"></span>E1CA</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1cb"></span>E1CB</td>
+<td class="instruction">LD HL,$0038</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1ce"></span>E1CE</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1cf"></span>E1CF</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1d0"></span>E1D0</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1d1"></span>E1D1</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F7 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1d4"></span>E1D4</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1d5"></span>E1D5</td>
+<td class="instruction">LD HL,$00F7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1d8"></span>E1D8</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1d9"></span>E1D9</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1da"></span>E1DA</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1db"></span>E1DB</td>
+<td class="instruction">JP <a href="DFA9.html#e445">Move_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e445">Move_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e1de"></span>
+<div class="comments">
+<div class="paragraph">
+It is facing the screen, so start the second half of the turn to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Turn_Right</td>
+<td class="address-2"><span id="e1de"></span>E1DE</td>
+<td class="instruction">LD HL,$9211</td>
+<td class="comment-1" rowspan="18">Decrease *<a href="9200.html#9211">9211</a> by 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1e1"></span>E1E1</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1e2"></span>E1E2</td>
+<td class="instruction">LD HL,$9211</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1e5"></span>E1E5</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1e6"></span>E1E6</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1e8"></span>E1E8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1e9"></span>E1E9</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1ea"></span>E1EA</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1eb"></span>E1EB</td>
+<td class="instruction">LD HL,$000A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1ee"></span>E1EE</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1ef"></span>E1EF</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1f0"></span>E1F0</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1f1"></span>E1F1</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1f2"></span>E1F2</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1f3"></span>E1F3</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1f5"></span>E1F5</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1f6"></span>E1F6</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1f7"></span>E1F7</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1f8"></span>E1F8</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="6">Write 05 to *<a href="E7FF.html">Helicopter_Facing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1fb"></span>E1FB</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1fc"></span>E1FC</td>
+<td class="instruction">LD HL,$0005</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e1ff"></span>E1FF</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e200"></span>E200</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e201"></span>E201</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e202"></span>E202</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 38 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e205"></span>E205</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e206"></span>E206</td>
+<td class="instruction">LD HL,$0038</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e209"></span>E209</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e20a"></span>E20A</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e20b"></span>E20B</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e20c"></span>E20C</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F9 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e20f"></span>E20F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e210"></span>E210</td>
+<td class="instruction">LD HL,$00F9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e213"></span>E213</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e214"></span>E214</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e215"></span>E215</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e216"></span>E216</td>
+<td class="instruction">JP <a href="DFA9.html#e445">Move_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e445">Move_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e219"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter is already facing right. Show one extra frame if it has only just finished turning.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Right_Moving</td>
+<td class="address-2"><span id="e219"></span>E219</td>
+<td class="instruction">LD HL,$E801</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e24d">Move_Helicopter_Right_Fly</a> if *<a href="E801.html">Turn_Flag</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e21c"></span>E21C</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e21d"></span>E21D</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e21f"></span>E21F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e220"></span>E220</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e223"></span>E223</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e224"></span>E224</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e226"></span>E226</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e229"></span>E229</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e24d">Move_Helicopter_Right_Fly</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e22c"></span>E22C</td>
+<td class="instruction">LD HL,$E801</td>
+<td class="comment-1" rowspan="6">Write 00 to *<a href="E801.html">Turn_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e22f"></span>E22F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e230"></span>E230</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e233"></span>E233</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e234"></span>E234</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e235"></span>E235</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e236"></span>E236</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write F8 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e239"></span>E239</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e23a"></span>E23A</td>
+<td class="instruction">LD HL,$00F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e23d"></span>E23D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e23e"></span>E23E</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e23f"></span>E23F</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e240"></span>E240</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F8 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e243"></span>E243</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e244"></span>E244</td>
+<td class="instruction">LD HL,$00F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e247"></span>E247</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e248"></span>E248</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e249"></span>E249</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e24a"></span>E24A</td>
+<td class="instruction">JP <a href="DFA9.html#e445">Move_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e445">Move_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e24d"></span>
+<div class="comments">
+<div class="paragraph">
+Fly right, choosing the frame which matches the rotor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Right_Fly</td>
+<td class="address-2"><span id="e24d"></span>E24D</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 78 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e250"></span>E250</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e251"></span>E251</td>
+<td class="instruction">LD HL,$0078</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e254"></span>E254</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e255"></span>E255</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e256"></span>E256</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e257"></span>E257</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F8 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e25a"></span>E25A</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e25b"></span>E25B</td>
+<td class="instruction">LD HL,$00F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e25e"></span>E25E</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e25f"></span>E25F</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e260"></span>E260</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e261"></span>E261</td>
+<td class="instruction">LD HL,$E7FC</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e288">Move_Helicopter_Right_Speed</a> if *<a href="E7FC.html">Rotor_Frame</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e264"></span>E264</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e265"></span>E265</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e267"></span>E267</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e268"></span>E268</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e26b"></span>E26B</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e26c"></span>E26C</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e26e"></span>E26E</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e271"></span>E271</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e288">Move_Helicopter_Right_Speed</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e274"></span>E274</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write B8 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e277"></span>E277</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e278"></span>E278</td>
+<td class="instruction">LD HL,$00B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e27b"></span>E27B</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e27c"></span>E27C</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e27d"></span>E27D</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e27e"></span>E27E</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F8 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e281"></span>E281</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e282"></span>E282</td>
+<td class="instruction">LD HL,$00F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e285"></span>E285</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e286"></span>E286</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e287"></span>E287</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Right_Speed</td>
+<td class="address-2"><span id="e288"></span>E288</td>
+<td class="instruction">LD HL,$9211</td>
+<td class="comment-1" rowspan="18">Increase *<a href="9200.html#9211">9211</a> by *<a href="E7FD.html">Helicopter_Speed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e28b"></span>E28B</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e28c"></span>E28C</td>
+<td class="instruction">LD HL,$9211</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e28f"></span>E28F</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e290"></span>E290</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e292"></span>E292</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e293"></span>E293</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e294"></span>E294</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e295"></span>E295</td>
+<td class="instruction">LD HL,$E7FD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e298"></span>E298</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e299"></span>E299</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e29b"></span>E29B</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e29c"></span>E29C</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e29d"></span>E29D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e29e"></span>E29E</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e29f"></span>E29F</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a0"></span>E2A0</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a1"></span>E2A1</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a2"></span>E2A2</td>
+<td class="instruction">LD HL,$E7FD</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e2cc">Move_Helicopter_Right_Done</a> if *<a href="E7FD.html">Helicopter_Speed</a> is greater than or equal to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a5"></span>E2A5</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a6"></span>E2A6</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a8"></span>E2A8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a9"></span>E2A9</td>
+<td class="instruction">LD HL,$0004</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ac"></span>E2AC</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ad"></span>E2AD</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2af"></span>E2AF</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2b2"></span>E2B2</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e2cc">Move_Helicopter_Right_Done</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2b5"></span>E2B5</td>
+<td class="instruction">LD HL,$E7FD</td>
+<td class="comment-1" rowspan="16">Increment *<a href="E7FD.html">Helicopter_Speed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2b8"></span>E2B8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2b9"></span>E2B9</td>
+<td class="instruction">LD HL,$E7FD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2bc"></span>E2BC</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2bd"></span>E2BD</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2bf"></span>E2BF</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c0"></span>E2C0</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c1"></span>E2C1</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c2"></span>E2C2</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c5"></span>E2C5</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c6"></span>E2C6</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c7"></span>E2C7</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c8"></span>E2C8</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c9"></span>E2C9</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ca"></span>E2CA</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2cb"></span>E2CB</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Right_Done</td>
+<td class="address-2"><span id="e2cc"></span>E2CC</td>
+<td class="instruction">JP <a href="DFA9.html#e445">Move_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e445">Move_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e2cf"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="E5BD.html">Climb_Or_Dive</a>.
+</div>
+<div class="paragraph">
+No left or right, so slow down and let the helicopter sink.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Hover</td>
+<td class="address-2"><span id="e2cf"></span>E2CF</td>
+<td class="instruction">LD HL,$E7FD</td>
+<td class="comment-1" rowspan="6">Write 01 to *<a href="E7FD.html">Helicopter_Speed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d2"></span>E2D2</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d3"></span>E2D3</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d6"></span>E2D6</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d7"></span>E2D7</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d8"></span>E2D8</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d9"></span>E2D9</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e300">Move_Helicopter_Hover_Test_Sink</a> if *<a href="E7FF.html">Helicopter_Facing</a> is not equal to 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2dc"></span>E2DC</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2dd"></span>E2DD</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2df"></span>E2DF</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e0"></span>E2E0</td>
+<td class="instruction">LD HL,$0002</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e3"></span>E2E3</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e4"></span>E2E4</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e6"></span>E2E6</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e9"></span>E2E9</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e300">Move_Helicopter_Hover_Test_Sink</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ec"></span>E2EC</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write B8 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ef"></span>E2EF</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2f0"></span>E2F0</td>
+<td class="instruction">LD HL,$00B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2f3"></span>E2F3</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2f4"></span>E2F4</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2f5"></span>E2F5</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2f6"></span>E2F6</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F6 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2f9"></span>E2F9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2fa"></span>E2FA</td>
+<td class="instruction">LD HL,$00F6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2fd"></span>E2FD</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2fe"></span>E2FE</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ff"></span>E2FF</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Hover_Test_Sink</td>
+<td class="address-2"><span id="e300"></span>E300</td>
+<td class="instruction">LD HL,$E7FE</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e316">Move_Helicopter_Hover_Level</a> if *<a href="E7FE.html">Hover_Flag</a> is less than or equal to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e303"></span>E303</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e304"></span>E304</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e306"></span>E306</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e307"></span>E307</td>
+<td class="instruction">LD HL,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e30a"></span>E30A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e30b"></span>E30B</td>
+<td class="instruction">LD B,$3E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e30d"></span>E30D</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e310"></span>E310</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e316">Move_Helicopter_Hover_Level</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e313"></span>E313</td>
+<td class="instruction">JP <a href="DFA9.html#e371">Move_Helicopter_Sink</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e371">Move_Helicopter_Sink</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e316"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter has only just stopped moving, so level it out before it starts to sink.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Hover_Level</td>
+<td class="address-2"><span id="e316"></span>E316</td>
+<td class="instruction">LD HL,$E7FE</td>
+<td class="comment-1" rowspan="6">Write 01 to *<a href="E7FE.html">Hover_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e319"></span>E319</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e31a"></span>E31A</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e31d"></span>E31D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e31e"></span>E31E</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e31f"></span>E31F</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e320"></span>E320</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e347">Move_Helicopter_Hover_Level_Right</a> if *<a href="E7FF.html">Helicopter_Facing</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e323"></span>E323</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e324"></span>E324</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e326"></span>E326</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e327"></span>E327</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e32a"></span>E32A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e32b"></span>E32B</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e32d"></span>E32D</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e330"></span>E330</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e347">Move_Helicopter_Hover_Level_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e333"></span>E333</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 78 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e336"></span>E336</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e337"></span>E337</td>
+<td class="instruction">LD HL,$0078</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e33a"></span>E33A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e33b"></span>E33B</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e33c"></span>E33C</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e33d"></span>E33D</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F5 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e340"></span>E340</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e341"></span>E341</td>
+<td class="instruction">LD HL,$00F5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e344"></span>E344</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e345"></span>E345</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e346"></span>E346</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Hover_Level_Right</td>
+<td class="address-2"><span id="e347"></span>E347</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e36e">Move_Helicopter_Hover_Done</a> if *<a href="E7FF.html">Helicopter_Facing</a> is not equal to 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34a"></span>E34A</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34b"></span>E34B</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34d"></span>E34D</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34e"></span>E34E</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e351"></span>E351</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e352"></span>E352</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e354"></span>E354</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e357"></span>E357</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e36e">Move_Helicopter_Hover_Done</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35a"></span>E35A</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write F8 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35d"></span>E35D</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35e"></span>E35E</td>
+<td class="instruction">LD HL,$00F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e361"></span>E361</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e362"></span>E362</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e363"></span>E363</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e364"></span>E364</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F7 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e367"></span>E367</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e368"></span>E368</td>
+<td class="instruction">LD HL,$00F7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36b"></span>E36B</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36c"></span>E36C</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36d"></span>E36D</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Hover_Done</td>
+<td class="address-2"><span id="e36e"></span>E36E</td>
+<td class="instruction">JP <a href="DFA9.html#e3d9">Move_Helicopter_Rotor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e3d9">Move_Helicopter_Rotor</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e371"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter was already hovering, so choose the frame for the way it is facing and let it sink.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Sink</td>
+<td class="address-2"><span id="e371"></span>E371</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e398">Move_Helicopter_Sink_Right</a> if *<a href="E7FF.html">Helicopter_Facing</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e374"></span>E374</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e375"></span>E375</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e377"></span>E377</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e378"></span>E378</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37b"></span>E37B</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37c"></span>E37C</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37e"></span>E37E</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e381"></span>E381</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e398">Move_Helicopter_Sink_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e384"></span>E384</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 78 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e387"></span>E387</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e388"></span>E388</td>
+<td class="instruction">LD HL,$0078</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38b"></span>E38B</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38c"></span>E38C</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38d"></span>E38D</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38e"></span>E38E</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F7 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e391"></span>E391</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e392"></span>E392</td>
+<td class="instruction">LD HL,$00F7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e395"></span>E395</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e396"></span>E396</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e397"></span>E397</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Sink_Right</td>
+<td class="address-2"><span id="e398"></span>E398</td>
+<td class="instruction">LD HL,$E7FF</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e3bf">Move_Helicopter_Fall</a> if *<a href="E7FF.html">Helicopter_Facing</a> is not equal to 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e39b"></span>E39B</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e39c"></span>E39C</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e39e"></span>E39E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e39f"></span>E39F</td>
+<td class="instruction">LD HL,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3a2"></span>E3A2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3a3"></span>E3A3</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3a5"></span>E3A5</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3a8"></span>E3A8</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e3bf">Move_Helicopter_Fall</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ab"></span>E3AB</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write 78 to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ae"></span>E3AE</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3af"></span>E3AF</td>
+<td class="instruction">LD HL,$0078</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3b2"></span>E3B2</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3b3"></span>E3B3</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3b4"></span>E3B4</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3b5"></span>E3B5</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="6">Write F9 to *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3b8"></span>E3B8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3b9"></span>E3B9</td>
+<td class="instruction">LD HL,$00F9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3bc"></span>E3BC</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3bd"></span>E3BD</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3be"></span>E3BE</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3bf"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#floating_chopper">Floating Chopper</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Fall</td>
+<td class="address-2"><span id="e3bf"></span>E3BF</td>
+<td class="instruction">LD HL,$9212</td>
+<td class="comment-1" rowspan="18">Decrease *<a href="9200.html#9212">9212</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3c2"></span>E3C2</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3c3"></span>E3C3</td>
+<td class="instruction">LD HL,$9212</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3c6"></span>E3C6</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3c7"></span>E3C7</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3c9"></span>E3C9</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ca"></span>E3CA</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3cb"></span>E3CB</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3cc"></span>E3CC</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3cf"></span>E3CF</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3d0"></span>E3D0</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3d1"></span>E3D1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3d2"></span>E3D2</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3d3"></span>E3D3</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3d4"></span>E3D4</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3d6"></span>E3D6</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3d7"></span>E3D7</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3d8"></span>E3D8</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3d9"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the other frame of the rotor every other time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Rotor</td>
+<td class="address-2"><span id="e3d9"></span>E3D9</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="4">Write *<a href="9200.html#920d">920D</a> to *<a href="EA60.html#ec34">Parameter_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3dc"></span>E3DC</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3dd"></span>E3DD</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3df"></span>E3DF</td>
+<td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e2"></span>E3E2</td>
+<td class="instruction">LD HL,$E7FC</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e43b">Move_Helicopter_Rotor_Store</a> if *<a href="E7FC.html">Rotor_Frame</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e5"></span>E3E5</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e6"></span>E3E6</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e8"></span>E3E8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e9"></span>E3E9</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ec"></span>E3EC</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ed"></span>E3ED</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ef"></span>E3EF</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f2"></span>E3F2</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e43b">Move_Helicopter_Rotor_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f5"></span>E3F5</td>
+<td class="instruction">LD HL,($EC34)</td>
+<td class="comment-1" rowspan="8">Increase *<a href="EA60.html#ec34">Parameter_Two</a> by 0040.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f8"></span>E3F8</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f9"></span>E3F9</td>
+<td class="instruction">LD HL,$0040</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3fc"></span>E3FC</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3fd"></span>E3FD</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3fe"></span>E3FE</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ff"></span>E3FF</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e400"></span>E400</td>
+<td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e403"></span>E403</td>
+<td class="instruction">LD HL,($EC34)</td>
+<td class="comment-1" rowspan="7">Jump to <a href="DFA9.html#e43b">Move_Helicopter_Rotor_Store</a> if *<a href="EA60.html#ec34">Parameter_Two</a> is less than or equal to 00FF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e406"></span>E406</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e407"></span>E407</td>
+<td class="instruction">LD HL,$00FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e40a"></span>E40A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e40b"></span>E40B</td>
+<td class="instruction">LD B,$3E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e40d"></span>E40D</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e410"></span>E410</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e43b">Move_Helicopter_Rotor_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e413"></span>E413</td>
+<td class="instruction">LD HL,($EC34)</td>
+<td class="comment-1" rowspan="10">Decrease *<a href="EA60.html#ec34">Parameter_Two</a> by 0100.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e416"></span>E416</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e417"></span>E417</td>
+<td class="instruction">LD HL,$0100</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e41a"></span>E41A</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e41b"></span>E41B</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e41c"></span>E41C</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e41d"></span>E41D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e41e"></span>E41E</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e41f"></span>E41F</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e421"></span>E421</td>
+<td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e424"></span>E424</td>
+<td class="instruction">LD HL,$920E</td>
+<td class="comment-1" rowspan="16">Increment *<a href="9200.html#920e">920E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e427"></span>E427</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e428"></span>E428</td>
+<td class="instruction">LD HL,$920E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e42b"></span>E42B</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e42c"></span>E42C</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e42e"></span>E42E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e42f"></span>E42F</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e430"></span>E430</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e431"></span>E431</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e434"></span>E434</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e435"></span>E435</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e436"></span>E436</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e437"></span>E437</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e438"></span>E438</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e439"></span>E439</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e43a"></span>E43A</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Rotor_Store</td>
+<td class="address-2"><span id="e43b"></span>E43B</td>
+<td class="instruction">LD HL,$920D</td>
+<td class="comment-1" rowspan="6">Write *<a href="EA60.html#ec34">Parameter_Two</a> to *<a href="9200.html#920d">920D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e43e"></span>E43E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e43f"></span>E43F</td>
+<td class="instruction">LD HL,($EC34)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e442"></span>E442</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e443"></span>E443</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e444"></span>E444</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e445"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="E4DC.html">Turn_Helicopter</a>.
+</div>
+<div class="paragraph">
+Keep the helicopter above the landing pad in room 01, then draw it and check whether it has hit anything.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Draw</td>
+<td class="address-2"><span id="e445"></span>E445</td>
+<td class="instruction">LD HL,$E809</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e46e">Move_Helicopter_Above_Pad</a> if *<a href="E809.html">Room</a> is not equal to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e448"></span>E448</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e449"></span>E449</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e44b"></span>E44B</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e44c"></span>E44C</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e44f"></span>E44F</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e450"></span>E450</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e452"></span>E452</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e455"></span>E455</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e46e">Move_Helicopter_Above_Pad</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e458"></span>E458</td>
+<td class="instruction">LD HL,$9212</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e46e">Move_Helicopter_Above_Pad</a> if *<a href="9200.html#9212">9212</a> is greater than or equal to 44.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e45b"></span>E45B</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e45c"></span>E45C</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e45e"></span>E45E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e45f"></span>E45F</td>
+<td class="instruction">LD HL,$0044</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e462"></span>E462</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e463"></span>E463</td>
+<td class="instruction">LD B,$3C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e465"></span>E465</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e468"></span>E468</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e46e">Move_Helicopter_Above_Pad</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e46b"></span>E46B</td>
+<td class="instruction">JP <a href="DFA9.html#e471">Move_Helicopter_Land</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e471">Move_Helicopter_Land</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e46e"></span>
+<div class="comments">
+<div class="paragraph">
+This is another room, or the helicopter is still above the landing pad.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Above_Pad</td>
+<td class="address-2"><span id="e46e"></span>E46E</td>
+<td class="instruction">JP <a href="DFA9.html#e47b">Move_Helicopter_Draw_Sprite</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e47b">Move_Helicopter_Draw_Sprite</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e471"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter has reached the landing pad, so hold it there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Land</td>
+<td class="address-2"><span id="e471"></span>E471</td>
+<td class="instruction">LD HL,$9212</td>
+<td class="comment-1" rowspan="6">Write 43 to *<a href="9200.html#9212">9212</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e474"></span>E474</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e475"></span>E475</td>
+<td class="instruction">LD HL,$0043</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e478"></span>E478</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e479"></span>E479</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e47a"></span>E47A</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Draw_Sprite</td>
+<td class="address-2"><span id="e47b"></span>E47B</td>
+<td class="instruction">LD HL,$91E2</td>
+<td class="comment-1" rowspan="6">Write FF to *<a href="91E2.html">Collision_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e47e"></span>E47E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e47f"></span>E47F</td>
+<td class="instruction">LD HL,$00FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e482"></span>E482</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e483"></span>E483</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e484"></span>E484</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e485"></span>E485</td>
+<td class="instruction">LD HL,$8CA0</td>
+<td class="comment-1" rowspan="3">Call <a href="8CA0.html">Update_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e488"></span>E488</td>
+<td class="instruction">CALL <a href="F4A9.html">Call_Machine_Code</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e48b"></span>E48B</td>
+<td class="instruction">LD ($EC3C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e48e"></span>E48E</td>
+<td class="instruction">LD HL,$91E2</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e4a4">Move_Helicopter_Test_Pad</a> if *<a href="91E2.html">Collision_Attribute</a> is not equal to FF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e491"></span>E491</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e492"></span>E492</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e494"></span>E494</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e495"></span>E495</td>
+<td class="instruction">LD HL,$00FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e498"></span>E498</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e499"></span>E499</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e49b"></span>E49B</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e49e"></span>E49E</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e4a4">Move_Helicopter_Test_Pad</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4a1"></span>E4A1</td>
+<td class="instruction">JP <a href="DFA9.html#e4c4">Move_Helicopter_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e4c4">Move_Helicopter_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e4a4"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter is touching something, which is only safe if it's the landing pad.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Test_Pad</td>
+<td class="address-2"><span id="e4a4"></span>E4A4</td>
+<td class="instruction">LD HL,$91E2</td>
+<td class="comment-1" rowspan="9">Jump to <a href="DFA9.html#e4ba">Move_Helicopter_Crash</a> if *<a href="91E2.html">Collision_Attribute</a> is not equal to 45.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4a7"></span>E4A7</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4a8"></span>E4A8</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4aa"></span>E4AA</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4ab"></span>E4AB</td>
+<td class="instruction">LD HL,$0045</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4ae"></span>E4AE</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4af"></span>E4AF</td>
+<td class="instruction">LD B,$3D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4b1"></span>E4B1</td>
+<td class="instruction">CALL <a href="F201.html">Compare_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4b4"></span>E4B4</td>
+<td class="instruction">JP NC,<a href="DFA9.html#e4ba">Move_Helicopter_Crash</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4b7"></span>E4B7</td>
+<td class="instruction">JP <a href="DFA9.html#e4c4">Move_Helicopter_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFA9.html#e4c4">Move_Helicopter_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e4ba"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't the landing pad, so the helicopter has crashed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Crash</td>
+<td class="address-2"><span id="e4ba"></span>E4BA</td>
+<td class="instruction">LD HL,$E7A5</td>
+<td class="comment-1" rowspan="6">Write 01 to *<a href="E7A5.html">Crash_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4bd"></span>E4BD</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4be"></span>E4BE</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4c1"></span>E4C1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4c2"></span>E4C2</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e4c3"></span>E4C3</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Helicopter_Return</td>
+<td class="address-2"><span id="e4c4"></span>E4C4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DF9A.html">DF9A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dfa9">Map</a></td>
+<td class="next">
+Next: <a href="E4C5.html">E4C5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/57257.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

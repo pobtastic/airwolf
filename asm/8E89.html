@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 8E89</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 8E89. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 8E89" />
+<meta property="og:description" content="Airwolf: Routine at 8E89. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/8E89.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/8E89.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 8E89",
+"name": "Airwolf: Routine at 8E89",
+"description": "Airwolf: Routine at 8E89. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/8E89.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8E89"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/8E89.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8E67.html">8E67</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8e89">Map</a></td>
+<td class="next">
+Next: <a href="90B5.html">90B5</a>
+</td>
+</tr>
+</table>
+<div class="description">8E89: Update Helicopter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="8CD1.html">Update_Sprite</a>.
+</div>
+<div class="paragraph">
+Updates the helicopter, according to its state at *<a href="91C4.html#91d7">Sprite_Work_State</a>. Moving it also checks for anything else on the screen in the way, and leaves the attribute it hit at *<a href="91E2.html">Collision_Attribute</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Helicopter</td>
+<td class="address-2"><span id="8e89"></span>8E89</td>
+<td class="instruction">LD A,($91D7)</td>
+<td class="comment-1" rowspan="3">Return if the state at *<a href="91C4.html#91d7">Sprite_Work_State</a> is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8c"></span>8E8C</td>
+<td class="instruction">CP $00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8e"></span>8E8E</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8f"></span>8E8F</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8E89.html#8eb5">Update_Helicopter_Test_Draw</a> if the state isn't 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e91"></span>8E91</td>
+<td class="instruction">JR NZ,<a href="8E89.html#8eb5">Update_Helicopter_Test_Draw</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e93"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the helicopter from the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e93"></span>8E93</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="91C4.html#91d7">Sprite_Work_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e95"></span>8E95</td>
+<td class="instruction">LD ($91D7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e98"></span>8E98</td>
+<td class="instruction">LD BC,($91D3)</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/22AA.html">PIXEL_ADD</a> for the old position at *<a href="91C4.html#91d3">Sprite_Work_Old_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9c"></span>8E9C</td>
+<td class="instruction">CALL $22AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9f"></span>8E9F</td>
+<td class="instruction">LD ($91F6),A</td>
+<td class="comment-1" rowspan="2">Write the pixel offset to *<a href="91F6.html">Helicopter_Shift</a> and the screen address to *<a href="91F4.html">Helicopter_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea2"></span>8EA2</td>
+<td class="instruction">LD ($91F4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea5"></span>8EA5</td>
+<td class="instruction">LD HL,($91D8)</td>
+<td class="comment-1" rowspan="2">Copy the old graphic pointer from *<a href="91C4.html#91d8">Sprite_Work_Old_Graphic</a> to *<a href="91F0.html">Helicopter_Frame_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea8"></span>8EA8</td>
+<td class="instruction">LD ($91F0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eab"></span>8EAB</td>
+<td class="instruction">LD HL,($91CD)</td>
+<td class="comment-1" rowspan="2">Copy the width and height from *<a href="91C4.html#91cd">Sprite_Work_Width</a> to the counters at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eae"></span>8EAE</td>
+<td class="instruction">LD ($91CB),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb1"></span>8EB1</td>
+<td class="instruction">CALL <a href="90CA.html">Draw_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="90CA.html">Draw_Sprite</a> to draw over the helicopter, which removes it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb4"></span>8EB4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8eb5"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter is either being drawn for the first time or moved.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Helicopter_Test_Draw</td>
+<td class="address-2"><span id="8eb5"></span>8EB5</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8E89.html#8eeb">Update_Helicopter_Move</a> if the state isn't 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb7"></span>8EB7</td>
+<td class="instruction">JR NZ,<a href="8E89.html#8eeb">Update_Helicopter_Move</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8eb9"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the helicopter for the first time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb9"></span>8EB9</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="91C4.html#91d7">Sprite_Work_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ebb"></span>8EBB</td>
+<td class="instruction">LD ($91D7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ebe"></span>8EBE</td>
+<td class="instruction">LD HL,($91D1)</td>
+<td class="comment-1" rowspan="3">Copy the graphic pointer from *<a href="91C4.html#91d1">Sprite_Work_Graphic</a> to *<a href="91C4.html#91d8">Sprite_Work_Old_Graphic</a> and *<a href="91F0.html">Helicopter_Frame_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec1"></span>8EC1</td>
+<td class="instruction">LD ($91D8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec4"></span>8EC4</td>
+<td class="instruction">LD ($91F0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec7"></span>8EC7</td>
+<td class="instruction">LD HL,($91D5)</td>
+<td class="comment-1" rowspan="2">Call <a href="91AF.html">Screen_Order</a> to find the screen order of the new position at *<a href="91C4.html#91d5">Sprite_Work_New_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eca"></span>8ECA</td>
+<td class="instruction">CALL <a href="91AF.html">Screen_Order</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ecd"></span>8ECD</td>
+<td class="instruction">LD ($91CF),HL</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="91C4.html#91cf">Sprite_Work_Order</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed0"></span>8ED0</td>
+<td class="instruction">LD BC,($91D5)</td>
+<td class="comment-1" rowspan="2">Copy the new position from *<a href="91C4.html#91d5">Sprite_Work_New_Position</a> to *<a href="91C4.html#91d3">Sprite_Work_Old_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed4"></span>8ED4</td>
+<td class="instruction">LD ($91D3),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed8"></span>8ED8</td>
+<td class="instruction">CALL $22AA</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/22AA.html">PIXEL_ADD</a> for the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8edb"></span>8EDB</td>
+<td class="instruction">LD ($91F6),A</td>
+<td class="comment-1" rowspan="2">Write the pixel offset to *<a href="91F6.html">Helicopter_Shift</a> and the screen address to *<a href="91F4.html">Helicopter_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ede"></span>8EDE</td>
+<td class="instruction">LD ($91F4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee1"></span>8EE1</td>
+<td class="instruction">LD HL,($91CD)</td>
+<td class="comment-1" rowspan="2">Copy the width and height from *<a href="91C4.html#91cd">Sprite_Work_Width</a> to the counters at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee4"></span>8EE4</td>
+<td class="instruction">LD ($91CB),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee7"></span>8EE7</td>
+<td class="instruction">CALL <a href="90CA.html">Draw_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="90CA.html">Draw_Sprite</a> to draw the helicopter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eea"></span>8EEA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8eeb"></span>
+<div class="comments">
+<div class="paragraph">
+Move the helicopter. Both frames are drawn in the same direction through the screen, so working from the bottom up when it has moved up, or from the top down when it has moved down, means the old frame is always removed before the new one is drawn over the same place.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Helicopter_Move</td>
+<td class="address-2"><span id="8eeb"></span>8EEB</td>
+<td class="instruction">LD HL,($91D5)</td>
+<td class="comment-1" rowspan="2">Call <a href="91AF.html">Screen_Order</a> to find the screen order of the new position at *<a href="91C4.html#91d5">Sprite_Work_New_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eee"></span>8EEE</td>
+<td class="instruction">CALL <a href="91AF.html">Screen_Order</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef1"></span>8EF1</td>
+<td class="instruction">LD ($91FE),HL</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="91FE.html">Helicopter_New_Order</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef4"></span>8EF4</td>
+<td class="instruction">LD DE,($91CF)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="8E89.html#8ff7">Update_Helicopter_Down</a> if it is before the old position at *<a href="91C4.html#91cf">Sprite_Work_Order</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef8"></span>8EF8</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef9"></span>8EF9</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8efb"></span>8EFB</td>
+<td class="instruction">JP C,<a href="8E89.html#8ff7">Update_Helicopter_Down</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8efe"></span>8EFE</td>
+<td class="instruction">LD DE,($91CD)</td>
+<td class="comment-1" rowspan="1">Fetch the width and height from *<a href="91C4.html#91cd">Sprite_Work_Width</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f02"></span>8F02</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="3">Convert the width into pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f04"></span>8F04</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f06"></span>8F06</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f08"></span>8F08</td>
+<td class="instruction">LD HL,($91D5)</td>
+<td class="comment-1" rowspan="8">Work out the bottom right corner of the new position at *<a href="91C4.html#91d5">Sprite_Work_New_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0b"></span>8F0B</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0c"></span>8F0C</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0d"></span>8F0D</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0e"></span>8F0E</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0f"></span>8F0F</td>
+<td class="instruction">SUB D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f10"></span>8F10</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f11"></span>8F11</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f12"></span>8F12</td>
+<td class="instruction">LD ($91FA),HL</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="91FA.html">Helicopter_New_Corner</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f15"></span>8F15</td>
+<td class="instruction">LD HL,($91D3)</td>
+<td class="comment-1" rowspan="8">Work out the bottom right corner of the old position at *<a href="91C4.html#91d3">Sprite_Work_Old_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f18"></span>8F18</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f19"></span>8F19</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1a"></span>8F1A</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1b"></span>8F1B</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1c"></span>8F1C</td>
+<td class="instruction">SUB D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1d"></span>8F1D</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1e"></span>8F1E</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1f"></span>8F1F</td>
+<td class="instruction">LD ($91FC),HL</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="91FC.html">Helicopter_Old_Corner</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f22"></span>8F22</td>
+<td class="instruction">LD BC,($91FC)</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/22AA.html">PIXEL_ADD</a> for the old corner at *<a href="91FC.html">Helicopter_Old_Corner</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f26"></span>8F26</td>
+<td class="instruction">CALL $22AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f29"></span>8F29</td>
+<td class="instruction">LD ($91F7),HL</td>
+<td class="comment-1" rowspan="2">Write the screen address to *<a href="91F7.html">Helicopter_Old_Screen_Address</a> and the pixel offset to *<a href="91F9.html">Helicopter_Old_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f2c"></span>8F2C</td>
+<td class="instruction">LD ($91F9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f2f"></span>8F2F</td>
+<td class="instruction">LD BC,($91FA)</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/22AA.html">PIXEL_ADD</a> for the new corner at *<a href="91FA.html">Helicopter_New_Corner</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f33"></span>8F33</td>
+<td class="instruction">CALL $22AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f36"></span>8F36</td>
+<td class="instruction">LD ($91F4),HL</td>
+<td class="comment-1" rowspan="2">Write the screen address to *<a href="91F4.html">Helicopter_Screen_Address</a> and the pixel offset to *<a href="91F6.html">Helicopter_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f39"></span>8F39</td>
+<td class="instruction">LD ($91F6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f3c"></span>8F3C</td>
+<td class="instruction">LD HL,($91CD)</td>
+<td class="comment-1" rowspan="5">Call <a href="917C.html">Multiply</a> to multiply the width by the height, from *<a href="91C4.html#91cd">Sprite_Work_Width</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f3f"></span>8F3F</td>
+<td class="instruction">LD E,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f40"></span>8F40</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f42"></span>8F42</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f44"></span>8F44</td>
+<td class="instruction">CALL <a href="917C.html">Multiply</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f47"></span>8F47</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="6">Point *<a href="91EE.html">Helicopter_Old_Frame_End</a> at the last byte of the old frame at *<a href="91C4.html#91d8">Sprite_Work_Old_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f48"></span>8F48</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f49"></span>8F49</td>
+<td class="instruction">LD DE,($91D8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f4d"></span>8F4D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f4e"></span>8F4E</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f4f"></span>8F4F</td>
+<td class="instruction">LD ($91EE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f52"></span>8F52</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="6">Point *<a href="91F2.html">Helicopter_Frame_End</a> at the last byte of the new frame at *<a href="91C4.html#91d1">Sprite_Work_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f53"></span>8F53</td>
+<td class="instruction">LD L,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f54"></span>8F54</td>
+<td class="instruction">LD DE,($91D1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f58"></span>8F58</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f59"></span>8F59</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f5a"></span>8F5A</td>
+<td class="instruction">LD ($91F2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f5d"></span>8F5D</td>
+<td class="instruction">LD A,($91F6)</td>
+<td class="comment-1" rowspan="2">Copy the pixel offset from *<a href="91F6.html">Helicopter_Shift</a> to *<a href="91C4.html#91c6">Sprite_Work_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f60"></span>8F60</td>
+<td class="instruction">LD ($91C6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f63"></span>8F63</td>
+<td class="instruction">CALL <a href="8DB1.html#8dd3">Make_Masks</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8DB1.html#8dd3">Make_Masks</a> to build the collision masks for it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f66"></span>8F66</td>
+<td class="instruction">LD HL,($91CD)</td>
+<td class="comment-1" rowspan="2">Copy the width and height from *<a href="91C4.html#91cd">Sprite_Work_Width</a> to the counters at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f69"></span>8F69</td>
+<td class="instruction">LD ($91CB),HL</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Helicopter_Up_Loop</td>
+<td class="address-2"><span id="8f6c"></span>8F6C</td>
+<td class="instruction">LD HL,($91EE)</td>
+<td class="comment-1" rowspan="3">Shift the previous byte of the old frame at *<a href="91EE.html">Helicopter_Old_Frame_End</a> by the old pixel offset at *<a href="91F9.html">Helicopter_Old_Shift</a>, using <a href="9109.html">Shift_Graphic_Byte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f6f"></span>8F6F</td>
+<td class="instruction">LD A,($91F9)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f72"></span>8F72</td>
+<td class="instruction">CALL <a href="9109.html">Shift_Graphic_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f75"></span>8F75</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Move *<a href="91EE.html">Helicopter_Old_Frame_End</a> back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f76"></span>8F76</td>
+<td class="instruction">LD ($91EE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f79"></span>8F79</td>
+<td class="instruction">LD HL,($91F7)</td>
+<td class="comment-1" rowspan="8">Rub the old byte off the screen at *<a href="91F7.html">Helicopter_Old_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f7c"></span>8F7C</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f7d"></span>8F7D</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f7e"></span>8F7E</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f7f"></span>8F7F</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f80"></span>8F80</td>
+<td class="instruction">LD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f81"></span>8F81</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f82"></span>8F82</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f83"></span>8F83</td>
+<td class="instruction">LD ($91F7),HL</td>
+<td class="comment-1" rowspan="1">Move *<a href="91F7.html">Helicopter_Old_Screen_Address</a> back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f86"></span>8F86</td>
+<td class="instruction">LD HL,($91F2)</td>
+<td class="comment-1" rowspan="3">Shift the previous byte of the new frame at *<a href="91F2.html">Helicopter_Frame_End</a> by the new pixel offset at *<a href="91F6.html">Helicopter_Shift</a>, using <a href="9109.html">Shift_Graphic_Byte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f89"></span>8F89</td>
+<td class="instruction">LD A,($91F6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f8c"></span>8F8C</td>
+<td class="instruction">CALL <a href="9109.html">Shift_Graphic_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f8f"></span>8F8F</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Move *<a href="91F2.html">Helicopter_Frame_End</a> back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f90"></span>8F90</td>
+<td class="instruction">LD ($91F2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f93"></span>8F93</td>
+<td class="instruction">LD BC,($91EA)</td>
+<td class="comment-1" rowspan="2">Fetch the collision masks from *<a href="91EA.html">Collision_Mask</a> into <span class="register">BC</span> and the screen address from *<a href="91F4.html">Helicopter_Screen_Address</a> into <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f97"></span>8F97</td>
+<td class="instruction">LD HL,($91F4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9a"></span>8F9A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Call <a href="90B5.html">Record_Collision</a> if any of the right part of the new byte is already set on screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9b"></span>8F9B</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9c"></span>8F9C</td>
+<td class="instruction">AND D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9d"></span>8F9D</td>
+<td class="instruction">CALL NZ,<a href="90B5.html">Record_Collision</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa0"></span>8FA0</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Draw the right part on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa1"></span>8FA1</td>
+<td class="instruction">XOR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa2"></span>8FA2</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa3"></span>8FA3</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Move back a byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa4"></span>8FA4</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Call <a href="90B5.html">Record_Collision</a> if any of the left part of the new byte is already set on screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa5"></span>8FA5</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa6"></span>8FA6</td>
+<td class="instruction">AND E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa7"></span>8FA7</td>
+<td class="instruction">CALL NZ,<a href="90B5.html">Record_Collision</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8faa"></span>8FAA</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Draw the left part on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fab"></span>8FAB</td>
+<td class="instruction">XOR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fac"></span>8FAC</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fad"></span>8FAD</td>
+<td class="instruction">LD ($91F4),HL</td>
+<td class="comment-1" rowspan="1">Write the screen address back to *<a href="91F4.html">Helicopter_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb0"></span>8FB0</td>
+<td class="instruction">LD HL,$91CB</td>
+<td class="comment-1" rowspan="2">Decrease the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb3"></span>8FB3</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb4"></span>8FB4</td>
+<td class="instruction">JR NZ,<a href="8E89.html#8f6c">Update_Helicopter_Up_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8E89.html#8f6c">Update_Helicopter_Up_Loop</a> until the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb6"></span>8FB6</td>
+<td class="instruction">LD A,($91CD)</td>
+<td class="comment-1" rowspan="2">Reset the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> from the width at *<a href="91C4.html#91cd">Sprite_Work_Width</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb9"></span>8FB9</td>
+<td class="instruction">LD ($91CB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fbc"></span>8FBC</td>
+<td class="instruction">LD HL,$91CC</td>
+<td class="comment-1" rowspan="2">Decrease the height counter at *<a href="91C4.html#91cc">Sprite_Work_Height_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fbf"></span>8FBF</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc0"></span>8FC0</td>
+<td class="instruction">JR Z,<a href="8E89.html#8fe4">Update_Helicopter_Done</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8E89.html#8fe4">Update_Helicopter_Done</a> if the helicopter is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc2"></span>8FC2</td>
+<td class="instruction">LD HL,($91F4)</td>
+<td class="comment-1" rowspan="4">Add the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> to the address at *<a href="91F4.html">Helicopter_Screen_Address</a>, to move forward to the end of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc5"></span>8FC5</td>
+<td class="instruction">LD DE,($91CB)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc9"></span>8FC9</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fcb"></span>8FCB</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fcc"></span>8FCC</td>
+<td class="instruction">CALL <a href="9191.html">Previous_Pixel_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9191.html">Previous_Pixel_Line</a> to move up a pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fcf"></span>8FCF</td>
+<td class="instruction">LD ($91F4),HL</td>
+<td class="comment-1" rowspan="1">Write the result back to *<a href="91F4.html">Helicopter_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd2"></span>8FD2</td>
+<td class="instruction">LD HL,($91F7)</td>
+<td class="comment-1" rowspan="4">Add the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> to the address at *<a href="91F7.html">Helicopter_Old_Screen_Address</a>, to move forward to the end of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd5"></span>8FD5</td>
+<td class="instruction">LD DE,($91CB)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd9"></span>8FD9</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fdb"></span>8FDB</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fdc"></span>8FDC</td>
+<td class="instruction">CALL <a href="9191.html">Previous_Pixel_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9191.html">Previous_Pixel_Line</a> to move up a pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fdf"></span>8FDF</td>
+<td class="instruction">LD ($91F7),HL</td>
+<td class="comment-1" rowspan="1">Write the result back to *<a href="91F7.html">Helicopter_Old_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe2"></span>8FE2</td>
+<td class="instruction">JR <a href="8E89.html#8f6c">Update_Helicopter_Up_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8E89.html#8f6c">Update_Helicopter_Up_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8fe4"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter has been moved. Both directions finish here, remembering what was drawn and where, so that it can be removed next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Helicopter_Done</td>
+<td class="address-2"><span id="8fe4"></span>8FE4</td>
+<td class="instruction">LD HL,($91FE)</td>
+<td class="comment-1" rowspan="2">Copy the screen order from *<a href="91FE.html">Helicopter_New_Order</a> to *<a href="91C4.html#91cf">Sprite_Work_Order</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe7"></span>8FE7</td>
+<td class="instruction">LD ($91CF),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fea"></span>8FEA</td>
+<td class="instruction">LD HL,($91D5)</td>
+<td class="comment-1" rowspan="2">Copy the new position from *<a href="91C4.html#91d5">Sprite_Work_New_Position</a> to *<a href="91C4.html#91d3">Sprite_Work_Old_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fed"></span>8FED</td>
+<td class="instruction">LD ($91D3),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff0"></span>8FF0</td>
+<td class="instruction">LD HL,($91D1)</td>
+<td class="comment-1" rowspan="2">Copy the new graphic pointer from *<a href="91C4.html#91d1">Sprite_Work_Graphic</a> to *<a href="91C4.html#91d8">Sprite_Work_Old_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff3"></span>8FF3</td>
+<td class="instruction">LD ($91D8),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff6"></span>8FF6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ff7"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter has moved down, so work from the top down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Helicopter_Down</td>
+<td class="address-2"><span id="8ff7"></span>8FF7</td>
+<td class="instruction">LD HL,($91D5)</td>
+<td class="comment-1" rowspan="2">Copy the new position from *<a href="91C4.html#91d5">Sprite_Work_New_Position</a> to *<a href="91FA.html">Helicopter_New_Corner</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ffa"></span>8FFA</td>
+<td class="instruction">LD ($91FA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ffd"></span>8FFD</td>
+<td class="instruction">LD HL,($91D3)</td>
+<td class="comment-1" rowspan="2">Copy the old position from *<a href="91C4.html#91d3">Sprite_Work_Old_Position</a> to *<a href="91FC.html">Helicopter_Old_Corner</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9000"></span>9000</td>
+<td class="instruction">LD ($91FC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9003"></span>9003</td>
+<td class="instruction">LD BC,($91FC)</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/22AA.html">PIXEL_ADD</a> for the old position at *<a href="91FC.html">Helicopter_Old_Corner</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9007"></span>9007</td>
+<td class="instruction">CALL $22AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900a"></span>900A</td>
+<td class="instruction">LD ($91F7),HL</td>
+<td class="comment-1" rowspan="2">Write the screen address to *<a href="91F7.html">Helicopter_Old_Screen_Address</a> and the pixel offset to *<a href="91F9.html">Helicopter_Old_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900d"></span>900D</td>
+<td class="instruction">LD ($91F9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9010"></span>9010</td>
+<td class="instruction">LD BC,($91FA)</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/22AA.html">PIXEL_ADD</a> for the new position at *<a href="91FA.html">Helicopter_New_Corner</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9014"></span>9014</td>
+<td class="instruction">CALL $22AA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9017"></span>9017</td>
+<td class="instruction">LD ($91F4),HL</td>
+<td class="comment-1" rowspan="2">Write the screen address to *<a href="91F4.html">Helicopter_Screen_Address</a> and the pixel offset to *<a href="91F6.html">Helicopter_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901a"></span>901A</td>
+<td class="instruction">LD ($91F6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901d"></span>901D</td>
+<td class="instruction">LD HL,($91D8)</td>
+<td class="comment-1" rowspan="2">Copy the old graphic pointer from *<a href="91C4.html#91d8">Sprite_Work_Old_Graphic</a> to *<a href="91EC.html">Helicopter_Old_Frame_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9020"></span>9020</td>
+<td class="instruction">LD ($91EC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9023"></span>9023</td>
+<td class="instruction">LD HL,($91D1)</td>
+<td class="comment-1" rowspan="2">Copy the new graphic pointer from *<a href="91C4.html#91d1">Sprite_Work_Graphic</a> to *<a href="91F0.html">Helicopter_Frame_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9026"></span>9026</td>
+<td class="instruction">LD ($91F0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9029"></span>9029</td>
+<td class="instruction">LD A,($91F6)</td>
+<td class="comment-1" rowspan="2">Copy the pixel offset from *<a href="91F6.html">Helicopter_Shift</a> to *<a href="91C4.html#91c6">Sprite_Work_Shift</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902c"></span>902C</td>
+<td class="instruction">LD ($91C6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902f"></span>902F</td>
+<td class="instruction">CALL <a href="8DB1.html#8dd3">Make_Masks</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8DB1.html#8dd3">Make_Masks</a> to build the collision masks for it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9032"></span>9032</td>
+<td class="instruction">LD HL,($91CD)</td>
+<td class="comment-1" rowspan="2">Copy the width and height from *<a href="91C4.html#91cd">Sprite_Work_Width</a> to the counters at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9035"></span>9035</td>
+<td class="instruction">LD ($91CB),HL</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Helicopter_Down_Loop</td>
+<td class="address-2"><span id="9038"></span>9038</td>
+<td class="instruction">LD HL,($91EC)</td>
+<td class="comment-1" rowspan="3">Shift the next byte of the old frame at *<a href="91EC.html">Helicopter_Old_Frame_Pointer</a> by the old pixel offset at *<a href="91F9.html">Helicopter_Old_Shift</a>, using <a href="9109.html">Shift_Graphic_Byte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903b"></span>903B</td>
+<td class="instruction">LD A,($91F9)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903e"></span>903E</td>
+<td class="instruction">CALL <a href="9109.html">Shift_Graphic_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9041"></span>9041</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move *<a href="91EC.html">Helicopter_Old_Frame_Pointer</a> on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9042"></span>9042</td>
+<td class="instruction">LD ($91EC),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9045"></span>9045</td>
+<td class="instruction">LD HL,($91F7)</td>
+<td class="comment-1" rowspan="8">Rub the old byte off the screen at *<a href="91F7.html">Helicopter_Old_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9048"></span>9048</td>
+<td class="instruction">LD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9049"></span>9049</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904a"></span>904A</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904b"></span>904B</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904c"></span>904C</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904d"></span>904D</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904e"></span>904E</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904f"></span>904F</td>
+<td class="instruction">LD ($91F7),HL</td>
+<td class="comment-1" rowspan="1">Move *<a href="91F7.html">Helicopter_Old_Screen_Address</a> on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9052"></span>9052</td>
+<td class="instruction">LD HL,($91F0)</td>
+<td class="comment-1" rowspan="3">Shift the next byte of the new frame at *<a href="91F0.html">Helicopter_Frame_Pointer</a> by the new pixel offset at *<a href="91F6.html">Helicopter_Shift</a>, using <a href="9109.html">Shift_Graphic_Byte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9055"></span>9055</td>
+<td class="instruction">LD A,($91F6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9058"></span>9058</td>
+<td class="instruction">CALL <a href="9109.html">Shift_Graphic_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905b"></span>905B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move *<a href="91F0.html">Helicopter_Frame_Pointer</a> on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905c"></span>905C</td>
+<td class="instruction">LD ($91F0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905f"></span>905F</td>
+<td class="instruction">LD BC,($91EA)</td>
+<td class="comment-1" rowspan="2">Fetch the collision masks from *<a href="91EA.html">Collision_Mask</a> into <span class="register">BC</span> and the screen address from *<a href="91F4.html">Helicopter_Screen_Address</a> into <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9063"></span>9063</td>
+<td class="instruction">LD HL,($91F4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9066"></span>9066</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Call <a href="90B5.html">Record_Collision</a> if any of the left part of the new byte is already set on screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9067"></span>9067</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9068"></span>9068</td>
+<td class="instruction">AND E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9069"></span>9069</td>
+<td class="instruction">CALL NZ,<a href="90B5.html">Record_Collision</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906c"></span>906C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Draw the left part on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906d"></span>906D</td>
+<td class="instruction">XOR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906e"></span>906E</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906f"></span>906F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on a byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9070"></span>9070</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Call <a href="90B5.html">Record_Collision</a> if any of the right part of the new byte is already set on screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9071"></span>9071</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9072"></span>9072</td>
+<td class="instruction">AND D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9073"></span>9073</td>
+<td class="instruction">CALL NZ,<a href="90B5.html">Record_Collision</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9076"></span>9076</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Draw the right part on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9077"></span>9077</td>
+<td class="instruction">XOR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9078"></span>9078</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9079"></span>9079</td>
+<td class="instruction">LD ($91F4),HL</td>
+<td class="comment-1" rowspan="1">Write the screen address back to *<a href="91F4.html">Helicopter_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907c"></span>907C</td>
+<td class="instruction">LD HL,$91CB</td>
+<td class="comment-1" rowspan="2">Decrease the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907f"></span>907F</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9080"></span>9080</td>
+<td class="instruction">JR NZ,<a href="8E89.html#9038">Update_Helicopter_Down_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8E89.html#9038">Update_Helicopter_Down_Loop</a> until the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9082"></span>9082</td>
+<td class="instruction">LD A,($91CD)</td>
+<td class="comment-1" rowspan="2">Reset the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> from the width at *<a href="91C4.html#91cd">Sprite_Work_Width</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9085"></span>9085</td>
+<td class="instruction">LD ($91CB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9088"></span>9088</td>
+<td class="instruction">LD HL,$91CC</td>
+<td class="comment-1" rowspan="2">Decrease the height counter at *<a href="91C4.html#91cc">Sprite_Work_Height_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908b"></span>908B</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908c"></span>908C</td>
+<td class="instruction">JP Z,<a href="8E89.html#8fe4">Update_Helicopter_Done</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8E89.html#8fe4">Update_Helicopter_Done</a> if the helicopter is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908f"></span>908F</td>
+<td class="instruction">LD HL,($91F4)</td>
+<td class="comment-1" rowspan="5">Take the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> away from the address at *<a href="91F4.html">Helicopter_Screen_Address</a>, to move back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9092"></span>9092</td>
+<td class="instruction">LD DE,($91CB)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9096"></span>9096</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9098"></span>9098</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9099"></span>9099</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="909b"></span>909B</td>
+<td class="instruction">CALL <a href="8E67.html">Next_Pixel_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8E67.html">Next_Pixel_Line</a> to move down a pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="909e"></span>909E</td>
+<td class="instruction">LD ($91F4),HL</td>
+<td class="comment-1" rowspan="1">Write the result back to *<a href="91F4.html">Helicopter_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90a1"></span>90A1</td>
+<td class="instruction">LD HL,($91F7)</td>
+<td class="comment-1" rowspan="5">Take the width counter at *<a href="91C4.html#91cb">Sprite_Work_Width_Counter</a> away from the address at *<a href="91F7.html">Helicopter_Old_Screen_Address</a>, to move back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90a4"></span>90A4</td>
+<td class="instruction">LD DE,($91CB)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90a8"></span>90A8</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90aa"></span>90AA</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90ab"></span>90AB</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90ad"></span>90AD</td>
+<td class="instruction">CALL <a href="8E67.html">Next_Pixel_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8E67.html">Next_Pixel_Line</a> to move down a pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90b0"></span>90B0</td>
+<td class="instruction">LD ($91F7),HL</td>
+<td class="comment-1" rowspan="1">Write the result back to *<a href="91F7.html">Helicopter_Old_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90b3"></span>90B3</td>
+<td class="instruction">JR <a href="8E89.html#9038">Update_Helicopter_Down_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8E89.html#9038">Update_Helicopter_Down_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8E67.html">8E67</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8e89">Map</a></td>
+<td class="next">
+Next: <a href="90B5.html">90B5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/36489.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

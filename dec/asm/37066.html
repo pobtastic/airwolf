@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 37066</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 37066. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 37066" />
+<meta property="og:description" content="Airwolf: Routine at 37066. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/37066.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/37066.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 37066",
+"name": "Airwolf: Routine at 37066",
+"description": "Airwolf: Routine at 37066. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/37066.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37066"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/37066.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37045.html">37045</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37066">Map</a></td>
+<td class="next">
+Next: <a href="37129.html">37129</a>
+</td>
+</tr>
+</table>
+<div class="description">37066: Draw Sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="36489.html">Update_Helicopter</a>.
+</div>
+<div class="paragraph">
+Draws the frame at *<a href="37360.html">Helicopter_Frame_Pointer</a> on to the screen at *<a href="37364.html">Helicopter_Screen_Address</a> using XOR, shifted by the pixel offset at *<a href="37366.html">Helicopter_Shift</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite</td>
+<td class="address-2"><span id="37066"></span>37066</td>
+<td class="instruction">LD HL,(37360)</td>
+<td class="comment-1" rowspan="3">Shift the next byte of the frame at *<a href="37360.html">Helicopter_Frame_Pointer</a> by the pixel offset at *<a href="37366.html">Helicopter_Shift</a>, using <a href="37129.html">Shift_Graphic_Byte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37069"></span>37069</td>
+<td class="instruction">LD A,(37366)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37072"></span>37072</td>
+<td class="instruction">CALL <a href="37129.html">Shift_Graphic_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37075"></span>37075</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move *<a href="37360.html">Helicopter_Frame_Pointer</a> on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37076"></span>37076</td>
+<td class="instruction">LD (37360),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37079"></span>37079</td>
+<td class="instruction">LD HL,(37364)</td>
+<td class="comment-1" rowspan="8">Draw the byte on the screen at *<a href="37364.html">Helicopter_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37082"></span>37082</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37083"></span>37083</td>
+<td class="instruction">XOR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37084"></span>37084</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37085"></span>37085</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37086"></span>37086</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37087"></span>37087</td>
+<td class="instruction">XOR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37088"></span>37088</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37089"></span>37089</td>
+<td class="instruction">LD (37364),HL</td>
+<td class="comment-1" rowspan="1">Move *<a href="37364.html">Helicopter_Screen_Address</a> on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37092"></span>37092</td>
+<td class="instruction">LD HL,37323</td>
+<td class="comment-1" rowspan="2">Decrease the width counter at *<a href="37316.html#37323">Sprite_Work_Width_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37095"></span>37095</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37096"></span>37096</td>
+<td class="instruction">JR NZ,<a href="37066.html#37066">Draw_Sprite</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37066.html">Draw_Sprite</a> until the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37098"></span>37098</td>
+<td class="instruction">LD A,(37325)</td>
+<td class="comment-1" rowspan="2">Reset the width counter at *<a href="37316.html#37323">Sprite_Work_Width_Counter</a> from the width at *<a href="37316.html#37325">Sprite_Work_Width</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37101"></span>37101</td>
+<td class="instruction">LD (37323),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37104"></span>37104</td>
+<td class="instruction">LD HL,37324</td>
+<td class="comment-1" rowspan="2">Decrease the height counter at *<a href="37316.html#37324">Sprite_Work_Height_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37107"></span>37107</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37108"></span>37108</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if the sprite is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37109"></span>37109</td>
+<td class="instruction">LD HL,(37364)</td>
+<td class="comment-1" rowspan="5">Take the width counter at *<a href="37316.html#37323">Sprite_Work_Width_Counter</a> away from the address at *<a href="37364.html">Helicopter_Screen_Address</a>, to move back to the start of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37112"></span>37112</td>
+<td class="instruction">LD DE,(37323)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37116"></span>37116</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37118"></span>37118</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37119"></span>37119</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37121"></span>37121</td>
+<td class="instruction">CALL <a href="36455.html">Next_Pixel_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36455.html">Next_Pixel_Line</a> to move down a pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37124"></span>37124</td>
+<td class="instruction">LD (37364),HL</td>
+<td class="comment-1" rowspan="1">Write the result back to *<a href="37364.html">Helicopter_Screen_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37127"></span>37127</td>
+<td class="instruction">JR <a href="37066.html#37066">Draw_Sprite</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37066.html">Draw_Sprite</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37045.html">37045</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37066">Map</a></td>
+<td class="next">
+Next: <a href="37129.html">37129</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/90CA.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

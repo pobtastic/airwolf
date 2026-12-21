@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at 42800</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at 42800. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at 42800" />
+<meta property="og:description" content="Airwolf: Routine at 42800. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/42800.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/42800.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at 42800",
+"name": "Airwolf: Routine at 42800",
+"description": "Airwolf: Routine at 42800. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/42800.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 42800"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/42800.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42788.html">42788</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42800">Map</a></td>
+<td class="next">
+Next: <a href="42914.html">42914</a>
+</td>
+</tr>
+</table>
+<div class="description">42800: Explode Helicopter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Shows the four frames of the explosion in place of the helicopter, with a crackle from the speaker after each one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42800"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/explosion.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/explosion.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Explode_Helicopter</td>
+<td class="address-2"><span id="42800"></span>42800</td>
+<td class="instruction">LD HL,48928</td>
+<td class="comment-1" rowspan="2">Point the helicopter graphic at *<a href="37376.html">37389</a> at <a href="48928.html">frame 1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42803"></span>42803</td>
+<td class="instruction">LD (37389),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42806"></span>42806</td>
+<td class="instruction">LD HL,1</td>
+<td class="comment-1" rowspan="2">Stash the frame number on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42809"></span>42809</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42810"></span>42810</td>
+<td class="instruction">LD HL,2000</td>
+<td class="comment-1" rowspan="1">Set the length of the crackle to 2000.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42813"></span>42813</td>
+<td class="instruction">JR <a href="42800.html#42860">Explode_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="42800.html#42860">Explode_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42815"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Explode_Helicopter_Frame_Two</td>
+<td class="address-2"><span id="42815"></span>42815</td>
+<td class="instruction">LD HL,48992</td>
+<td class="comment-1" rowspan="2">Point the helicopter graphic at *<a href="37376.html">37389</a> at <a href="48928.html#48992">frame 2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42818"></span>42818</td>
+<td class="instruction">LD (37389),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42821"></span>42821</td>
+<td class="instruction">LD HL,2</td>
+<td class="comment-1" rowspan="2">Stash the frame number on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42824"></span>42824</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42825"></span>42825</td>
+<td class="instruction">LD HL,1900</td>
+<td class="comment-1" rowspan="1">Set the length of the crackle to 1900.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42828"></span>42828</td>
+<td class="instruction">JR <a href="42800.html#42860">Explode_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="42800.html#42860">Explode_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42830"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 3.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Explode_Helicopter_Frame_Three</td>
+<td class="address-2"><span id="42830"></span>42830</td>
+<td class="instruction">LD HL,49056</td>
+<td class="comment-1" rowspan="2">Point the helicopter graphic at *<a href="37376.html">37389</a> at <a href="48928.html#49056">frame 3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42833"></span>42833</td>
+<td class="instruction">LD (37389),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42836"></span>42836</td>
+<td class="instruction">LD HL,3</td>
+<td class="comment-1" rowspan="2">Stash the frame number on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42839"></span>42839</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42840"></span>42840</td>
+<td class="instruction">LD HL,2000</td>
+<td class="comment-1" rowspan="1">Set the length of the crackle to 2000.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42843"></span>42843</td>
+<td class="instruction">JR <a href="42800.html#42860">Explode_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="42800.html#42860">Explode_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42845"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 4.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Explode_Helicopter_Frame_Four</td>
+<td class="address-2"><span id="42845"></span>42845</td>
+<td class="instruction">LD HL,49120</td>
+<td class="comment-1" rowspan="2">Point the helicopter graphic at *<a href="37376.html">37389</a> at <a href="48928.html#49120">frame 4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42848"></span>42848</td>
+<td class="instruction">LD (37389),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42851"></span>42851</td>
+<td class="instruction">LD HL,4</td>
+<td class="comment-1" rowspan="2">Stash the frame number on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42854"></span>42854</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42855"></span>42855</td>
+<td class="instruction">LD HL,2100</td>
+<td class="comment-1" rowspan="1">Set the length of the crackle to 2100.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42858"></span>42858</td>
+<td class="instruction">JR <a href="42800.html#42860">Explode_Helicopter_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="42800.html#42860">Explode_Helicopter_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42860"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the frame, then play the crackle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Explode_Helicopter_Draw</td>
+<td class="address-2"><span id="42860"></span>42860</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the length of the crackle on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42861"></span>42861</td>
+<td class="instruction">CALL <a href="36000.html">Update_Sprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36000.html">Update_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42864"></span>42864</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the length of the crackle from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42865"></span>
+<div class="comments">
+<div class="paragraph">
+The crackle sends the top bit of each byte of the ROM, counting down from the length, to the speaker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Explode_Helicopter_Crackle</td>
+<td class="address-2"><span id="42865"></span>42865</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42866"></span>42866</td>
+<td class="instruction">LD A,(23624)</td>
+<td class="comment-1" rowspan="5">Fetch the border colour from *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23624.html">BORDCR</a> into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42869"></span>42869</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42871"></span>42871</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42873"></span>42873</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42875"></span>42875</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42876"></span>42876</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42800.html#42886">Explode_Helicopter_Speaker</a> if bit 7 of the ROM byte is reset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42877"></span>42877</td>
+<td class="instruction">BIT 7,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42879"></span>42879</td>
+<td class="instruction">JR Z,<a href="42800.html#42886">Explode_Helicopter_Speaker</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42881"></span>42881</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Set the border colour with the speaker off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42882"></span>42882</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42884"></span>42884</td>
+<td class="instruction">JR <a href="42800.html#42891">Explode_Helicopter_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="42800.html#42891">Explode_Helicopter_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42886"></span>
+<div class="comments">
+<div class="paragraph">
+The top bit of the ROM byte is set, so turn the speaker on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Explode_Helicopter_Speaker</td>
+<td class="address-2"><span id="42886"></span>42886</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Set the border colour with the speaker on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42887"></span>42887</td>
+<td class="instruction">SET 4,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42889"></span>42889</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label">Explode_Helicopter_Next</td>
+<td class="address-2"><span id="42891"></span>42891</td>
+<td class="instruction">RES 7,A</td>
+<td class="comment-1" rowspan="2">Send it to the border again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42893"></span>42893</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42895"></span>42895</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42800.html#42865">Explode_Helicopter_Crackle</a> until the counter is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42896"></span>42896</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42897"></span>42897</td>
+<td class="instruction">JR NZ,<a href="42800.html#42865">Explode_Helicopter_Crackle</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42899"></span>42899</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the frame number from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42900"></span>42900</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42800.html#42815">Explode_Helicopter_Frame_Two</a> if this was frame 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42901"></span>42901</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42903"></span>42903</td>
+<td class="instruction">JR Z,<a href="42800.html#42815">Explode_Helicopter_Frame_Two</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42905"></span>42905</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="2">Jump to <a href="42800.html#42830">Explode_Helicopter_Frame_Three</a> if this was frame 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42907"></span>42907</td>
+<td class="instruction">JR Z,<a href="42800.html#42830">Explode_Helicopter_Frame_Three</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42909"></span>42909</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="2">Jump to <a href="42800.html#42845">Explode_Helicopter_Frame_Four</a> if this was frame 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42911"></span>42911</td>
+<td class="instruction">JR Z,<a href="42800.html#42845">Explode_Helicopter_Frame_Four</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42913"></span>42913</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42788.html">42788</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42800">Map</a></td>
+<td class="next">
+Next: <a href="42914.html">42914</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/A730.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

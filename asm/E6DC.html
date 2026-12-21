@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Routine at E6DC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Routine at E6DC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Routine at E6DC" />
+<meta property="og:description" content="Airwolf: Routine at E6DC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/E6DC.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/E6DC.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Routine at E6DC",
+"name": "Airwolf: Routine at E6DC",
+"description": "Airwolf: Routine at E6DC. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/E6DC.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E6DC"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/E6DC.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E6DB.html">E6DB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e6dc">Map</a></td>
+<td class="next">
+Next: <a href="E767.html">E767</a>
+</td>
+</tr>
+</table>
+<div class="description">E6DC: Read Joystick And Keys</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reads the keyboard and a Kempston joystick into the controls at <a href="E7F9.html">Control_Horizontal</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Key</th>
+<th colspan="1" rowspan="1">Kempston</th>
+<th colspan="1" rowspan="1">Control</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Z</td>
+<td class="centre" colspan="1" rowspan="1">Left</td>
+<td class="centre" colspan="1" rowspan="1">*<a href="E7F9.html">Control_Horizontal</a> is 01</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">X</td>
+<td class="centre" colspan="1" rowspan="1">Right</td>
+<td class="centre" colspan="1" rowspan="1">*<a href="E7F9.html">Control_Horizontal</a> is 02</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Q to T</td>
+<td class="centre" colspan="1" rowspan="1">Up</td>
+<td class="centre" colspan="1" rowspan="1">*<a href="E7FA.html">Control_Vertical</a> is 01</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">A to G</td>
+<td class="centre" colspan="1" rowspan="1">Down</td>
+<td class="centre" colspan="1" rowspan="1">*<a href="E7FA.html">Control_Vertical</a> is 02</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">C</td>
+<td class="centre" colspan="1" rowspan="1">Fire</td>
+<td class="centre" colspan="1" rowspan="1">*<a href="E7FB.html">Control_Fire</a> is 02</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys</td>
+<td class="address-2"><span id="e6dc"></span>E6DC</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="E7FB.html">Control_Fire</a> (not firing).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6de"></span>E6DE</td>
+<td class="instruction">LD ($E7FB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6e1"></span>E6E1</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Write 07 to *<a href="E7F9.html">Control_Horizontal</a> (not moving left or right).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6e3"></span>E6E3</td>
+<td class="instruction">LD ($E7F9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6e6"></span>E6E6</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e6e8"></span>
+<div class="comments">
+<div class="paragraph">
+Read the Kempston port a few times. Bit 5 is set if there is no joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Kempston</td>
+<td class="address-2"><span id="e6e8"></span>E6E8</td>
+<td class="instruction">IN A,($1F)</td>
+<td class="comment-1" rowspan="1">Read from the Kempston joystick.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6ea"></span>E6EA</td>
+<td class="instruction">BIT 5,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e6f3">Read_Joystick_And_Keys_None</a> if bit 5 is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6ec"></span>E6EC</td>
+<td class="instruction">JR NZ,<a href="E6DC.html#e6f3">Read_Joystick_And_Keys_None</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6ee"></span>E6EE</td>
+<td class="instruction">DJNZ <a href="E6DC.html#e6e8">Read_Joystick_And_Keys_Kempston</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="E6DC.html#e6e8">Read_Joystick_And_Keys_Kempston</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6f0"></span>E6F0</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">Keep the joystick reading in <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6f1"></span>E6F1</td>
+<td class="instruction">JR <a href="E6DC.html#e6f5">Read_Joystick_And_Keys_Read</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E6DC.html#e6f5">Read_Joystick_And_Keys_Read</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e6f3"></span>
+<div class="comments">
+<div class="paragraph">
+There is no joystick, so make it look as if nothing is being pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_None</td>
+<td class="address-2"><span id="e6f3"></span>E6F3</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1">Write 00 to <span class="register">D</span>, as there's no joystick.</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Read</td>
+<td class="address-2"><span id="e6f5"></span>E6F5</td>
+<td class="instruction">LD BC,$FEFE</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FE</td>
+<td class="centre" colspan="1" rowspan="1">SHIFT</td>
+<td class="centre" colspan="1" rowspan="1">Z</td>
+<td class="centre" colspan="1" rowspan="1">X</td>
+<td class="centre" colspan="1" rowspan="1">C</td>
+<td class="centre" colspan="1" rowspan="1">V</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6f8"></span>E6F8</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6fa"></span>E6FA</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep the keyboard reading in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6fb"></span>E6FB</td>
+<td class="instruction">BIT 1,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e705">Read_Joystick_And_Keys_Left</a> if Z is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6fd"></span>E6FD</td>
+<td class="instruction">JR Z,<a href="E6DC.html#e705">Read_Joystick_And_Keys_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6ff"></span>E6FF</td>
+<td class="instruction">BIT 1,D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e705">Read_Joystick_And_Keys_Left</a> if the joystick is pushed left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e701"></span>E701</td>
+<td class="instruction">JR NZ,<a href="E6DC.html#e705">Read_Joystick_And_Keys_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e703"></span>E703</td>
+<td class="instruction">JR <a href="E6DC.html#e70a">Read_Joystick_And_Keys_Test_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E6DC.html#e70a">Read_Joystick_And_Keys_Test_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e705"></span>
+<div class="comments">
+<div class="paragraph">
+Left is being pressed on the keyboard or the joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Left</td>
+<td class="address-2"><span id="e705"></span>E705</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="E7F9.html">Control_Horizontal</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e707"></span>E707</td>
+<td class="instruction">LD ($E7F9),A</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Test_Right</td>
+<td class="address-2"><span id="e70a"></span>E70A</td>
+<td class="instruction">BIT 2,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e714">Read_Joystick_And_Keys_Right</a> if X is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e70c"></span>E70C</td>
+<td class="instruction">JR Z,<a href="E6DC.html#e714">Read_Joystick_And_Keys_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e70e"></span>E70E</td>
+<td class="instruction">BIT 0,D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e714">Read_Joystick_And_Keys_Right</a> if the joystick is pushed right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e710"></span>E710</td>
+<td class="instruction">JR NZ,<a href="E6DC.html#e714">Read_Joystick_And_Keys_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e712"></span>E712</td>
+<td class="instruction">JR <a href="E6DC.html#e719">Read_Joystick_And_Keys_Test_Fire</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E6DC.html#e719">Read_Joystick_And_Keys_Test_Fire</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e714"></span>
+<div class="comments">
+<div class="paragraph">
+Right is being pressed on the keyboard or the joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Right</td>
+<td class="address-2"><span id="e714"></span>E714</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="E7F9.html">Control_Horizontal</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e716"></span>E716</td>
+<td class="instruction">LD ($E7F9),A</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Test_Fire</td>
+<td class="address-2"><span id="e719"></span>E719</td>
+<td class="instruction">BIT 3,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e723">Read_Joystick_And_Keys_Fire</a> if C is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e71b"></span>E71B</td>
+<td class="instruction">JR Z,<a href="E6DC.html#e723">Read_Joystick_And_Keys_Fire</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e71d"></span>E71D</td>
+<td class="instruction">BIT 4,D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e723">Read_Joystick_And_Keys_Fire</a> if the joystick fire button is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e71f"></span>E71F</td>
+<td class="instruction">JR NZ,<a href="E6DC.html#e723">Read_Joystick_And_Keys_Fire</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e721"></span>E721</td>
+<td class="instruction">JR <a href="E6DC.html#e728">Read_Joystick_And_Keys_Test_Up</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E6DC.html#e728">Read_Joystick_And_Keys_Test_Up</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e723"></span>
+<div class="comments">
+<div class="paragraph">
+Fire is being pressed on the keyboard or the joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Fire</td>
+<td class="address-2"><span id="e723"></span>E723</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="E7FB.html">Control_Fire</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e725"></span>E725</td>
+<td class="instruction">LD ($E7FB),A</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Test_Up</td>
+<td class="address-2"><span id="e728"></span>E728</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="2">Write 03 to *<a href="E7FA.html">Control_Vertical</a> (not moving up or down).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e72a"></span>E72A</td>
+<td class="instruction">LD ($E7FA),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e72d"></span>E72D</td>
+<td class="instruction">LD BC,$FBFE</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FB</td>
+<td class="centre" colspan="1" rowspan="1">Q</td>
+<td class="centre" colspan="1" rowspan="1">W</td>
+<td class="centre" colspan="1" rowspan="1">E</td>
+<td class="centre" colspan="1" rowspan="1">R</td>
+<td class="centre" colspan="1" rowspan="1">T</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e730"></span>E730</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e732"></span>E732</td>
+<td class="instruction">AND %10111111</td>
+<td class="comment-1" rowspan="1">Keep all bits except bit 6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e734"></span>E734</td>
+<td class="instruction">CP $BF</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e73e">Read_Joystick_And_Keys_Up</a> if any of the keys is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e736"></span>E736</td>
+<td class="instruction">JR NZ,<a href="E6DC.html#e73e">Read_Joystick_And_Keys_Up</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e738"></span>E738</td>
+<td class="instruction">BIT 3,D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e73e">Read_Joystick_And_Keys_Up</a> if the joystick is pushed up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e73a"></span>E73A</td>
+<td class="instruction">JR NZ,<a href="E6DC.html#e73e">Read_Joystick_And_Keys_Up</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e73c"></span>E73C</td>
+<td class="instruction">JR <a href="E6DC.html#e743">Read_Joystick_And_Keys_Test_Down</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E6DC.html#e743">Read_Joystick_And_Keys_Test_Down</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e73e"></span>
+<div class="comments">
+<div class="paragraph">
+Up is being pressed on the keyboard or the joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Up</td>
+<td class="address-2"><span id="e73e"></span>E73E</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="E7FA.html">Control_Vertical</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e740"></span>E740</td>
+<td class="instruction">LD ($E7FA),A</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Test_Down</td>
+<td class="address-2"><span id="e743"></span>E743</td>
+<td class="instruction">LD BC,$FDFE</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FD</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e746"></span>E746</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e748"></span>E748</td>
+<td class="instruction">AND %10111111</td>
+<td class="comment-1" rowspan="1">Keep all bits except bit 6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e74a"></span>E74A</td>
+<td class="instruction">CP $BF</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e754">Read_Joystick_And_Keys_Down</a> if any of the keys is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e74c"></span>E74C</td>
+<td class="instruction">JR NZ,<a href="E6DC.html#e754">Read_Joystick_And_Keys_Down</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e74e"></span>E74E</td>
+<td class="instruction">BIT 2,D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6DC.html#e754">Read_Joystick_And_Keys_Down</a> if the joystick is pushed down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e750"></span>E750</td>
+<td class="instruction">JR NZ,<a href="E6DC.html#e754">Read_Joystick_And_Keys_Down</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e752"></span>E752</td>
+<td class="instruction">JR <a href="E6DC.html#e759">Read_Joystick_And_Keys_Store</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E6DC.html#e759">Read_Joystick_And_Keys_Store</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e754"></span>
+<div class="comments">
+<div class="paragraph">
+Down is being pressed on the keyboard or the joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Down</td>
+<td class="address-2"><span id="e754"></span>E754</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="E7FA.html">Control_Vertical</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e756"></span>E756</td>
+<td class="instruction">LD ($E7FA),A</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Store</td>
+<td class="address-2"><span id="e759"></span>E759</td>
+<td class="instruction">LD A,($E7F9)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E6DC.html#e766">Read_Joystick_And_Keys_Return</a> if *<a href="E7F9.html">Control_Horizontal</a> shows that neither left nor right is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e75c"></span>E75C</td>
+<td class="instruction">CP $07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e75e"></span>E75E</td>
+<td class="instruction">JR NC,<a href="E6DC.html#e766">Read_Joystick_And_Keys_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e760"></span>E760</td>
+<td class="instruction">LD A,($E7F9)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="E7F9.html">Control_Horizontal</a> to *<a href="E800.html">Last_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e763"></span>E763</td>
+<td class="instruction">LD ($E800),A</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Joystick_And_Keys_Return</td>
+<td class="address-2"><span id="e766"></span>E766</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E6DB.html">E6DB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e6dc">Map</a></td>
+<td class="next">
+Next: <a href="E767.html">E767</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../dec/asm/59100.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

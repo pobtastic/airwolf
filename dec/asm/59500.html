@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Airwolf: Data at 59500</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Airwolf: Data at 59500. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Data at 59500" />
+<meta property="og:description" content="Airwolf: Data at 59500. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/59500.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/airwolf/asm/59500.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Airwolf: Data at 59500",
+"name": "Airwolf: Data at 59500",
+"description": "Airwolf: Data at 59500. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Airwolf",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/59500.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/airwolf/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Airwolf"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 59500"
+,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/59500.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59499.html">59499</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59500">Map</a></td>
+<td class="next">
+Next: <a href="59568.html">59568</a>
+</td>
+</tr>
+</table>
+<div class="description">59500: Room Table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The tile set and the address of the data for each room, used by <a href="24621.html">Decode_Room</a>. The address is held high byte first. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Tile Set</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1"><a href="38200.html">Graphics_Tile_Set_One</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1"><a href="39728.html">Graphics_Tile_Set_Two</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Anything else</td>
+<td class="centre" colspan="1" rowspan="1"><a href="41256.html">Graphics_Tile_Set_Three</a></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Room_Table</td>
+<td class="address-1"><span id="59500"></span>59500</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="3">Room 1: <a href="25000.html">Room_Data_One</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59501"></span>59501</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59502"></span>59502</td>
+<td class="instruction">DEFB 97,168</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59504"></span>59504</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="3">Room 2: <a href="25777.html">Room_Data_Two</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59505"></span>59505</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59506"></span>59506</td>
+<td class="instruction">DEFB 100,177</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59508"></span>59508</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="3">Room 3: <a href="26701.html">Room_Data_Three</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59509"></span>59509</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59510"></span>59510</td>
+<td class="instruction">DEFB 104,77</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59512"></span>59512</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="3">Room 4: <a href="27502.html">Room_Data_Four</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59513"></span>59513</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59514"></span>59514</td>
+<td class="instruction">DEFB 107,110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59516"></span>59516</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="3">Room 5: <a href="28621.html">Room_Data_Five</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59517"></span>59517</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59518"></span>59518</td>
+<td class="instruction">DEFB 111,205</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59520"></span>59520</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="3">Room 6: <a href="28630.html">Room_Data_Six</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59521"></span>59521</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59522"></span>59522</td>
+<td class="instruction">DEFB 111,214</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59524"></span>59524</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="3">Room 7: <a href="29749.html">Room_Data_Seven</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59525"></span>59525</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59526"></span>59526</td>
+<td class="instruction">DEFB 116,53</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59528"></span>59528</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="3">Room 8: <a href="30499.html">Room_Data_Eight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59529"></span>59529</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59530"></span>59530</td>
+<td class="instruction">DEFB 119,35</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59532"></span>59532</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="3">Room 9: <a href="31468.html">Room_Data_Nine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59533"></span>59533</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59534"></span>59534</td>
+<td class="instruction">DEFB 122,236</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59536"></span>59536</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="3">Room 10: <a href="31477.html">Room_Data_Ten</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59537"></span>59537</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59538"></span>59538</td>
+<td class="instruction">DEFB 122,245</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59540"></span>59540</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="3">Room 11: <a href="32254.html">Room_Data_Eleven</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59541"></span>59541</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59542"></span>59542</td>
+<td class="instruction">DEFB 125,254</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59544"></span>59544</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="3">Room 12: <a href="33319.html">Room_Data_Twelve</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59545"></span>59545</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59546"></span>59546</td>
+<td class="instruction">DEFB 130,39</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59548"></span>59548</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="3">Room 13: <a href="34120.html">Room_Data_Thirteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59549"></span>59549</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59550"></span>59550</td>
+<td class="instruction">DEFB 133,72</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59552"></span>59552</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="3">Room 14: <a href="34385.html">Room_Data_Fourteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59553"></span>59553</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59554"></span>59554</td>
+<td class="instruction">DEFB 134,81</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59556"></span>59556</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="3">Room 15: <a href="34898.html">Room_Data_Fifteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59557"></span>59557</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59558"></span>59558</td>
+<td class="instruction">DEFB 136,82</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59560"></span>59560</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="3">Room 16: <a href="34907.html">Room_Data_Sixteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59561"></span>59561</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59562"></span>59562</td>
+<td class="instruction">DEFB 136,91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59564"></span>59564</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="3">Room 17: <a href="35567.html">Room_Data_Seventeen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59565"></span>59565</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59566"></span>59566</td>
+<td class="instruction">DEFB 138,239</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59499.html">59499</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59500">Map</a></td>
+<td class="next">
+Next: <a href="59568.html">59568</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/airwolf/">Source code</a>.</div>
+<div><a href="../../asm/E86C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>
