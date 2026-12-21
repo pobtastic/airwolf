@@ -89,7 +89,13 @@
 <li><a href="#rescue">Rescue</a></li>
 <li><a href="#glow">Glow</a></li>
 <li><a href="#glow-noise">Glow Noise</a></li>
+<li><a href="#bullet-click">Bullet Click</a></li>
+<li><a href="#beam-grow">Beam Grow</a></li>
+<li><a href="#beams-disappear">Beams Disappear</a></li>
 <li><a href="#target-destroyed">Target Destroyed</a></li>
+<li><a href="#vertical-beam">Vertical Beam</a></li>
+<li><a href="#horizontal-beam">Horizontal Beam</a></li>
+<li><a href="#missile-move">Missile Move</a></li>
 <li><a href="#wall-destroyed">Wall Destroyed</a></li>
 <li><a href="#missile-explode">Missile Explode</a></li>
 </ul>
@@ -169,8 +175,46 @@ Played by <a href="../asm/50598.html">Play_Glow_Sound</a> after each frame of th
 </audio>
 </div>
 </div>
-<div><span id="target-destroyed"></span></div>
+<div><span id="bullet-click"></span></div>
 <div class="box box-1">
+<div class="box-title">Bullet Click</div>
+<div class="paragraph">
+Played at <a href="../asm/50937.html#51107">Fire_Gun_Remove_Bullet</a> when the bullet from the gun hits something, or reaches the
+edge of the room.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/bullet-click.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/bullet-click.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="beam-grow"></span></div>
+<div class="box box-2">
+<div class="box-title">Beam Grow</div>
+<div class="paragraph">
+Played at <a href="../asm/52407.html#52723">Room_Sixteen_Handler_Beam_Tip</a> in room 16, each time the pair of beams grows. The pitch
+depends on which of its four frames the tip is showing; this is the first.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/beam-grow.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/beam-grow.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="beams-disappear"></span></div>
+<div class="box box-1">
+<div class="box-title">Beams Disappear</div>
+<div class="paragraph">
+Played at <a href="../asm/52407.html#53063">Room_Sixteen_Handler_Sound</a> in room 16, before the pair of beams disappears.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/beams-disappear.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/beams-disappear.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="target-destroyed"></span></div>
+<div class="box box-2">
 <div class="box-title">Target Destroyed</div>
 <div class="paragraph">
 Played by <a href="../asm/54687.html">Destroy_Target</a> when a missile hits a target.
@@ -178,6 +222,45 @@ Played by <a href="../asm/54687.html">Destroy_Target</a> when a missile hits a t
 <div class="paragraph">
 <audio controls="" src="../../audio/target-destroyed.wav">
 <p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/target-destroyed.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="vertical-beam"></span></div>
+<div class="box box-1">
+<div class="box-title">Vertical Beam</div>
+<div class="paragraph">
+Played by <a href="../asm/55125.html">Draw_Vertical_Beam</a> while it draws a vertical beam. The pitch depends on the row
+of each character; this is the beam in room 8.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/vertical-beam.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/vertical-beam.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="horizontal-beam"></span></div>
+<div class="box box-2">
+<div class="box-title">Horizontal Beam</div>
+<div class="paragraph">
+Played by <a href="../asm/55425.html">Draw_Horizontal_Beam</a> while it draws a horizontal beam. The pitch depends on the
+column of each character; this is the beam in room 8.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/horizontal-beam.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/horizontal-beam.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="missile-move"></span></div>
+<div class="box box-1">
+<div class="box-title">Missile Move</div>
+<div class="paragraph">
+Played at <a href="../asm/55827.html#56520">56520</a> when a missile moves. The length depends on the position of
+the missile; this is for row 10, column 16.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/missile-move.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/missile-move.wav">link to the audio</a> instead.</p>
 </audio>
 </div>
 </div>
