@@ -1,0 +1,115 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Poke:infinite_lives:Infinite Lives]
+<code>
+  <div>POKE #R$B39D(#N$B39E),#N$00</div>
+</code>
+
+#R$B386 takes one away from #R$E7E7 each time the helicopter crashes. This takes
+away #N$00 instead, so no lives are lost.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$B39D(#N$B39D)</td>
+      <td class="instruction">LD #REGhl,#N($0001,$04,$04)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$B39D(#N$B39D)</td>
+      <td class="instruction">LD #REGhl,#N($0000,$04,$04)</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:infinite_bonus:Infinite Bonus]
+<code>
+  <div>POKE #R$AE78(#N$AE79),#N$00</div>
+</code>
+
+The main loop takes one away from the bonus every third time round, and the game
+ends when it runs out. This takes away #N$00 instead, so the bonus never goes
+down.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$AE78(#N$AE78)</td>
+      <td class="instruction">LD #REGhl,#N($0001,$04,$04)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$AE78(#N$AE78)</td>
+      <td class="instruction">LD #REGhl,#N($0000,$04,$04)</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:immunity:Immunity]
+<code>
+  <div>POKE #R$AE02(#N$AE02),#N$C3</div>
+</code>
+
+The main loop only skips the jump to #R$B386 when #R$E7A5 is clear. This makes
+it always skip the jump, so crashing has no effect.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$AE02(#N$AE02)</td>
+      <td class="instruction">JP NC,#R$AE08(#N$AE08)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$AE02(#N$AE02)</td>
+      <td class="instruction">JP #R$AE08(#N$AE08)</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:floating_chopper:Floating Chopper]
+<code>
+  <div>POKE #R$E3CC(#N$E3CD),#N$00</div>
+</code>
+
+The helicopter sinks by one pixel line at a time when it isn't being flown left
+or right. This takes away #N$00 from *#R$9212 instead, so it stays at the same
+height. It can still be flown up and down with the controls.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$E3CC(#N$E3CC)</td>
+      <td class="instruction">LD #REGhl,#N($0001,$04,$04)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$E3CC(#N$E3CC)</td>
+      <td class="instruction">LD #REGhl,#N($0000,$04,$04)</td>
+    </tr>
+  </tbody>
+</table>

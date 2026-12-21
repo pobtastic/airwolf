@@ -1,0 +1,85 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:explosion:Explosion]
+Played by #R$A730 when the helicopter crashes, between the frames of the
+explosion. The sound is the top bit of each byte of the ROM, sent to the
+speaker.
+
+#AUDIO0(explosion.wav)(#INCLUDE(Explosion))
+
+[Audio:cycle-lights:Cycle Lights]
+Played by #R$A7F8 at the start of each game.
+
+#AUDIO0(cycle-lights.wav)(#INCLUDE(CycleLights))
+
+[Audio:engine:Engine]
+Played by #R$AD5E every time round the main loop while the rotor is in its
+second position.
+
+#AUDIO0(engine.wav)(#INCLUDE(Engine))
+
+[Audio:rescue:Rescue]
+Played by #R$B91E when the helicopter lands at the base with a scientist on
+board.
+
+#AUDIO0(rescue.wav)(#INCLUDE(Rescue))
+
+[Audio:glow:Glow]
+Played by #R$C1E5 in room #N($0A), while the glow builds up.
+
+#AUDIO0(glow.wav)(#INCLUDE(Glow))
+
+[Audio:glow-noise:Glow Noise]
+Played by #R$C5A6 after each frame of the glow.
+
+#AUDIO0(glow-noise.wav)(#INCLUDE(GlowNoise))
+
+[Audio:bullet-click:Bullet Click]
+Played at #R$C7A3 when the bullet from the gun hits something, or reaches the
+edge of the room.
+
+#AUDIO0(bullet-click.wav)(#INCLUDE(BulletClick))
+
+[Audio:beam-grow:Beam Grow]
+Played at #R$CDF3 in room #N($10), each time the pair of beams grows. The pitch
+depends on which of its four frames the tip is showing; this is the first.
+
+#AUDIO0(beam-grow.wav)(#INCLUDE(BeamGrow))
+
+[Audio:beams-disappear:Beams Disappear]
+Played at #R$CF47 in room #N($10), before the pair of beams disappears.
+
+#AUDIO0(beams-disappear.wav)(#INCLUDE(BeamsDisappear))
+
+[Audio:target-destroyed:Target Destroyed]
+Played by #R$D59F when a missile hits a target.
+
+#AUDIO0(target-destroyed.wav)(#INCLUDE(TargetDestroyed))
+
+[Audio:vertical-beam:Vertical Beam]
+Played by #R$D755 while it draws a vertical beam. The pitch depends on the row
+of each character; this is the beam in room #N($08).
+
+#AUDIO0(vertical-beam.wav)(#INCLUDE(VerticalBeam))
+
+[Audio:horizontal-beam:Horizontal Beam]
+Played by #R$D881 while it draws a horizontal beam. The pitch depends on the
+column of each character; this is the beam in room #N($08).
+
+#AUDIO0(horizontal-beam.wav)(#INCLUDE(HorizontalBeam))
+
+[Audio:missile-move:Missile Move]
+Played at #R$DCC8 when a missile moves. The length depends on the position of
+the missile; this is for row #N($0A), column #N$10.
+
+#AUDIO0(missile-move.wav)(#INCLUDE(MissileMove))
+
+[Audio:wall-destroyed:Wall Destroyed]
+Played by #R$DA13 when a missile destroys a piece of wall.
+
+#AUDIO0(wall-destroyed.wav)(#INCLUDE(WallDestroyed))
+
+[Audio:missile-explode:Missile Explode]
+Played by #R$DA13 when a missile hits something else, or leaves the screen.
+
+#AUDIO0(missile-explode.wav)(#INCLUDE(MissileExplode))

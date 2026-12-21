@@ -1,0 +1,98 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; The pictures are drawn by the game's own room decoder at #R$602D, using the
+; #ROOM macro defined in airwolf.ctl.
+
+[Location:room-01:Room #N$01]
+The data is at #R$61A8. The base, where the game starts. Landing here with a
+scientist on board adds the bonus to the score (see #R$B91E).
+
+#UDGTABLE { #ROOM$01(room-01) } UDGTABLE#
+
+[Location:room-02:Room #N$02]
+The data is at #R$64B1. Has a wall which grows upwards, drawn by #R$A942.
+
+#UDGTABLE { #ROOM$02(room-02) } UDGTABLE#
+
+[Location:room-03:Room #N$03]
+The data is at #R$684D. Has a wall which grows across the room, drawn by
+#R$A98A.
+
+#UDGTABLE { #ROOM$03(room-03) } UDGTABLE#
+
+[Location:room-04:Room #N$04]
+The data is at #R$6B6E. 
+
+#UDGTABLE { #ROOM$04(room-04) } UDGTABLE#
+
+[Location:room-05:Room #N$05]
+The data is at #R$6FCD. A solid block of colour; the room data is a single run.
+
+#UDGTABLE { #ROOM$05(room-05) } UDGTABLE#
+
+[Location:room-06:Room #N$06]
+The data is at #R$6FD6. Hitting the target here removes the walls in room #N$07
+(see #R$BB91).
+
+#UDGTABLE { #ROOM$06(room-06) } UDGTABLE#
+
+[Location:room-07:Room #N$07]
+The data is at #R$7435. Has two diagonal beams (#R$CF8C and #R$D17B) and two
+flashing lights (#R$D905).
+
+#UDGTABLE { #ROOM$07(room-07) } UDGTABLE#
+
+[Location:room-08:Room #N$08]
+The data is at #R$7723. Has a flashing beam each way (#R$D6A3 and #R$D7CF).
+
+#UDGTABLE { #ROOM$08(room-08) } UDGTABLE#
+
+[Location:room-09:Room #N$09]
+The data is at #R$7AEC. A solid block of colour; the room data is a single run.
+
+#UDGTABLE { #ROOM$09(room-09) } UDGTABLE#
+
+[Location:room-10:Room #N$0A]
+The data is at #R$7AF5. Has a flashing beam (#R$D7CF) and the glow (#R$C1E5).
+
+#UDGTABLE { #ROOM$0A(room-10) } UDGTABLE#
+
+[Location:room-11:Room #N$0B]
+The data is at #R$7DFE. Has a gun (#R$C6F9) and a flashing beam (#R$D6A3).
+Hitting the target here moves it.
+
+#UDGTABLE { #ROOM$0B(room-11) } UDGTABLE#
+
+[Location:room-12:Room #N$0C]
+The data is at #R$8227. Has a gun (#R$C6F9) and a flashing beam (#R$D7CF). Some
+of its tiles are
+blanked out while the helicopter is in room #N$10 (see #R$B6E7).
+
+#UDGTABLE { #ROOM$0C(room-12) } UDGTABLE#
+
+[Location:room-13:Room #N$0D]
+The data is at #R$8548. The entry in #R$E86C points one byte before the start of
+the room data, so the decoder doesn't draw this room properly.
+
+[Location:room-14:Room #N$0E]
+The data is at #R$8651. Where the scientist waits (see #R$B8C4), with a flashing
+beam (#R$D7CF) and a third sprite (#R$8B03).
+
+#UDGTABLE { #ROOM$0E(room-14) } UDGTABLE#
+
+[Location:room-15:Room #N$0F]
+The data is at #R$8852. A solid block of colour; the room data is a single run.
+
+#UDGTABLE { #ROOM$0F(room-15) } UDGTABLE#
+
+[Location:room-16:Room #N$10]
+The data is at #R$885B. Has two growing beams (#R$CCB7) and two flashing lights
+(#R$D905). Hitting the target here removes the walls in room #N$0B.
+
+#UDGTABLE { #ROOM$10(room-16) } UDGTABLE#
+
+[Location:room-17:Room #N$11]
+The data is at #R$8AEF. Empty; the room data holds no tiles.
+
+#UDGTABLE { #ROOM$11(room-17) } UDGTABLE#
+

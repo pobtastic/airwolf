@@ -1,0 +1,95 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Graphics:helicopter:Helicopter]
+The eighteen frames at #R$F578. Each pair is the same frame with the rotor in
+its two positions; the last picture in each row shows the first pair animated.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre,centre,centre)
+{ #UDGARRAY4,$47,$02,$04($F578-$F59B-$01-$20)(helicopter-01*)
+| #UDGARRAY4,$47,$02,$04($F5B8-$F5DB-$01-$20)(helicopter-02*)
+| #UDGARRAY4,$47,$02,$04($F5F8-$F61B-$01-$20)(helicopter-03*)
+| #UDGARRAY4,$47,$02,$04($F638-$F65B-$01-$20)(helicopter-04*)
+| #UDGARRAY4,$47,$02,$04($F678-$F69B-$01-$20)(helicopter-05*)
+| #UDGARRAY4,$47,$02,$04($F6B8-$F6DB-$01-$20)(helicopter-06*)
+| #FRAMES(helicopter-01,$08;helicopter-02)(helicopter-animated-1) }
+{ #UDGARRAY4,$47,$02,$04($F6F8-$F71B-$01-$20)(helicopter-07*)
+| #UDGARRAY4,$47,$02,$04($F738-$F75B-$01-$20)(helicopter-08*)
+| #UDGARRAY4,$47,$02,$04($F778-$F79B-$01-$20)(helicopter-09*)
+| #UDGARRAY4,$47,$02,$04($F7B8-$F7DB-$01-$20)(helicopter-10*)
+| #UDGARRAY4,$47,$02,$04($F7F8-$F81B-$01-$20)(helicopter-11*)
+| #UDGARRAY4,$47,$02,$04($F838-$F85B-$01-$20)(helicopter-12*)
+| #FRAMES(helicopter-07,$08;helicopter-08)(helicopter-animated-2) }
+{ #UDGARRAY4,$47,$02,$04($F878-$F89B-$01-$20)(helicopter-13*)
+| #UDGARRAY4,$47,$02,$04($F8B8-$F8DB-$01-$20)(helicopter-14*)
+| #UDGARRAY4,$47,$02,$04($F8F8-$F91B-$01-$20)(helicopter-15*)
+| #UDGARRAY4,$47,$02,$04($F938-$F95B-$01-$20)(helicopter-16*)
+| #UDGARRAY4,$47,$02,$04($F978-$F99B-$01-$20)(helicopter-17*)
+| #UDGARRAY4,$47,$02,$04($F9B8-$F9DB-$01-$20)(helicopter-18*)
+| #FRAMES(helicopter-13,$08;helicopter-14)(helicopter-animated-3) }
+UDGTABLE#
+
+[Graphics:explosion:Explosion]
+The four frames at #R$BF20, shown by #R$A730 when the helicopter crashes.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre)
+{ #UDGARRAY4,$47,$02,$04($BF20-$BF43-$01-$20)(explosion-1*)
+| #UDGARRAY4,$47,$02,$04($BF60-$BF83-$01-$20)(explosion-2*)
+| #UDGARRAY4,$47,$02,$04($BFA0-$BFC3-$01-$20)(explosion-3*)
+| #UDGARRAY4,$47,$02,$04($BFE0-$C003-$01-$20)(explosion-4*)
+| #FRAMES(explosion-1,$10;explosion-2;explosion-3;explosion-4)(explosion) }
+UDGTABLE#
+
+[Graphics:missile:Missile]
+The two frames at #R$FE3A, drawn by #R$DA13.
+
+#UDGTABLE(default,centre,centre,centre)
+{ #UDGARRAY1,$45,$04($FE3A)(missile-1*)
+| #UDGARRAY1,$45,$04($FE42)(missile-2*)
+| #FRAMES(missile-1,$08;missile-2)(missile) }
+UDGTABLE#
+
+[Graphics:glow:Glow]
+The five frames of attributes at #R$93A8, played forwards then backwards by
+#R$C1E5 in room #N$0A.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre)
+{ #GLOW$93A8(glow-1)
+| #GLOW$93B6(glow-2)
+| #GLOW$93DE(glow-3)
+| #GLOW$9421(glow-4)
+| #GLOW$947D(glow-5) }
+UDGTABLE#
+
+[Graphics:moving-wall:Moving Wall]
+The tile at #R$A71C, used by #R$A942 and #R$A98A.
+
+#UDGTABLE { #UDGARRAY1,$4D,$04($A71C)(moving-wall-tile) } UDGTABLE#
+
+[Graphics:control-panel:Control Panel]
+Drawn by #R$C0AA from the layout at #R$5B00 and the tiles at #R$AAF8.
+
+#UDGTABLE { #SIM(start=$C0AA,stop=$C1E0,iy=$5C3A,sp=$5DC0)#SCR$02,$00,$10,$20,$06(control-panel) } UDGTABLE#
+
+[Graphics:tile-set-1:Tile Set One]
+The tiles at #R$9538, used for rooms #N($01), #N($02), #N$03 and #N$04.
+
+#UDGTABLE { #UDGARRAY16,$38,$02($9538-$9B28-$08)(tile-set-1) } UDGTABLE#
+
+[Graphics:tile-set-2:Tile Set Two]
+The tiles at #R$9B30, used for rooms #N($05), #N($06), #N$07 and #N$08.
+
+#UDGTABLE { #UDGARRAY16,$38,$02($9B30-$A120-$08)(tile-set-2) } UDGTABLE#
+
+[Graphics:tile-set-3:Tile Set Three]
+The tiles at #R$A128, used for rooms #N$09 to #N$11.
+
+#UDGTABLE { #UDGARRAY16,$38,$02($A128-$A718-$08)(tile-set-3) } UDGTABLE#
+
+[Graphics:message-characters:Message Characters]
+The pieces which #R$E8D7 uses to make up the messages. The first set is at
+#R$FA32, and the second set is at #R$FD32.
+
+#UDGTABLE
+{ #UDGARRAY16,$38,$02($FA32-$FD2A-$08)(message-characters) }
+{ #UDGARRAY11,$38,$02($FD32-$FE32-$08)(title-characters) }
+UDGTABLE#
