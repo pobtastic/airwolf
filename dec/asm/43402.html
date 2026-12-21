@@ -93,7 +93,7 @@ Next: <a href="43469.html">43469</a>
 </td>
 </tr>
 </table>
-<div class="description">43402: Room Three Handler</div>
+<div class="description">43402: Handle Room Three</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -105,7 +105,7 @@ Called every frame while the helicopter is in room 3. Every other time, draws an
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Three_Handler</td>
+<td class="asm-label">Handle_Room_Three</td>
 <td class="address-2"><span id="43402"></span>43402</td>
 <td class="instruction">LD HL,42524</td>
 <td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> 256 bytes before <a href="42780.html">Graphics_Moving_Wall</a>, so a space prints it.</td>
@@ -119,7 +119,7 @@ Called every frame while the helicopter is in room 3. Every other time, draws an
 <td class="asm-label"></td>
 <td class="address-1"><span id="43408"></span>43408</td>
 <td class="instruction">LD A,(65531)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="43402.html#43420">Room_Three_Handler_Draw</a> if the delay at *<a href="65531.html">Room_Three_Delay</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43402.html#43420">Handle_Room_Three_Draw</a> if the delay at *<a href="65531.html">Room_Three_Delay</a> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -129,7 +129,7 @@ Called every frame while the helicopter is in room 3. Every other time, draws an
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43413"></span>43413</td>
-<td class="instruction">JR Z,<a href="43402.html#43420">Room_Three_Handler_Draw</a></td>
+<td class="instruction">JR Z,<a href="43402.html#43420">Handle_Room_Three_Draw</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -159,7 +159,7 @@ Draw the next column.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Three_Handler_Draw</td>
+<td class="asm-label">Handle_Room_Three_Draw</td>
 <td class="address-2"><span id="43420"></span>43420</td>
 <td class="instruction">LD A,1</td>
 <td class="comment-1" rowspan="2">Write 1 to *<a href="65531.html">Room_Three_Delay</a>.</td>
@@ -187,7 +187,7 @@ Draw the next column.
 <td class="instruction">LD (23695),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Three_Handler_Loop</td>
+<td class="asm-label">Handle_Room_Three_Loop</td>
 <td class="address-2"><span id="43432"></span>43432</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
@@ -248,8 +248,8 @@ Draw the next column.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43448"></span>43448</td>
-<td class="instruction">DJNZ <a href="43402.html#43432">Room_Three_Handler_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="43402.html#43432">Room_Three_Handler_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="43402.html#43432">Handle_Room_Three_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="43402.html#43432">Handle_Room_Three_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,12 +266,12 @@ Draw the next column.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43454"></span>43454</td>
 <td class="instruction">CP 32</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43402.html#43465">Room_Three_Handler_Column</a> unless the last column has been drawn.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43402.html#43465">Handle_Room_Three_Column</a> unless the last column has been drawn.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43456"></span>43456</td>
-<td class="instruction">JR NZ,<a href="43402.html#43465">Room_Three_Handler_Column</a></td>
+<td class="instruction">JR NZ,<a href="43402.html#43465">Handle_Room_Three_Column</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -291,7 +291,20 @@ Draw the next column.
 <td class="comment-1" rowspan="1">Start again from column 0.</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Three_Handler_Column</td>
+<td class="routine-comment" colspan="5">
+<span id="43465"></span>
+<div class="comments">
+<div class="paragraph">
+The next column has been chosen, whether it is one further right or back at the start.
+</div>
+<div class="paragraph">
+Keep it for next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Three_Column</td>
 <td class="address-2"><span id="43465"></span>43465</td>
 <td class="instruction">LD (65530),A</td>
 <td class="comment-1" rowspan="1">Write the column to *<a href="65530.html">Room_Three_Column</a>.</td>

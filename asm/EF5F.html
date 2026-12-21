@@ -99,7 +99,7 @@ Next: <a href="EF73.html">EF73</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="8B03.html">Room_Fourteen_Handler</a>, <a href="9251.html">Add_To_Score</a>, <a href="AD5E.html">Main_Loop</a>, <a href="B3D5.html">Game_Over</a>, <a href="B91E.html">Land_At_Base</a>, <a href="C1E5.html">Room_Ten_Handler</a>, <a href="D59F.html">Destroy_Target</a> and <a href="D905.html">Flash_Lights</a>.
+Used by the routines at <a href="8B03.html">Handle_Room_Fourteen</a>, <a href="9251.html">Add_To_Score</a>, <a href="AD5E.html">Main_Loop</a>, <a href="B3D5.html">Game_Over</a>, <a href="B91E.html">Land_At_Base</a>, <a href="C1E5.html">Handle_Room_Ten</a>, <a href="D59F.html">Destroy_Target</a> and <a href="D905.html">Flash_Lights</a>.
 </div>
 <div class="paragraph">
 Multiplies two numbers together.
@@ -139,7 +139,7 @@ Multiplies two numbers together.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef61"></span>EF61</td>
 <td class="instruction">LD C,D</td>
-<td class="comment-1" rowspan="2">Copy the first number into <span class="register">C</span>a.</td>
+<td class="comment-1" rowspan="2">Copy the first number into <span class="register">C</span> and <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -161,7 +161,7 @@ Multiplies two numbers together.
 <td class="asm-label">Multiply_Numbers_Loop</td>
 <td class="address-2"><span id="ef67"></span>EF67</td>
 <td class="instruction">SRL C</td>
-<td class="comment-1" rowspan="2">Shift the lowest bit out of <span class="register">C</span>a.</td>
+<td class="comment-1" rowspan="2">Shift the lowest bit out of <span class="register">C</span> and <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

@@ -218,6 +218,19 @@ Call the three handlers for the current room, set up by <a href="46823.html">Set
 <td class="comment-1" rowspan="1">Call <a href="47300.html">Pick_Up_Scientist</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="44431"></span>
+<div class="comments">
+<div class="paragraph">
+Room 14 is the only one where the scientist can be picked up, so the other rooms skip straight to here.
+</div>
+<div class="paragraph">
+Now check for room 1, where the helicopter can land at the base.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Main_Loop_Test_Base</td>
 <td class="address-2"><span id="44431"></span>44431</td>
 <td class="instruction">LD HL,59401</td>
@@ -546,7 +559,12 @@ See <a href="../reference/pokes.html#immunity">Immunity</a>.
 <span id="44552"></span>
 <div class="comments">
 <div class="paragraph">
-Play the sound of the engine, its pitch set by the speed of the helicopter.
+Play the sound of the engine. Its length is set by the frame of the rotor, so it buzzes on one frame and only clicks on the other.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/engine.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/engine.wav">link to the audio</a> instead.</p>
+</audio>
 </div>
 </div>
 </td>

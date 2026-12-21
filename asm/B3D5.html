@@ -527,6 +527,19 @@ Update the high score at <a href="FFF7.html">High_Score</a> if the score beats i
 <td class="instruction">LD ($ECB4),HL</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b476"></span>
+<div class="comments">
+<div class="paragraph">
+*<a href="EA60.html#ecb4">High_Score_Copy</a> now holds the higher of the score and the old high score.
+</div>
+<div class="paragraph">
+Store it as the high score, then get ready to print it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Game_Over_High_Score</td>
 <td class="address-2"><span id="b476"></span>B476</td>
 <td class="instruction">LD HL,$5C38</td>

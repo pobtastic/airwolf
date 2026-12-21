@@ -93,7 +93,7 @@ Next: <a href="8C8B.html">8C8B</a>
 </td>
 </tr>
 </table>
-<div class="description">8B03: Room Fourteen Handler</div>
+<div class="description">8B03: Handle Room Fourteen</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -105,10 +105,20 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Fourteen_Handler</td>
+<td class="routine-comment" colspan="5">
+<span id="8b03"></span>
+<div class="comments">
+<div class="paragraph">
+These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Fourteen</td>
 <td class="address-2"><span id="8b03"></span>8B03</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+<td class="comment-1" rowspan="2">These instructions do nothing useful here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -222,7 +232,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <td class="asm-label"></td>
 <td class="address-1"><span id="8b27"></span>8B27</td>
 <td class="instruction">LD HL,$E80A</td>
-<td class="comment-1" rowspan="9">Jump to <a href="8B03.html#8b44">Room_Fourteen_Handler_Frame</a> if *<a href="E80A.html">Room_Fourteen_Frame</a> is not equal to 04.</td>
+<td class="comment-1" rowspan="9">Jump to <a href="8B03.html#8b44">Handle_Room_Fourteen_Frame</a> if *<a href="E80A.html">Room_Fourteen_Frame</a> is not equal to 04.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -262,7 +272,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8b37"></span>8B37</td>
-<td class="instruction">JP NC,<a href="8B03.html#8b44">Room_Fourteen_Handler_Frame</a></td>
+<td class="instruction">JP NC,<a href="8B03.html#8b44">Handle_Room_Fourteen_Frame</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -296,7 +306,20 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Fourteen_Handler_Frame</td>
+<td class="routine-comment" colspan="5">
+<span id="8b44"></span>
+<div class="comments">
+<div class="paragraph">
+The frame number is now between 01 and 03, whether or not it had to start again.
+</div>
+<div class="paragraph">
+Point the second sprite at the graphic for the first frame, then change it if this is one of the others.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Fourteen_Frame</td>
 <td class="address-2"><span id="8b44"></span>8B44</td>
 <td class="instruction">LD HL,$9226</td>
 <td class="comment-1" rowspan="6">Write F8 to *<a href="9200.html#9226">9226</a>.</td>
@@ -361,7 +384,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <td class="asm-label"></td>
 <td class="address-1"><span id="8b58"></span>8B58</td>
 <td class="instruction">LD HL,$E80A</td>
-<td class="comment-1" rowspan="9">Jump to <a href="8B03.html#8b99">Room_Fourteen_Handler_Move</a> if *<a href="E80A.html">Room_Fourteen_Frame</a> is less than or equal to 01.</td>
+<td class="comment-1" rowspan="9">Jump to <a href="8B03.html#8b99">Handle_Room_Fourteen_Move</a> if *<a href="E80A.html">Room_Fourteen_Frame</a> is less than or equal to 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -401,7 +424,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8b68"></span>8B68</td>
-<td class="instruction">JP NC,<a href="8B03.html#8b99">Room_Fourteen_Handler_Move</a></td>
+<td class="instruction">JP NC,<a href="8B03.html#8b99">Handle_Room_Fourteen_Move</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -556,7 +579,20 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Fourteen_Handler_Move</td>
+<td class="routine-comment" colspan="5">
+<span id="8b99"></span>
+<div class="comments">
+<div class="paragraph">
+The graphic is ready, whichever frame it is.
+</div>
+<div class="paragraph">
+Move the sprite across and up or down, using the two directions it is bouncing in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Fourteen_Move</td>
 <td class="address-2"><span id="8b99"></span>8B99</td>
 <td class="instruction">LD HL,$E80B</td>
 <td class="comment-1" rowspan="14">Write *<a href="E80B.html">Room_Fourteen_Direction_Horizontal</a> minus 0002 to *<a href="EA60.html#ed34">Parameter_Five</a>.</td>
@@ -863,7 +899,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <td class="asm-label"></td>
 <td class="address-1"><span id="8bf3"></span>8BF3</td>
 <td class="instruction">LD HL,$922A</td>
-<td class="comment-1" rowspan="11">Jump to <a href="8B03.html#8c13">Room_Fourteen_Handler_Test_Right</a> if *<a href="9200.html#922a">922A</a> is greater than or equal to *<a href="E80E.html">Room_Fourteen_Box</a>.</td>
+<td class="comment-1" rowspan="11">Jump to <a href="8B03.html#8c13">Handle_Room_Fourteen_Test_Right</a> if *<a href="9200.html#922a">922A</a> is greater than or equal to *<a href="E80E.html">Room_Fourteen_Box</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -913,7 +949,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8c06"></span>8C06</td>
-<td class="instruction">JP NC,<a href="8B03.html#8c13">Room_Fourteen_Handler_Test_Right</a></td>
+<td class="instruction">JP NC,<a href="8B03.html#8c13">Handle_Room_Fourteen_Test_Right</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -947,10 +983,23 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Fourteen_Handler_Test_Right</td>
+<td class="routine-comment" colspan="5">
+<span id="8c13"></span>
+<div class="comments">
+<div class="paragraph">
+The left edge of the box has been checked.
+</div>
+<div class="paragraph">
+Now check the right edge, and send the sprite back to the left if it has gone past.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Fourteen_Test_Right</td>
 <td class="address-2"><span id="8c13"></span>8C13</td>
 <td class="instruction">LD HL,$922A</td>
-<td class="comment-1" rowspan="19">Jump to <a href="8B03.html#8c3d">Room_Fourteen_Handler_Test_Top</a> if *<a href="9200.html#922a">922A</a> is less than or equal to *<a href="E80E.html">Room_Fourteen_Box</a> plus 32.</td>
+<td class="comment-1" rowspan="19">Jump to <a href="8B03.html#8c3d">Handle_Room_Fourteen_Test_Top</a> if *<a href="9200.html#922a">922A</a> is less than or equal to *<a href="E80E.html">Room_Fourteen_Box</a> plus 32.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1040,7 +1089,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8c30"></span>8C30</td>
-<td class="instruction">JP NC,<a href="8B03.html#8c3d">Room_Fourteen_Handler_Test_Top</a></td>
+<td class="instruction">JP NC,<a href="8B03.html#8c3d">Handle_Room_Fourteen_Test_Top</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1074,10 +1123,23 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Fourteen_Handler_Test_Top</td>
+<td class="routine-comment" colspan="5">
+<span id="8c3d"></span>
+<div class="comments">
+<div class="paragraph">
+The left and right edges have been checked.
+</div>
+<div class="paragraph">
+Now check the top edge, and send the sprite back down if it has gone past.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Fourteen_Test_Top</td>
 <td class="address-2"><span id="8c3d"></span>8C3D</td>
 <td class="instruction">LD HL,$922B</td>
-<td class="comment-1" rowspan="11">Jump to <a href="8B03.html#8c5d">Room_Fourteen_Handler_Test_Bottom</a> if *<a href="9200.html#922b">922B</a> is less than or equal to *<a href="E80E.html#e80f">E80F</a>.</td>
+<td class="comment-1" rowspan="11">Jump to <a href="8B03.html#8c5d">Handle_Room_Fourteen_Test_Bottom</a> if *<a href="9200.html#922b">922B</a> is less than or equal to *<a href="E80E.html#e80f">E80F</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1127,7 +1189,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8c50"></span>8C50</td>
-<td class="instruction">JP NC,<a href="8B03.html#8c5d">Room_Fourteen_Handler_Test_Bottom</a></td>
+<td class="instruction">JP NC,<a href="8B03.html#8c5d">Handle_Room_Fourteen_Test_Bottom</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1161,10 +1223,23 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Fourteen_Handler_Test_Bottom</td>
+<td class="routine-comment" colspan="5">
+<span id="8c5d"></span>
+<div class="comments">
+<div class="paragraph">
+Only the bottom edge is left.
+</div>
+<div class="paragraph">
+Send the sprite back up if it has gone past.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Fourteen_Test_Bottom</td>
 <td class="address-2"><span id="8c5d"></span>8C5D</td>
 <td class="instruction">LD HL,$922B</td>
-<td class="comment-1" rowspan="21">Jump to <a href="8B03.html#8c8a">Room_Fourteen_Handler_Return</a> if *<a href="9200.html#922b">922B</a> is greater than or equal to *<a href="E80E.html#e80f">E80F</a> minus 23.</td>
+<td class="comment-1" rowspan="21">Jump to <a href="8B03.html#8c8a">Handle_Room_Fourteen_Return</a> if *<a href="9200.html#922b">922B</a> is greater than or equal to *<a href="E80E.html#e80f">E80F</a> minus 23.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1264,7 +1339,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8c7d"></span>8C7D</td>
-<td class="instruction">JP NC,<a href="8B03.html#8c8a">Room_Fourteen_Handler_Return</a></td>
+<td class="instruction">JP NC,<a href="8B03.html#8c8a">Handle_Room_Fourteen_Return</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1298,7 +1373,7 @@ Called every frame while the helicopter is in room 0E. Animates the second sprit
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Fourteen_Handler_Return</td>
+<td class="asm-label">Handle_Room_Fourteen_Return</td>
 <td class="address-2"><span id="8c8a"></span>8C8A</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>

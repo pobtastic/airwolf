@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="43285.html">43285</a>
+Prev: <a href="43322.html">43322</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#43330">Map</a></td>
 <td class="next">
@@ -93,19 +93,19 @@ Next: <a href="43402.html">43402</a>
 </td>
 </tr>
 </table>
-<div class="description">43330: Room Two Handler</div>
+<div class="description">43330: Handle Room Two</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Called every frame while the helicopter is in room 2. Every third time, draws another row of <a href="42780.html">Graphics_Moving_Wall</a>, five tiles wide at column 14, one row higher than the last, from row 9 up to row 4. Then, after a long pause, it starts again from row 9.
+Called every frame while the helicopter is in room 2. Every third time, draws another row of <a href="42780.html">Graphics_Moving_Wall</a>, five tiles wide at column 14, one row higher than the last, from row 10 up to row 4. Then, after a long pause, it starts again from row 10.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Two_Handler</td>
+<td class="asm-label">Handle_Room_Two</td>
 <td class="address-2"><span id="43330"></span>43330</td>
 <td class="instruction">LD HL,42524</td>
 <td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> 256 bytes before <a href="42780.html">Graphics_Moving_Wall</a>, so a space prints it.</td>
@@ -119,7 +119,7 @@ Called every frame while the helicopter is in room 2. Every third time, draws an
 <td class="asm-label"></td>
 <td class="address-1"><span id="43336"></span>43336</td>
 <td class="instruction">LD A,(65533)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="43330.html#43348">Room_Two_Handler_Draw</a> if the delay at *<a href="65533.html">Room_Two_Delay</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43330.html#43348">Handle_Room_Two_Draw</a> if the delay at *<a href="65533.html">Room_Two_Delay</a> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -129,7 +129,7 @@ Called every frame while the helicopter is in room 2. Every third time, draws an
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43341"></span>43341</td>
-<td class="instruction">JR Z,<a href="43330.html#43348">Room_Two_Handler_Draw</a></td>
+<td class="instruction">JR Z,<a href="43330.html#43348">Handle_Room_Two_Draw</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -159,7 +159,7 @@ Draw the next row.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Two_Handler_Draw</td>
+<td class="asm-label">Handle_Room_Two_Draw</td>
 <td class="address-2"><span id="43348"></span>43348</td>
 <td class="instruction">LD A,2</td>
 <td class="comment-1" rowspan="2">Write 2 to *<a href="65533.html">Room_Two_Delay</a>.</td>
@@ -218,7 +218,7 @@ Draw the next row.
 <td class="instruction">LD (23695),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Two_Handler_Loop</td>
+<td class="asm-label">Handle_Room_Two_Loop</td>
 <td class="address-2"><span id="43370"></span>43370</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
@@ -243,8 +243,8 @@ Draw the next row.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43375"></span>43375</td>
-<td class="instruction">DJNZ <a href="43330.html#43370">Room_Two_Handler_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="43330.html#43370">Room_Two_Handler_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="43330.html#43370">Handle_Room_Two_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="43330.html#43370">Handle_Room_Two_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -261,12 +261,12 @@ Draw the next row.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43381"></span>43381</td>
 <td class="instruction">CP 3</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43330.html#43392">Room_Two_Handler_Row</a> unless the top row has been drawn.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43330.html#43392">Handle_Room_Two_Row</a> unless the top row has been drawn.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43383"></span>43383</td>
-<td class="instruction">JR NZ,<a href="43330.html#43392">Room_Two_Handler_Row</a></td>
+<td class="instruction">JR NZ,<a href="43330.html#43392">Handle_Room_Two_Row</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -286,7 +286,20 @@ Draw the next row.
 <td class="comment-1" rowspan="1">Start again from row 10.</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Two_Handler_Row</td>
+<td class="routine-comment" colspan="5">
+<span id="43392"></span>
+<div class="comments">
+<div class="paragraph">
+The next row has been chosen, whether it is one higher or back at the start.
+</div>
+<div class="paragraph">
+Keep it for next time, and put the font back to normal.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Two_Row</td>
 <td class="address-2"><span id="43392"></span>43392</td>
 <td class="instruction">LD (65532),A</td>
 <td class="comment-1" rowspan="1">Write the row to *<a href="65532.html">Room_Two_Row</a>.</td>
@@ -312,7 +325,7 @@ Draw the next row.
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="43285.html">43285</a>
+Prev: <a href="43322.html">43322</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#43330">Map</a></td>
 <td class="next">

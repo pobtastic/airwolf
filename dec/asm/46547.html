@@ -593,6 +593,19 @@ Put the helicopter at the opposite edge of the screen, and set the direction to 
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="46697"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter didn't leave to the left.
+</div>
+<div class="paragraph">
+Check whether it left to the right. If so, it comes in at the left edge of the next room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Change_Room_Right</td>
 <td class="address-2"><span id="46697"></span>46697</td>
 <td class="instruction">LD HL,(60460)</td>
@@ -696,6 +709,19 @@ Put the helicopter at the opposite edge of the screen, and set the direction to 
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="46736"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter didn't leave to the right.
+</div>
+<div class="paragraph">
+Check whether it left at the bottom. If so, it comes in at the top of the next room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Change_Room_Down</td>
 <td class="address-2"><span id="46736"></span>46736</td>
 <td class="instruction">LD HL,(60460)</td>
@@ -792,6 +818,19 @@ Put the helicopter at the opposite edge of the screen, and set the direction to 
 <td class="asm-label"></td>
 <td class="address-1"><span id="46771"></span>46771</td>
 <td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46772"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter didn't leave at the bottom.
+</div>
+<div class="paragraph">
+Check whether it left at the top. If so, it comes in at the bottom of the next room.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Change_Room_Up</td>
@@ -895,6 +934,19 @@ Put the helicopter at the opposite edge of the screen, and set the direction to 
 <td class="asm-label"></td>
 <td class="address-1"><span id="46810"></span>46810</td>
 <td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46811"></span>
+<div class="comments">
+<div class="paragraph">
+All four directions have been checked, so the start position and the scroll direction are set.
+</div>
+<div class="paragraph">
+Scroll the new room on to the screen, then carry on playing in it.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Change_Room_Scroll</td>

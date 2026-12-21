@@ -93,7 +93,7 @@ Next: <a href="91AF.html">91AF</a>
 </td>
 </tr>
 </table>
-<div class="description">9191: Previous Pixel Line</div>
+<div class="description">9191: Find Previous Pixel Line</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -126,7 +126,7 @@ Moves a screen buffer address up one pixel line.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Previous_Pixel_Line</td>
+<td class="asm-label">Find_Previous_Pixel_Line</td>
 <td class="address-2"><span id="9191"></span>9191</td>
 <td class="instruction">LD A,H</td>
 <td class="comment-1" rowspan="1">Fetch the high byte of the screen address.</td>
@@ -140,8 +140,8 @@ Moves a screen buffer address up one pixel line.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9194"></span>9194</td>
-<td class="instruction">JR Z,<a href="9191.html#9198">Previous_Pixel_Line_Row</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9191.html#9198">Previous_Pixel_Line_Row</a> if this is the top pixel line of the character.</td>
+<td class="instruction">JR Z,<a href="9191.html#9198">Find_Previous_Pixel_Line_Row</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9191.html#9198">Find_Previous_Pixel_Line_Row</a> if this is the top pixel line of the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -166,7 +166,7 @@ This is the top pixel line of a character, so go to the bottom line of the chara
 </td>
 </tr>
 <tr>
-<td class="asm-label">Previous_Pixel_Line_Row</td>
+<td class="asm-label">Find_Previous_Pixel_Line_Row</td>
 <td class="address-2"><span id="9198"></span>9198</td>
 <td class="instruction">LD A,H</td>
 <td class="comment-1" rowspan="1">Fetch the high byte again.</td>
@@ -198,8 +198,8 @@ This is the top pixel line of a character, so go to the bottom line of the chara
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="919f"></span>919F</td>
-<td class="instruction">JR Z,<a href="9191.html#91a6">Previous_Pixel_Line_Third</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9191.html#91a6">Previous_Pixel_Line_Third</a> if this is the top row in the third of the screen.</td>
+<td class="instruction">JR Z,<a href="9191.html#91a6">Find_Previous_Pixel_Line_Third</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9191.html#91a6">Find_Previous_Pixel_Line_Third</a> if this is the top row in the third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -234,7 +234,7 @@ This is the top row in this third of the screen, so go to the bottom row of the 
 </td>
 </tr>
 <tr>
-<td class="asm-label">Previous_Pixel_Line_Third</td>
+<td class="asm-label">Find_Previous_Pixel_Line_Third</td>
 <td class="address-2"><span id="91a6"></span>91A6</td>
 <td class="instruction">LD A,L</td>
 <td class="comment-1" rowspan="1">Fetch the low byte again.</td>

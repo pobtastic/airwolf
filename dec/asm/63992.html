@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Airwolf: Unused RAM at 63992</title>
+<title>Airwolf: Data at 63992</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Airwolf: Unused RAM at 63992. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Airwolf: Unused RAM at 63992" />
-<meta property="og:description" content="Airwolf: Unused RAM at 63992. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Airwolf: Data at 63992. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Data at 63992" />
+<meta property="og:description" content="Airwolf: Data at 63992. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/63992.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Airwolf: Unused RAM at 63992",
-"name": "Airwolf: Unused RAM at 63992",
-"description": "Airwolf: Unused RAM at 63992. Complete ZX Spectrum RAM disassembly.",
+"headline": "Airwolf: Data at 63992",
+"name": "Airwolf: Data at 63992",
+"description": "Airwolf: Data at 63992. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Unused RAM at 63992"
+"name": "Data at 63992"
 ,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/63992.html"
 }
 ]
@@ -75,11 +75,11 @@
 <!-- Google Analytics, loaded only after cookie consent -->
 <script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-u">
+<body class="Asm-b">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Unused</td>
+<td class="page-header">Data</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -89,57 +89,173 @@ Prev: <a href="62840.html">62840</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#63992">Map</a></td>
 <td class="next">
-Next: <a href="64050.html">64050</a>
+Next: <a href="64040.html">64040</a>
 </td>
 </tr>
 </table>
-<div class="description">63992: Unused</div>
+<div class="description">63992: Graphics: Flying Saucer</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Three frames, each two bytes wide and 8 pixel lines high, for the second sprite, which <a href="35587.html">Handle_Room_Fourteen</a> bounces around room 14.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="63992"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Flying_Saucer</td>
 <td class="address-1"><span id="63992"></span>63992</td>
-<td class="instruction">DEFB 3,192,31,248,96,6,182,219</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 3,192</td>
+<td class="comment-1" rowspan="8"><img alt="flying-saucer-1" src="../../images/udgs/flying-saucer-1.png" /></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63994"></span>63994</td>
+<td class="instruction">DEFB 31,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63996"></span>63996</td>
+<td class="instruction">DEFB 96,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63998"></span>63998</td>
+<td class="instruction">DEFB 182,219</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="64000"></span>64000</td>
-<td class="instruction">DEFB 182,219,96,6,31,248,3,192</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 182,219</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64002"></span>64002</td>
+<td class="instruction">DEFB 96,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64004"></span>64004</td>
+<td class="instruction">DEFB 31,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64006"></span>64006</td>
+<td class="instruction">DEFB 3,192</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64008"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="64008"></span>64008</td>
-<td class="instruction">DEFB 3,192,31,248,96,6,237,183</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 3,192</td>
+<td class="comment-1" rowspan="8"><img alt="flying-saucer-2" src="../../images/udgs/flying-saucer-2.png" /></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64010"></span>64010</td>
+<td class="instruction">DEFB 31,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64012"></span>64012</td>
+<td class="instruction">DEFB 96,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64014"></span>64014</td>
+<td class="instruction">DEFB 237,183</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="64016"></span>64016</td>
-<td class="instruction">DEFB 237,183,96,6,31,248,3,192</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 237,183</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64018"></span>64018</td>
+<td class="instruction">DEFB 96,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64020"></span>64020</td>
+<td class="instruction">DEFB 31,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64022"></span>64022</td>
+<td class="instruction">DEFB 3,192</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64024"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 3.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="64024"></span>64024</td>
-<td class="instruction">DEFB 3,192,31,248,96,6,219,109</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 3,192</td>
+<td class="comment-1" rowspan="8"><img alt="flying-saucer-3" src="../../images/udgs/flying-saucer-3.png" /></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64026"></span>64026</td>
+<td class="instruction">DEFB 31,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64028"></span>64028</td>
+<td class="instruction">DEFB 96,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64030"></span>64030</td>
+<td class="instruction">DEFB 219,109</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="64032"></span>64032</td>
-<td class="instruction">DEFB 219,109,96,6,31,248,3,192</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 219,109</td>
 </tr>
 <tr>
-<td class="address-1"><span id="64040"></span>64040</td>
-<td class="instruction">DEFB 249,33,128,242,205,60,238,205</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64034"></span>64034</td>
+<td class="instruction">DEFB 96,6</td>
 </tr>
 <tr>
-<td class="address-1"><span id="64048"></span>64048</td>
-<td class="instruction">DEFB 49,238</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64036"></span>64036</td>
+<td class="instruction">DEFB 31,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64038"></span>64038</td>
+<td class="instruction">DEFB 3,192</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -149,7 +265,7 @@ Prev: <a href="62840.html">62840</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#63992">Map</a></td>
 <td class="next">
-Next: <a href="64050.html">64050</a>
+Next: <a href="64040.html">64040</a>
 </td>
 </tr>
 </table>

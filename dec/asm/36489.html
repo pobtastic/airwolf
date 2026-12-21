@@ -273,12 +273,12 @@ Draw the helicopter for the first time.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36551"></span>36551</td>
 <td class="instruction">LD HL,(37333)</td>
-<td class="comment-1" rowspan="2">Call <a href="37295.html">Screen_Order</a> to find the screen order of the new position at *<a href="37316.html#37333">Sprite_Work_New_Position</a>.</td>
+<td class="comment-1" rowspan="2">Call <a href="37295.html">Calculate_Screen_Order</a> to find the screen order of the new position at *<a href="37316.html#37333">Sprite_Work_New_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36554"></span>36554</td>
-<td class="instruction">CALL <a href="37295.html">Screen_Order</a></td>
+<td class="instruction">CALL <a href="37295.html">Calculate_Screen_Order</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -351,12 +351,12 @@ Move the helicopter. Both frames are drawn in the same direction through the scr
 <td class="asm-label">Update_Helicopter_Move</td>
 <td class="address-2"><span id="36587"></span>36587</td>
 <td class="instruction">LD HL,(37333)</td>
-<td class="comment-1" rowspan="2">Call <a href="37295.html">Screen_Order</a> to find the screen order of the new position at *<a href="37316.html#37333">Sprite_Work_New_Position</a>.</td>
+<td class="comment-1" rowspan="2">Call <a href="37295.html">Calculate_Screen_Order</a> to find the screen order of the new position at *<a href="37316.html#37333">Sprite_Work_New_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36590"></span>36590</td>
-<td class="instruction">CALL <a href="37295.html">Screen_Order</a></td>
+<td class="instruction">CALL <a href="37295.html">Calculate_Screen_Order</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -928,8 +928,8 @@ Move the helicopter. Both frames are drawn in the same direction through the scr
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36812"></span>36812</td>
-<td class="instruction">CALL <a href="37265.html">Previous_Pixel_Line</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37265.html">Previous_Pixel_Line</a> to move up a pixel line.</td>
+<td class="instruction">CALL <a href="37265.html">Find_Previous_Pixel_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37265.html">Find_Previous_Pixel_Line</a> to move up a pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -961,8 +961,8 @@ Move the helicopter. Both frames are drawn in the same direction through the scr
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36828"></span>36828</td>
-<td class="instruction">CALL <a href="37265.html">Previous_Pixel_Line</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37265.html">Previous_Pixel_Line</a> to move up a pixel line.</td>
+<td class="instruction">CALL <a href="37265.html">Find_Previous_Pixel_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37265.html">Find_Previous_Pixel_Line</a> to move up a pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1423,8 +1423,8 @@ The helicopter has moved down, so work from the top down.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37019"></span>37019</td>
-<td class="instruction">CALL <a href="36455.html">Next_Pixel_Line</a></td>
-<td class="comment-1" rowspan="1">Call <a href="36455.html">Next_Pixel_Line</a> to move down a pixel line.</td>
+<td class="instruction">CALL <a href="36455.html">Find_Next_Pixel_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36455.html">Find_Next_Pixel_Line</a> to move down a pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1461,8 +1461,8 @@ The helicopter has moved down, so work from the top down.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37037"></span>37037</td>
-<td class="instruction">CALL <a href="36455.html">Next_Pixel_Line</a></td>
-<td class="comment-1" rowspan="1">Call <a href="36455.html">Next_Pixel_Line</a> to move down a pixel line.</td>
+<td class="instruction">CALL <a href="36455.html">Find_Next_Pixel_Line</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36455.html">Find_Next_Pixel_Line</a> to move down a pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

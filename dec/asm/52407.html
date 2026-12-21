@@ -93,7 +93,7 @@ Next: <a href="53128.html">53128</a>
 </td>
 </tr>
 </table>
-<div class="description">52407: Room Sixteen Handler</div>
+<div class="description">52407: Handle Room Sixteen</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -105,10 +105,20 @@ Called every time round the main loop while the helicopter is in room 16. Grows 
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler</td>
+<td class="routine-comment" colspan="5">
+<span id="52407"></span>
+<div class="comments">
+<div class="paragraph">
+These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Sixteen</td>
 <td class="address-2"><span id="52407"></span>52407</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+<td class="comment-1" rowspan="2">These instructions do nothing useful here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -141,7 +151,7 @@ Called every time round the main loop while the helicopter is in room 16. Grows 
 <td class="asm-label"></td>
 <td class="address-1"><span id="52420"></span>52420</td>
 <td class="instruction">LD HL,59334</td>
-<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52442">Room_Sixteen_Handler_Wait</a> if *<a href="59332.html#59334">59334</a> is non-zero.</td>
+<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52442">Handle_Room_Sixteen_Wait</a> if *<a href="59332.html#59334">59334</a> is non-zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -181,13 +191,13 @@ Called every time round the main loop while the helicopter is in room 16. Grows 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52436"></span>52436</td>
-<td class="instruction">JP NC,<a href="52407.html#52442">Room_Sixteen_Handler_Wait</a></td>
+<td class="instruction">JP NC,<a href="52407.html#52442">Handle_Room_Sixteen_Wait</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52439"></span>52439</td>
-<td class="instruction">JP <a href="52407.html#52510">Room_Sixteen_Handler_Test_End</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52510">Room_Sixteen_Handler_Test_End</a>.</td>
+<td class="instruction">JP <a href="52407.html#52510">Handle_Room_Sixteen_Test_End</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52510">Handle_Room_Sixteen_Test_End</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -200,7 +210,7 @@ The beams are waiting to start again, so count down the delay. When it runs out,
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Wait</td>
+<td class="asm-label">Handle_Room_Sixteen_Wait</td>
 <td class="address-2"><span id="52442"></span>52442</td>
 <td class="instruction">LD HL,59334</td>
 <td class="comment-1" rowspan="18">Decrease *<a href="59332.html#59334">59334</a> by one.</td>
@@ -294,7 +304,7 @@ The beams are waiting to start again, so count down the delay. When it runs out,
 <td class="asm-label"></td>
 <td class="address-1"><span id="52468"></span>52468</td>
 <td class="instruction">LD HL,59334</td>
-<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52507">Room_Sixteen_Handler_Wait_Done</a> if *<a href="59332.html#59334">59334</a> is non-zero.</td>
+<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52507">Handle_Room_Sixteen_Wait_Done</a> if *<a href="59332.html#59334">59334</a> is non-zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -334,7 +344,7 @@ The beams are waiting to start again, so count down the delay. When it runs out,
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52484"></span>52484</td>
-<td class="instruction">JP NC,<a href="52407.html#52507">Room_Sixteen_Handler_Wait_Done</a></td>
+<td class="instruction">JP NC,<a href="52407.html#52507">Handle_Room_Sixteen_Wait_Done</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -399,10 +409,10 @@ The beams are waiting to start again, so count down the delay. When it runs out,
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Wait_Done</td>
+<td class="asm-label">Handle_Room_Sixteen_Wait_Done</td>
 <td class="address-2"><span id="52507"></span>52507</td>
-<td class="instruction">JP <a href="52407.html#52939">Room_Sixteen_Handler_Return</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52939">Room_Sixteen_Handler_Return</a>.</td>
+<td class="instruction">JP <a href="52407.html#52939">Handle_Room_Sixteen_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52939">Handle_Room_Sixteen_Return</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -415,10 +425,10 @@ The beams are growing, so check whether they have reached the last column.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Test_End</td>
+<td class="asm-label">Handle_Room_Sixteen_Test_End</td>
 <td class="address-2"><span id="52510"></span>52510</td>
 <td class="instruction">LD HL,59332</td>
-<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52532">Room_Sixteen_Handler_Grow</a> if *<a href="59332.html">Room_Sixteen_Beams</a> is not equal to 17.</td>
+<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52532">Handle_Room_Sixteen_Grow</a> if *<a href="59332.html">Room_Sixteen_Beams</a> is not equal to 17.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -458,13 +468,13 @@ The beams are growing, so check whether they have reached the last column.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52526"></span>52526</td>
-<td class="instruction">JP NC,<a href="52407.html#52532">Room_Sixteen_Handler_Grow</a></td>
+<td class="instruction">JP NC,<a href="52407.html#52532">Handle_Room_Sixteen_Grow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52529"></span>52529</td>
-<td class="instruction">JP <a href="52407.html#52940">Room_Sixteen_Handler_Clear_Beams</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52940">Room_Sixteen_Handler_Clear_Beams</a>.</td>
+<td class="instruction">JP <a href="52407.html#52940">Handle_Room_Sixteen_Clear_Beams</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52940">Handle_Room_Sixteen_Clear_Beams</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -477,7 +487,7 @@ There is further to go, so draw both of the beams as far as they have reached.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Grow</td>
+<td class="asm-label">Handle_Room_Sixteen_Grow</td>
 <td class="address-2"><span id="52532"></span>52532</td>
 <td class="instruction">LD HL,23606</td>
 <td class="comment-1" rowspan="6">Write 40 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
@@ -553,7 +563,7 @@ There is further to go, so draw both of the beams as far as they have reached.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52558"></span>52558</td>
 <td class="instruction">LD HL,59332</td>
-<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52580">Room_Sixteen_Handler_Beam_Loop</a> if *<a href="59332.html">Room_Sixteen_Beams</a> is not equal to 7.</td>
+<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52580">Handle_Room_Sixteen_Beam_Loop</a> if *<a href="59332.html">Room_Sixteen_Beams</a> is not equal to 7.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -593,13 +603,13 @@ There is further to go, so draw both of the beams as far as they have reached.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52574"></span>52574</td>
-<td class="instruction">JP NC,<a href="52407.html#52580">Room_Sixteen_Handler_Beam_Loop</a></td>
+<td class="instruction">JP NC,<a href="52407.html#52580">Handle_Room_Sixteen_Beam_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52577"></span>52577</td>
-<td class="instruction">JP <a href="52407.html#52723">Room_Sixteen_Handler_Beam_Tip</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52723">Room_Sixteen_Handler_Beam_Tip</a>.</td>
+<td class="instruction">JP <a href="52407.html#52723">Handle_Room_Sixteen_Beam_Tip</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52723">Handle_Room_Sixteen_Beam_Tip</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -612,7 +622,7 @@ Draw the body of both beams, one column at a time.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Beam_Loop</td>
+<td class="asm-label">Handle_Room_Sixteen_Beam_Loop</td>
 <td class="address-2"><span id="52580"></span>52580</td>
 <td class="instruction">LD HL,6</td>
 <td class="comment-1" rowspan="70">Print at row 6, column *<a href="60000.html#60468">Parameter_Two</a>, PAPER BLACK, INK (3 plus *<a href="59332.html#59333">59333</a>), character 111 plus *<a href="59332.html#59333">59333</a>, at row 11, column *<a href="60000.html#60468">Parameter_Two</a> plus 2, character 111 plus *<a href="59332.html#59333">59333</a>.</td>
@@ -1007,7 +1017,7 @@ Draw the body of both beams, one column at a time.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52701"></span>52701</td>
 <td class="instruction">LD HL,(60468)</td>
-<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52723">Room_Sixteen_Handler_Beam_Tip</a> if *<a href="60000.html#60468">Parameter_Two</a> is greater than or equal to *<a href="59332.html">Room_Sixteen_Beams</a>.</td>
+<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52723">Handle_Room_Sixteen_Beam_Tip</a> if *<a href="60000.html#60468">Parameter_Two</a> is greater than or equal to *<a href="59332.html">Room_Sixteen_Beams</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1047,13 +1057,13 @@ Draw the body of both beams, one column at a time.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52717"></span>52717</td>
-<td class="instruction">JP NC,<a href="52407.html#52723">Room_Sixteen_Handler_Beam_Tip</a></td>
+<td class="instruction">JP NC,<a href="52407.html#52723">Handle_Room_Sixteen_Beam_Tip</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52720"></span>52720</td>
-<td class="instruction">JP <a href="52407.html#52580">Room_Sixteen_Handler_Beam_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52580">Room_Sixteen_Handler_Beam_Loop</a>.</td>
+<td class="instruction">JP <a href="52407.html#52580">Handle_Room_Sixteen_Beam_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52580">Handle_Room_Sixteen_Beam_Loop</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -1062,11 +1072,16 @@ Draw the body of both beams, one column at a time.
 <div class="paragraph">
 Draw the tips of both beams, which have four frames for each column.
 </div>
+<div class="paragraph">
+<audio controls="" src="../../audio/beam-grow.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/beam-grow.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Beam_Tip</td>
+<td class="asm-label">Handle_Room_Sixteen_Beam_Tip</td>
 <td class="address-2"><span id="52723"></span>52723</td>
 <td class="instruction">LD HL,1</td>
 <td class="comment-1" rowspan="7">Sound the speaker for 1 cycles with a pitch delay of *<a href="59332.html#59333">59333</a>.</td>
@@ -1537,7 +1552,7 @@ Draw the tips of both beams, which have four frames for each column.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52867"></span>52867</td>
 <td class="instruction">LD HL,59333</td>
-<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52919">Room_Sixteen_Handler_Reset_Font</a> if *<a href="59332.html#59333">59333</a> is not equal to 5.</td>
+<td class="comment-1" rowspan="9">Jump to <a href="52407.html#52919">Handle_Room_Sixteen_Reset_Font</a> if *<a href="59332.html#59333">59333</a> is not equal to 5.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1577,7 +1592,7 @@ Draw the tips of both beams, which have four frames for each column.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52883"></span>52883</td>
-<td class="instruction">JP NC,<a href="52407.html#52919">Room_Sixteen_Handler_Reset_Font</a></td>
+<td class="instruction">JP NC,<a href="52407.html#52919">Handle_Room_Sixteen_Reset_Font</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1692,7 +1707,20 @@ Draw the tips of both beams, which have four frames for each column.
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Reset_Font</td>
+<td class="routine-comment" colspan="5">
+<span id="52919"></span>
+<div class="comments">
+<div class="paragraph">
+The tips are drawn, and the next frame for them has been chosen.
+</div>
+<div class="paragraph">
+Put the font back to normal.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Room_Sixteen_Reset_Font</td>
 <td class="address-2"><span id="52919"></span>52919</td>
 <td class="instruction">LD HL,23606</td>
 <td class="comment-1" rowspan="6">Write 0 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
@@ -1754,7 +1782,7 @@ Draw the tips of both beams, which have four frames for each column.
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Return</td>
+<td class="asm-label">Handle_Room_Sixteen_Return</td>
 <td class="address-2"><span id="52939"></span>52939</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -1770,10 +1798,10 @@ The beams have reached the last column, so rub them out and start the delay.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Clear_Beams</td>
+<td class="asm-label">Handle_Room_Sixteen_Clear_Beams</td>
 <td class="address-2"><span id="52940"></span>52940</td>
-<td class="instruction">CALL <a href="52407.html#53063">Room_Sixteen_Handler_Sound</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52407.html#53063">Room_Sixteen_Handler_Sound</a>.</td>
+<td class="instruction">CALL <a href="52407.html#53063">Handle_Room_Sixteen_Sound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52407.html#53063">Handle_Room_Sixteen_Sound</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2086,8 +2114,8 @@ The beams have reached the last column, so rub them out and start the delay.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53060"></span>53060</td>
-<td class="instruction">JP <a href="52407.html#52939">Room_Sixteen_Handler_Return</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52939">Room_Sixteen_Handler_Return</a>.</td>
+<td class="instruction">JP <a href="52407.html#52939">Handle_Room_Sixteen_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52407.html#52939">Handle_Room_Sixteen_Return</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -2096,11 +2124,16 @@ The beams have reached the last column, so rub them out and start the delay.
 <div class="paragraph">
 Play a series of tones, each one higher than the last, before the beams disappear.
 </div>
+<div class="paragraph">
+<audio controls="" src="../../audio/beams-disappear.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/beams-disappear.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Sound</td>
+<td class="asm-label">Handle_Room_Sixteen_Sound</td>
 <td class="address-2"><span id="53063"></span>53063</td>
 <td class="instruction">LD HL,30</td>
 <td class="comment-1" rowspan="2">Write 0030 to *<a href="60000.html#60460">Parameter_One</a>.</td>
@@ -2111,7 +2144,7 @@ Play a series of tones, each one higher than the last, before the beams disappea
 <td class="instruction">LD (60460),HL</td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Sound_Loop</td>
+<td class="asm-label">Handle_Room_Sixteen_Sound_Loop</td>
 <td class="address-2"><span id="53069"></span>53069</td>
 <td class="instruction">LD HL,(60460)</td>
 <td class="comment-1" rowspan="5">Sound the speaker for *<a href="60000.html#60460">Parameter_One</a> cycles with a pitch delay of *<a href="60000.html#60460">Parameter_One</a>.</td>
@@ -2217,7 +2250,7 @@ Play a series of tones, each one higher than the last, before the beams disappea
 <td class="asm-label"></td>
 <td class="address-1"><span id="53108"></span>53108</td>
 <td class="instruction">LD HL,(60460)</td>
-<td class="comment-1" rowspan="7">Jump to <a href="52407.html#53127">Room_Sixteen_Handler_Sound_Return</a> if *<a href="60000.html#60460">Parameter_One</a> is less than or equal to 0000.</td>
+<td class="comment-1" rowspan="7">Jump to <a href="52407.html#53127">Handle_Room_Sixteen_Sound_Return</a> if *<a href="60000.html#60460">Parameter_One</a> is less than or equal to 0000.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2247,13 +2280,13 @@ Play a series of tones, each one higher than the last, before the beams disappea
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53121"></span>53121</td>
-<td class="instruction">JP NC,<a href="52407.html#53127">Room_Sixteen_Handler_Sound_Return</a></td>
+<td class="instruction">JP NC,<a href="52407.html#53127">Handle_Room_Sixteen_Sound_Return</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53124"></span>53124</td>
-<td class="instruction">JP <a href="52407.html#53069">Room_Sixteen_Handler_Sound_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="52407.html#53069">Room_Sixteen_Handler_Sound_Loop</a>.</td>
+<td class="instruction">JP <a href="52407.html#53069">Handle_Room_Sixteen_Sound_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52407.html#53069">Handle_Room_Sixteen_Sound_Loop</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -2266,7 +2299,7 @@ The last tone has been played.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Room_Sixteen_Handler_Sound_Return</td>
+<td class="asm-label">Handle_Room_Sixteen_Sound_Return</td>
 <td class="address-2"><span id="53127"></span>53127</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>

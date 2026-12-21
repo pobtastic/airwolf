@@ -468,7 +468,7 @@ The corner of the old position that removing starts from.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/91FE.html">Helicopter New Order</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The screen order of the new position (see <a href="../asm/91AF.html">Screen_Order</a>).
+The screen order of the new position (see <a href="../asm/91AF.html">Calculate_Screen_Order</a>).
 </div>
 </div>
 </td>
@@ -492,7 +492,7 @@ Three entries of 19 bytes, laid out as the work area at <a href="../asm/91C4.htm
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/94F2.html">Glow Frame Table</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The frames shown by <a href="../asm/C1E5.html">Room_Ten_Handler</a>, in order. The first byte of this table is also the last attribute of <a href="../asm/93A8.html">frame 05</a>, which ends one byte short.
+The frames shown by <a href="../asm/C1E5.html">Handle_Room_Ten</a>, in order. The first byte of this table is also the last attribute of <a href="../asm/93A8.html">frame 05</a>, which ends one byte short.
 </div>
 </div>
 </td>
@@ -600,7 +600,7 @@ Used by <a href="../asm/CF8C.html">Sweep_Rising_Beam</a>: the column of the beam
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7C4.html">Room Sixteen Beams</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by <a href="../asm/CCB7.html">Room_Sixteen_Handler</a>: the column the beams have reached, the frame, a delay, and the value the delay starts again from.
+Used by <a href="../asm/CCB7.html">Handle_Room_Sixteen</a>: the column the beams have reached, the frame, a delay, and the value the delay starts again from.
 </div>
 </div>
 </td>
@@ -648,7 +648,7 @@ Used by <a href="../asm/C6F9.html">Fire_Gun</a>.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7D7.html">Room Ten</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by <a href="../asm/C1E5.html">Room_Ten_Handler</a> to animate the tiles and time the glow.
+Used by <a href="../asm/C1E5.html">Handle_Room_Ten</a> to animate the tiles and time the glow.
 </div>
 </div>
 </td>
@@ -756,7 +756,7 @@ Set by <a href="../asm/E6DC.html">Read_Joystick_And_Keys</a>: 02 when fire is pr
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E7FC.html">Rotor Frame</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Toggled by <a href="../asm/DFA9.html">Move_Helicopter</a> to animate the rotor; also sets the pitch of the engine sound.
+Toggled by <a href="../asm/DFA9.html">Move_Helicopter</a> to animate the rotor; also sets the length of the engine sound.
 </div>
 </div>
 </td>
@@ -852,7 +852,7 @@ The number of the room the helicopter is in.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E80A.html">Room Fourteen Frame</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The frame of the second sprite, used by <a href="../asm/8B03.html">Room_Fourteen_Handler</a>.
+The frame of the second sprite, used by <a href="../asm/8B03.html">Handle_Room_Fourteen</a>.
 </div>
 </div>
 </td>
@@ -864,7 +864,7 @@ The frame of the second sprite, used by <a href="../asm/8B03.html">Room_Fourteen
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E80B.html">Room Fourteen Direction</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The direction the second sprite moves across and up, plus two, used by <a href="../asm/8B03.html">Room_Fourteen_Handler</a>.
+The direction the second sprite moves across and up, plus two, used by <a href="../asm/8B03.html">Handle_Room_Fourteen</a>.
 </div>
 </div>
 </td>
@@ -876,7 +876,7 @@ The direction the second sprite moves across and up, plus two, used by <a href="
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E80E.html">Room Fourteen Box</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The left and top edges of the area the second sprite moves around, used by <a href="../asm/8B03.html">Room_Fourteen_Handler</a>.
+The left and top edges of the area the second sprite moves around, used by <a href="../asm/8B03.html">Handle_Room_Fourteen</a>.
 </div>
 </div>
 </td>
@@ -1044,7 +1044,7 @@ The number of the scientist being rescued, from 01 to 05. The delay at the end o
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFA.html">Room Three Column</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The column <a href="../asm/A98A.html">Room_Three_Handler</a> draws next.
+The column <a href="../asm/A98A.html">Handle_Room_Three</a> draws next.
 </div>
 </div>
 </td>
@@ -1056,7 +1056,7 @@ The column <a href="../asm/A98A.html">Room_Three_Handler</a> draws next.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFB.html">Room Three Delay</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The delay before <a href="../asm/A98A.html">Room_Three_Handler</a> draws again.
+The delay before <a href="../asm/A98A.html">Handle_Room_Three</a> draws again.
 </div>
 </div>
 </td>
@@ -1068,7 +1068,7 @@ The delay before <a href="../asm/A98A.html">Room_Three_Handler</a> draws again.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFC.html">Room Two Row</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The row <a href="../asm/A942.html">Room_Two_Handler</a> draws next.
+The row <a href="../asm/A942.html">Handle_Room_Two</a> draws next.
 </div>
 </div>
 </td>
@@ -1080,7 +1080,7 @@ The row <a href="../asm/A942.html">Room_Two_Handler</a> draws next.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FFFD.html">Room Two Delay</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The delay before <a href="../asm/A942.html">Room_Two_Handler</a> draws again.
+The delay before <a href="../asm/A942.html">Handle_Room_Two</a> draws again.
 </div>
 </div>
 </td>

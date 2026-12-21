@@ -129,6 +129,16 @@ Cycles the INK of the six character squares at 22839 (attribute buffer) through 
 <td class="comment-1" rowspan="1">Set a row counter in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="43005"></span>
+<div class="comments">
+<div class="paragraph">
+This loop changes one row of lights at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Cycle_Lights_Row</td>
 <td class="address-2"><span id="43005"></span>43005</td>
 <td class="instruction">PUSH BC</td>
@@ -139,6 +149,16 @@ Cycles the INK of the six character squares at 22839 (attribute buffer) through 
 <td class="address-1"><span id="43006"></span>43006</td>
 <td class="instruction">LD B,3</td>
 <td class="comment-1" rowspan="1">Set a column counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43008"></span>
+<div class="comments">
+<div class="paragraph">
+This loop changes one light at a time, moving along the row.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Cycle_Lights_Column</td>
@@ -427,6 +447,19 @@ Play the tone, using the pitch as both the delay and the number of cycles.
 <td class="instruction">LD B,A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="43080"></span>
+<div class="comments">
+<div class="paragraph">
+Wait with the speaker on.
+</div>
+<div class="paragraph">
+The length of the wait sets the pitch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Cycle_Lights_Tone_On</td>
 <td class="address-2"><span id="43080"></span>43080</td>
 <td class="instruction">DEC HL</td>
@@ -480,6 +513,16 @@ Play the tone, using the pitch as both the delay and the number of cycles.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43092"></span>43092</td>
 <td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43093"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the same time again with the speaker off, to finish the cycle.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Cycle_Lights_Tone_Off</td>

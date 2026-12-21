@@ -226,6 +226,19 @@ Build the collision masks for the pixel offset held at *<a href="37316.html#3731
 <td class="comment-1" rowspan="1">Decrease the pixel offset by one and loop back to <a href="36273.html#36316">Make_Masks_Loop</a> until it is zero.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="36321"></span>
+<div class="comments">
+<div class="paragraph">
+A pixel offset of 0 needs no shifting, so it joins here.
+</div>
+<div class="paragraph">
+Store the mask, along with its opposite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Make_Masks_Store</td>
 <td class="address-2"><span id="36321"></span>36321</td>
 <td class="instruction">LD (37354),A</td>
@@ -336,6 +349,19 @@ Draw one byte of each frame.
 <td class="address-1"><span id="36355"></span>36355</td>
 <td class="instruction">LD (37316),HL</td>
 <td class="comment-1" rowspan="1">Move *<a href="37316.html">Sprite_Work</a> on.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36358"></span>
+<div class="comments">
+<div class="paragraph">
+There is no old frame to remove when only the new one is being drawn, so that case joins here.
+</div>
+<div class="paragraph">
+Draw a byte of the new frame.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Draw_Sprite_Pair_New</td>
@@ -538,12 +564,12 @@ A row of both frames is finished, so move down to the next one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36435"></span>36435</td>
 <td class="instruction">LD HL,(37316)</td>
-<td class="comment-1" rowspan="3">Call <a href="36455.html">Next_Pixel_Line</a> to move *<a href="37316.html">Sprite_Work</a> down a pixel line.</td>
+<td class="comment-1" rowspan="3">Call <a href="36455.html">Find_Next_Pixel_Line</a> to move *<a href="37316.html">Sprite_Work</a> down a pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36438"></span>36438</td>
-<td class="instruction">CALL <a href="36455.html">Next_Pixel_Line</a></td>
+<td class="instruction">CALL <a href="36455.html">Find_Next_Pixel_Line</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -554,12 +580,12 @@ A row of both frames is finished, so move down to the next one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36444"></span>36444</td>
 <td class="instruction">LD HL,(37351)</td>
-<td class="comment-1" rowspan="3">Call <a href="36455.html">Next_Pixel_Line</a> to move *<a href="37351.html">Sprite_New_Screen_Address</a> down a pixel line.</td>
+<td class="comment-1" rowspan="3">Call <a href="36455.html">Find_Next_Pixel_Line</a> to move *<a href="37351.html">Sprite_New_Screen_Address</a> down a pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36447"></span>36447</td>
-<td class="instruction">CALL <a href="36455.html">Next_Pixel_Line</a></td>
+<td class="instruction">CALL <a href="36455.html">Find_Next_Pixel_Line</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

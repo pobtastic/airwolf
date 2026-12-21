@@ -111,6 +111,9 @@ Moves the two missiles held at <a href="59413.html">Missiles</a>, and fires a ne
 <div class="paragraph">
 Each missile has four bytes: its column and row (255 in the column if it isn't in flight), and the distance it moves across and down each time, plus two.
 </div>
+<div class="paragraph">
+This is the last byte of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips.
+</div>
 </div>
 </td>
 </tr>
@@ -118,7 +121,7 @@ Each missile has four bytes: its column and row (255 in the column if it isn't i
 <td class="asm-label">Move_Missiles</td>
 <td class="address-2"><span id="55827"></span>55827</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">This is the last byte of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips; it does nothing useful here.</td>
+<td class="comment-1" rowspan="1">This instruction does nothing useful here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1310,7 +1313,7 @@ Check what is in the new position.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56242"></span>56242</td>
-<td class="instruction">CALL <a href="62352.html">Attribute_At_Position</a></td>
+<td class="instruction">CALL <a href="62352.html">Find_Attribute_At_Position</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1596,7 +1599,7 @@ The colour is the same as empty space, so check that there really is a space her
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56345"></span>56345</td>
-<td class="instruction">CALL <a href="62402.html">Character_At_Position</a></td>
+<td class="instruction">CALL <a href="62402.html">Find_Character_At_Position</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2119,6 +2122,18 @@ Both missiles have been dealt with. Make a sound if either of them moved.
 <td class="instruction">JP NC,<a href="55827.html#56539">Move_Missiles_Store_Frame</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="56520"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/missile-move.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/missile-move.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56520"></span>56520</td>
 <td class="instruction">LD HL,(60836)</td>
@@ -2175,6 +2190,19 @@ Both missiles have been dealt with. Make a sound if either of them moved.
 <td class="instruction">CALL 949</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="56539"></span>
+<div class="comments">
+<div class="paragraph">
+If neither missile moved there is no sound, so that case joins here.
+</div>
+<div class="paragraph">
+Keep the frame which was drawn, so the same one can be used to remove the missiles next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Move_Missiles_Store_Frame</td>
 <td class="address-2"><span id="56539"></span>56539</td>
 <td class="instruction">LD HL,59421</td>
@@ -2226,7 +2254,7 @@ Both missiles have been dealt with. Make a sound if either of them moved.
 <span id="56553"></span>
 <div class="comments">
 <div class="paragraph">
-The missile has hit a wall that can be destroyed, so remove it with a falling tone.
+The missile has hit a wall that can be destroyed, so remove it with a rising tone.
 </div>
 </div>
 </td>
@@ -2365,6 +2393,18 @@ The missile has hit a wall that can be destroyed, so remove it with a falling to
 <td class="instruction">RES 1,(IY+1)</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="56599"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/wall-destroyed.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/wall-destroyed.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56599"></span>56599</td>
 <td class="instruction">LD HL,150</td>
@@ -2374,6 +2414,16 @@ The missile has hit a wall that can be destroyed, so remove it with a falling to
 <td class="asm-label"></td>
 <td class="address-1"><span id="56602"></span>56602</td>
 <td class="instruction">LD (60468),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56605"></span>
+<div class="comments">
+<div class="paragraph">
+This loop plays one short click at a time, with each one higher than the last.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Move_Missiles_Destroy_Tone</td>
@@ -2500,6 +2550,11 @@ The missile has hit a wall that can be destroyed, so remove it with a falling to
 <div class="comments">
 <div class="paragraph">
 The missile has hit something, or gone off the screen, so remove it.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/missile-explode.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/missile-explode.wav">link to the audio</a> instead.</p>
+</audio>
 </div>
 </div>
 </td>
@@ -2674,6 +2729,19 @@ Fire a new missile, if there is one free, from in front of the helicopter.
 <td class="asm-label"></td>
 <td class="address-1"><span id="56712"></span>56712</td>
 <td class="instruction">LD (60724),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56715"></span>
+<div class="comments">
+<div class="paragraph">
+The first missile is used if it is free, and otherwise the second.
+</div>
+<div class="paragraph">
+The helicopter can't fire while it is turning, so check for that next.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Move_Missiles_Fire_Test</td>
@@ -3621,6 +3689,19 @@ The helicopter isn't facing the screen, so the missile goes left or right.
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="57028"></span>
+<div class="comments">
+<div class="paragraph">
+The missile is set to go left or right, to match the way the helicopter is facing.
+</div>
+<div class="paragraph">
+If the helicopter is hovering, and isn't climbing or diving, make the missile go up as well.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Move_Missiles_Fire_Up</td>
 <td class="address-2"><span id="57028"></span>57028</td>
 <td class="instruction">LD HL,59390</td>
@@ -3825,6 +3906,19 @@ The helicopter isn't facing the screen, so the missile goes left or right.
 <td class="instruction">LD (60844),HL</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="57101"></span>
+<div class="comments">
+<div class="paragraph">
+The missile isn't going up, or that has already been set.
+</div>
+<div class="paragraph">
+If the helicopter is flying left or right, make the missile go down as well.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Move_Missiles_Fire_Down</td>
 <td class="address-2"><span id="57101"></span>57101</td>
 <td class="instruction">LD HL,59385</td>
@@ -3973,6 +4067,19 @@ The helicopter isn't facing the screen, so the missile goes left or right.
 <td class="instruction">LD (60844),HL</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="57152"></span>
+<div class="comments">
+<div class="paragraph">
+The direction and the start position of the missile are set, whichever way the helicopter is facing.
+</div>
+<div class="paragraph">
+Only launch it if there is empty space in front of the helicopter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Move_Missiles_Fire_Launch</td>
 <td class="address-2"><span id="57152"></span>57152</td>
 <td class="instruction">LD HL,(60844)</td>
@@ -3996,7 +4103,7 @@ The helicopter isn't facing the screen, so the missile goes left or right.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57160"></span>57160</td>
-<td class="instruction">CALL <a href="62352.html">Attribute_At_Position</a></td>
+<td class="instruction">CALL <a href="62352.html">Find_Attribute_At_Position</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

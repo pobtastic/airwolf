@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Airwolf: Unused RAM at F9F8</title>
+<title>Airwolf: Data at F9F8</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Airwolf: Unused RAM at F9F8. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Airwolf: Unused RAM at F9F8" />
-<meta property="og:description" content="Airwolf: Unused RAM at F9F8. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Airwolf: Data at F9F8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Airwolf: Data at F9F8" />
+<meta property="og:description" content="Airwolf: Data at F9F8. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/airwolf/asm/F9F8.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Airwolf: Unused RAM at F9F8",
-"name": "Airwolf: Unused RAM at F9F8",
-"description": "Airwolf: Unused RAM at F9F8. Complete ZX Spectrum RAM disassembly.",
+"headline": "Airwolf: Data at F9F8",
+"name": "Airwolf: Data at F9F8",
+"description": "Airwolf: Data at F9F8. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Unused RAM at F9F8"
+"name": "Data at F9F8"
 ,"item": "https://skoolkit.arcadegeek.co.uk/airwolf/asm/F9F8.html"
 }
 ]
@@ -75,11 +75,11 @@
 <!-- Google Analytics, loaded only after cookie consent -->
 <script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-u">
+<body class="Asm-b">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Unused</td>
+<td class="page-header">Data</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -89,57 +89,173 @@ Prev: <a href="F578.html">F578</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#f9f8">Map</a></td>
 <td class="next">
-Next: <a href="FA32.html">FA32</a>
+Next: <a href="FA28.html">FA28</a>
 </td>
 </tr>
 </table>
-<div class="description">F9F8: Unused</div>
+<div class="description">F9F8: Graphics: Flying Saucer</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Three frames, each two bytes wide and 08 pixel lines high, for the second sprite, which <a href="8B03.html">Handle_Room_Fourteen</a> bounces around room 0E.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="f9f8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Flying_Saucer</td>
 <td class="address-1"><span id="f9f8"></span>F9F8</td>
-<td class="instruction">DEFB $03,$C0,$1F,$F8,$60,$06,$B6,$DB</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $03,$C0</td>
+<td class="comment-1" rowspan="8"><img alt="flying-saucer-1" src="../images/udgs/flying-saucer-1.png" /></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9fa"></span>F9FA</td>
+<td class="instruction">DEFB $1F,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9fc"></span>F9FC</td>
+<td class="instruction">DEFB $60,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f9fe"></span>F9FE</td>
+<td class="instruction">DEFB $B6,$DB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="fa00"></span>FA00</td>
-<td class="instruction">DEFB $B6,$DB,$60,$06,$1F,$F8,$03,$C0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $B6,$DB</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa02"></span>FA02</td>
+<td class="instruction">DEFB $60,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa04"></span>FA04</td>
+<td class="instruction">DEFB $1F,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa06"></span>FA06</td>
+<td class="instruction">DEFB $03,$C0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fa08"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="fa08"></span>FA08</td>
-<td class="instruction">DEFB $03,$C0,$1F,$F8,$60,$06,$ED,$B7</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $03,$C0</td>
+<td class="comment-1" rowspan="8"><img alt="flying-saucer-2" src="../images/udgs/flying-saucer-2.png" /></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa0a"></span>FA0A</td>
+<td class="instruction">DEFB $1F,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa0c"></span>FA0C</td>
+<td class="instruction">DEFB $60,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa0e"></span>FA0E</td>
+<td class="instruction">DEFB $ED,$B7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="fa10"></span>FA10</td>
-<td class="instruction">DEFB $ED,$B7,$60,$06,$1F,$F8,$03,$C0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $ED,$B7</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa12"></span>FA12</td>
+<td class="instruction">DEFB $60,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa14"></span>FA14</td>
+<td class="instruction">DEFB $1F,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa16"></span>FA16</td>
+<td class="instruction">DEFB $03,$C0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fa18"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="fa18"></span>FA18</td>
-<td class="instruction">DEFB $03,$C0,$1F,$F8,$60,$06,$DB,$6D</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $03,$C0</td>
+<td class="comment-1" rowspan="8"><img alt="flying-saucer-3" src="../images/udgs/flying-saucer-3.png" /></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa1a"></span>FA1A</td>
+<td class="instruction">DEFB $1F,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa1c"></span>FA1C</td>
+<td class="instruction">DEFB $60,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa1e"></span>FA1E</td>
+<td class="instruction">DEFB $DB,$6D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="fa20"></span>FA20</td>
-<td class="instruction">DEFB $DB,$6D,$60,$06,$1F,$F8,$03,$C0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $DB,$6D</td>
 </tr>
 <tr>
-<td class="address-1"><span id="fa28"></span>FA28</td>
-<td class="instruction">DEFB $F9,$21,$80,$F2,$CD,$3C,$EE,$CD</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa22"></span>FA22</td>
+<td class="instruction">DEFB $60,$06</td>
 </tr>
 <tr>
-<td class="address-1"><span id="fa30"></span>FA30</td>
-<td class="instruction">DEFB $31,$EE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa24"></span>FA24</td>
+<td class="instruction">DEFB $1F,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fa26"></span>FA26</td>
+<td class="instruction">DEFB $03,$C0</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -149,7 +265,7 @@ Prev: <a href="F578.html">F578</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#f9f8">Map</a></td>
 <td class="next">
-Next: <a href="FA32.html">FA32</a>
+Next: <a href="FA28.html">FA28</a>
 </td>
 </tr>
 </table>

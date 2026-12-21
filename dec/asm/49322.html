@@ -105,10 +105,20 @@ Prints the tiles at <a href="23296.html">Control_Panel_Layout</a> to the bottom 
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="49322"></span>
+<div class="comments">
+<div class="paragraph">
+These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Draw_Control_Panel</td>
 <td class="address-2"><span id="49322"></span>49322</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+<td class="comment-1" rowspan="2">These instructions do nothing useful here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -270,6 +280,19 @@ Prints the tiles at <a href="23296.html">Control_Panel_Layout</a> to the bottom 
 <td class="asm-label"></td>
 <td class="address-1"><span id="49379"></span>49379</td>
 <td class="instruction">RES 1,(IY+1)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49383"></span>
+<div class="comments">
+<div class="paragraph">
+This loop prints one tile at a time.
+</div>
+<div class="paragraph">
+The tiles are printed with the same INK and PAPER, so they can't be seen until they're coloured.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Draw_Control_Panel_Tiles</td>
@@ -583,6 +606,19 @@ Colour the control panel.
 <td class="asm-label"></td>
 <td class="address-1"><span id="49488"></span>49488</td>
 <td class="instruction">LD (60716),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49491"></span>
+<div class="comments">
+<div class="paragraph">
+This loop handles one run of attributes at a time.
+</div>
+<div class="paragraph">
+Each run is a colour, followed by the number of squares to give it.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Draw_Control_Panel_Run</td>

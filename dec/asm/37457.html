@@ -111,6 +111,9 @@ Adds *<a href="60000.html#60460">Parameter_One</a> to the score (or, when *<a hr
 <div class="paragraph">
 The score is kept in <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23680.html">PR_CC</a>, and the bonus in <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23608.html">RASP</a> and <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23609.html">PIP</a>, as the game makes no other use of them.
 </div>
+<div class="paragraph">
+These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips.
+</div>
 </div>
 </td>
 </tr>
@@ -118,7 +121,7 @@ The score is kept in <a rel="noopener nofollow" href="https://skoolkit.ca/disass
 <td class="asm-label">Add_To_Score</td>
 <td class="address-2"><span id="37457"></span>37457</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+<td class="comment-1" rowspan="2">These instructions do nothing useful here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -236,6 +239,19 @@ The column is less than 10, so this is the score.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37501"></span>37501</td>
 <td class="instruction">LD (60668),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37504"></span>
+<div class="comments">
+<div class="paragraph">
+The score and the bonus both continue here, with *<a href="60000.html#60668">Attribute_Run_Length</a> holding the address of the one to change.
+</div>
+<div class="paragraph">
+Add the points to it and store the new total, then get ready to print it.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Add_To_Score_Add</td>
@@ -693,6 +709,16 @@ The column is less than 10, so this is the score.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37648"></span>37648</td>
 <td class="instruction">LD (60476),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37651"></span>
+<div class="comments">
+<div class="paragraph">
+This loop prints one digit at a time, starting with the thousands.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Add_To_Score_Digit</td>

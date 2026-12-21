@@ -105,10 +105,20 @@ Called every time round the main loop while the helicopter is in room 0B or 0C. 
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c6f9"></span>
+<div class="comments">
+<div class="paragraph">
+These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Fire_Gun</td>
 <td class="address-2"><span id="c6f9"></span>C6F9</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+<td class="comment-1" rowspan="2">These instructions do nothing useful here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -552,7 +562,7 @@ The bullet is in flight, so check what is in front of it.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c78a"></span>C78A</td>
-<td class="instruction">CALL <a href="F390.html">Attribute_At_Position</a></td>
+<td class="instruction">CALL <a href="F390.html">Find_Attribute_At_Position</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -607,6 +617,11 @@ The bullet is in flight, so check what is in front of it.
 <div class="comments">
 <div class="paragraph">
 The bullet has hit something or reached the edge, so remove it with a click.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/bullet-click.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/bullet-click.wav">link to the audio</a> instead.</p>
+</audio>
 </div>
 </div>
 </td>
@@ -889,6 +904,19 @@ The bullet has hit something or reached the edge, so remove it with a click.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c7f8"></span>C7F8</td>
 <td class="instruction">RES 1,(IY+$01)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c7fc"></span>
+<div class="comments">
+<div class="paragraph">
+The gun also comes here after turning, so it has to wait before it can fire.
+</div>
+<div class="paragraph">
+Start the delay, and make sure that there is no bullet.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Fire_Gun_Reset</td>
@@ -1323,6 +1351,19 @@ Rub out the bullet from its old position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c880"></span>C880</td>
 <td class="instruction">RES 1,(IY+$01)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c884"></span>
+<div class="comments">
+<div class="paragraph">
+A new bullet has nothing to rub out, so it joins here.
+</div>
+<div class="paragraph">
+Draw the bullet, then work out where it goes next.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Fire_Gun_Draw_Bullet</td>

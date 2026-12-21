@@ -93,7 +93,7 @@ Next: <a href="8E89.html">8E89</a>
 </td>
 </tr>
 </table>
-<div class="description">8E67: Next Pixel Line</div>
+<div class="description">8E67: Find Next Pixel Line</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -126,7 +126,7 @@ Moves a screen buffer address down one pixel line.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Next_Pixel_Line</td>
+<td class="asm-label">Find_Next_Pixel_Line</td>
 <td class="address-2"><span id="8e67"></span>8E67</td>
 <td class="instruction">LD A,H</td>
 <td class="comment-1" rowspan="1">Fetch the high byte of the screen address.</td>
@@ -141,12 +141,12 @@ Moves a screen buffer address down one pixel line.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8e6a"></span>8E6A</td>
 <td class="instruction">CP $07</td>
-<td class="comment-1" rowspan="2">Jump to <a href="8E67.html#8e70">Next_Pixel_Line_Row</a> if this is the last pixel line of the character.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8E67.html#8e70">Find_Next_Pixel_Line_Row</a> if this is the last pixel line of the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8e6c"></span>8E6C</td>
-<td class="instruction">JR Z,<a href="8E67.html#8e70">Next_Pixel_Line_Row</a></td>
+<td class="instruction">JR Z,<a href="8E67.html#8e70">Find_Next_Pixel_Line_Row</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -171,7 +171,7 @@ This is the last pixel line of a character, so go to the top line of the charact
 </td>
 </tr>
 <tr>
-<td class="asm-label">Next_Pixel_Line_Row</td>
+<td class="asm-label">Find_Next_Pixel_Line_Row</td>
 <td class="address-2"><span id="8e70"></span>8E70</td>
 <td class="instruction">LD A,H</td>
 <td class="comment-1" rowspan="1">Fetch the high byte again.</td>
@@ -204,12 +204,12 @@ This is the last pixel line of a character, so go to the top line of the charact
 <td class="asm-label"></td>
 <td class="address-1"><span id="8e77"></span>8E77</td>
 <td class="instruction">CP $E0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="8E67.html#8e80">Next_Pixel_Line_Third</a> if this is the last row in the third of the screen.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8E67.html#8e80">Find_Next_Pixel_Line_Third</a> if this is the last row in the third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8e79"></span>8E79</td>
-<td class="instruction">JR Z,<a href="8E67.html#8e80">Next_Pixel_Line_Third</a></td>
+<td class="instruction">JR Z,<a href="8E67.html#8e80">Find_Next_Pixel_Line_Third</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -244,7 +244,7 @@ This is the last row in this third of the screen, so go to the top row of the ne
 </td>
 </tr>
 <tr>
-<td class="asm-label">Next_Pixel_Line_Third</td>
+<td class="asm-label">Find_Next_Pixel_Line_Third</td>
 <td class="address-2"><span id="8e80"></span>8E80</td>
 <td class="instruction">LD A,L</td>
 <td class="comment-1" rowspan="1">Fetch the low byte again.</td>

@@ -177,6 +177,19 @@ Sets the INK of the character squares under a sprite to the colour at *<a href="
 <td class="comment-1" rowspan="1">Colour an extra row.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37197"></span>
+<div class="comments">
+<div class="paragraph">
+The number of rows to colour is now known.
+</div>
+<div class="paragraph">
+This loop colours one row at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Colour_Sprite_Row</td>
 <td class="address-2"><span id="37197"></span>37197</td>
 <td class="instruction">PUSH BC</td>
@@ -216,6 +229,19 @@ Sets the INK of the character squares under a sprite to the colour at *<a href="
 <td class="address-1"><span id="37207"></span>37207</td>
 <td class="instruction">INC B</td>
 <td class="comment-1" rowspan="1">Colour an extra column.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37208"></span>
+<div class="comments">
+<div class="paragraph">
+The number of columns to colour is now known.
+</div>
+<div class="paragraph">
+This loop colours one character square at a time, moving along the row.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Colour_Sprite_Column</td>
@@ -325,6 +351,19 @@ Sets the INK of the character squares under a sprite to the colour at *<a href="
 <td class="address-1"><span id="37237"></span>37237</td>
 <td class="instruction">INC BC</td>
 <td class="comment-1" rowspan="1">Add the extra column.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37238"></span>
+<div class="comments">
+<div class="paragraph">
+The width of the row is now in <span class="register">BC</span>, including the extra column if there was one.
+</div>
+<div class="paragraph">
+Take it away, ready to start the next row.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Colour_Sprite_Next_Row</td>

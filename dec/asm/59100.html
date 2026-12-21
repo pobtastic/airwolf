@@ -225,6 +225,19 @@ There is no joystick, so make it look as if nothing is being pressed.
 <td class="comment-1" rowspan="1">Write 0 to <span class="register">D</span>, as there's no joystick.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="59125"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">D</span> holds the joystick reading, or 0 if there isn't one.
+</div>
+<div class="paragraph">
+Check for left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Read_Joystick_And_Keys_Read</td>
 <td class="address-2"><span id="59125"></span>59125</td>
 <td class="instruction">LD BC,65278</td>
@@ -311,6 +324,19 @@ Left is being pressed on the keyboard or the joystick.
 <td class="instruction">LD (59385),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="59146"></span>
+<div class="comments">
+<div class="paragraph">
+Left has been dealt with.
+</div>
+<div class="paragraph">
+Check for right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Read_Joystick_And_Keys_Test_Right</td>
 <td class="address-2"><span id="59146"></span>59146</td>
 <td class="instruction">BIT 2,C</td>
@@ -360,6 +386,19 @@ Right is being pressed on the keyboard or the joystick.
 <td class="instruction">LD (59385),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="59161"></span>
+<div class="comments">
+<div class="paragraph">
+Left and right have been dealt with.
+</div>
+<div class="paragraph">
+Check for fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Read_Joystick_And_Keys_Test_Fire</td>
 <td class="address-2"><span id="59161"></span>59161</td>
 <td class="instruction">BIT 3,C</td>
@@ -407,6 +446,19 @@ Fire is being pressed on the keyboard or the joystick.
 <td class="asm-label"></td>
 <td class="address-1"><span id="59173"></span>59173</td>
 <td class="instruction">LD (59387),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59176"></span>
+<div class="comments">
+<div class="paragraph">
+Fire has been dealt with.
+</div>
+<div class="paragraph">
+Check for up, starting from neither up nor down being pressed.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Read_Joystick_And_Keys_Test_Up</td>
@@ -506,6 +558,19 @@ Up is being pressed on the keyboard or the joystick.
 <td class="instruction">LD (59386),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="59203"></span>
+<div class="comments">
+<div class="paragraph">
+Up has been dealt with.
+</div>
+<div class="paragraph">
+Check for down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Read_Joystick_And_Keys_Test_Down</td>
 <td class="address-2"><span id="59203"></span>59203</td>
 <td class="instruction">LD BC,65022</td>
@@ -590,6 +655,19 @@ Down is being pressed on the keyboard or the joystick.
 <td class="asm-label"></td>
 <td class="address-1"><span id="59222"></span>59222</td>
 <td class="instruction">LD (59386),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59225"></span>
+<div class="comments">
+<div class="paragraph">
+All of the controls have been read.
+</div>
+<div class="paragraph">
+Remember the last direction pressed, as <a href="58588.html">Turn_Helicopter</a> uses it to finish a turn.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Read_Joystick_And_Keys_Store</td>

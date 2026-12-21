@@ -122,10 +122,20 @@ Prints a message, using two sets: codes up to 5F are characters 20 to 7F of <a h
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e8d7"></span>
+<div class="comments">
+<div class="paragraph">
+These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Print_Message</td>
 <td class="address-2"><span id="e8d7"></span>E8D7</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+<td class="comment-1" rowspan="2">These instructions do nothing useful here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -164,6 +174,19 @@ Prints a message, using two sets: codes up to 5F are characters 20 to 7F of <a h
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8e7"></span>E8E7</td>
 <td class="instruction">LD ($EC3C),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e8ea"></span>
+<div class="comments">
+<div class="paragraph">
+The code comes back here for each new line of the message.
+</div>
+<div class="paragraph">
+Set the print position and the colour for this line.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Print_Message_Line</td>
@@ -744,6 +767,19 @@ This is a character to print, so work out which of the two sets it is in.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e9b1"></span>E9B1</td>
 <td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e9b2"></span>
+<div class="comments">
+<div class="paragraph">
+Codes from either set are now in the same range.
+</div>
+<div class="paragraph">
+Print the character, then move on to the next code in the message.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Print_Message_Print</td>

@@ -136,6 +136,9 @@ Reads the controls, then moves the helicopter and picks the frame to show for th
 </tr>
 </table>
 </div>
+<div class="paragraph">
+These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips.
+</div>
 </div>
 </td>
 </tr>
@@ -143,7 +146,7 @@ Reads the controls, then moves the helicopter and picks the frame to show for th
 <td class="asm-label">Move_Helicopter</td>
 <td class="address-2"><span id="57257"></span>57257</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3435.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+<td class="comment-1" rowspan="2">These instructions do nothing useful here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -413,6 +416,19 @@ Read the controls, and animate the rotor.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57353"></span>57353</td>
 <td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57354"></span>
+<div class="comments">
+<div class="paragraph">
+The rotor frame is now 0 or 1, whether or not it had to start again.
+</div>
+<div class="paragraph">
+Check for up and down.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Move_Helicopter_Vertical</td>
@@ -1326,6 +1342,19 @@ Fly left, choosing the frame which matches the rotor.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57663"></span>57663</td>
 <td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57664"></span>
+<div class="comments">
+<div class="paragraph">
+The frame has been chosen to match the rotor.
+</div>
+<div class="paragraph">
+Move left, building up speed until it reaches 4.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Move_Helicopter_Left_Speed</td>
@@ -2345,6 +2374,19 @@ Fly right, choosing the frame which matches the rotor.
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="57992"></span>
+<div class="comments">
+<div class="paragraph">
+The frame has been chosen to match the rotor.
+</div>
+<div class="paragraph">
+Move right, building up speed until it reaches 4.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Move_Helicopter_Right_Speed</td>
 <td class="address-2"><span id="57992"></span>57992</td>
 <td class="instruction">LD HL,37393</td>
@@ -2721,6 +2763,19 @@ No left or right, so slow down and let the helicopter sink.
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="58112"></span>
+<div class="comments">
+<div class="paragraph">
+If the helicopter is facing the screen its frame has been set. The others are set below.
+</div>
+<div class="paragraph">
+Check whether it was already hovering last time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Move_Helicopter_Hover_Test_Sink</td>
 <td class="address-2"><span id="58112"></span>58112</td>
 <td class="instruction">LD HL,59390</td>
@@ -2920,6 +2975,19 @@ The helicopter has only just stopped moving, so level it out before it starts to
 <td class="asm-label"></td>
 <td class="address-1"><span id="58182"></span>58182</td>
 <td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58183"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter isn't facing left, or its frame has been set.
+</div>
+<div class="paragraph">
+If it is facing right, set the level frame for that instead.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Move_Helicopter_Hover_Level_Right</td>
@@ -3152,6 +3220,19 @@ The helicopter was already hovering, so choose the frame for the way it is facin
 <td class="asm-label"></td>
 <td class="address-1"><span id="58263"></span>58263</td>
 <td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58264"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter isn't facing left, or its frame has been set.
+</div>
+<div class="paragraph">
+If it is facing right, set the hovering frame for that instead.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Move_Helicopter_Sink_Right</td>
@@ -3649,6 +3730,19 @@ Move on to the other frame of the rotor every other time.
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="58427"></span>
+<div class="comments">
+<div class="paragraph">
+The low byte of the graphic address is ready, whether or not the rotor frame changed it.
+</div>
+<div class="paragraph">
+Store it, so the right graphic is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Move_Helicopter_Rotor_Store</td>
 <td class="address-2"><span id="58427"></span>58427</td>
 <td class="instruction">LD HL,37389</td>
@@ -3846,6 +3940,19 @@ The helicopter has reached the landing pad, so hold it there.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58490"></span>58490</td>
 <td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58491"></span>
+<div class="comments">
+<div class="paragraph">
+The position of the helicopter is final, whether or not it had to be held on the landing pad.
+</div>
+<div class="paragraph">
+Draw it, and check whether it touched anything.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Move_Helicopter_Draw_Sprite</td>

@@ -93,7 +93,7 @@ Next: <a href="37314.html">37314</a>
 </td>
 </tr>
 </table>
-<div class="description">37295: Screen Order</div>
+<div class="description">37295: Calculate Screen Order</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -126,7 +126,7 @@ Converts a sprite position into a number which increases down the screen, so two
 </td>
 </tr>
 <tr>
-<td class="asm-label">Screen_Order</td>
+<td class="asm-label">Calculate_Screen_Order</td>
 <td class="address-2"><span id="37295"></span>37295</td>
 <td class="instruction">LD B,3</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span>.</td>
@@ -164,7 +164,7 @@ Converts a sprite position into a number which increases down the screen, so two
 <td class="instruction">LD H,A</td>
 </tr>
 <tr>
-<td class="asm-label">Screen_Order_Loop</td>
+<td class="asm-label">Calculate_Screen_Order_Loop</td>
 <td class="address-2"><span id="37306"></span>37306</td>
 <td class="instruction">SRL H</td>
 <td class="comment-1" rowspan="2">Divide <span class="register">HL</span> by two.</td>
@@ -177,8 +177,8 @@ Converts a sprite position into a number which increases down the screen, so two
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37310"></span>37310</td>
-<td class="instruction">DJNZ <a href="37295.html#37306">Screen_Order_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="37295.html#37306">Screen_Order_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="37295.html#37306">Calculate_Screen_Order_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="37295.html#37306">Calculate_Screen_Order_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

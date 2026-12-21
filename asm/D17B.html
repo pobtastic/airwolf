@@ -105,10 +105,20 @@ Called every time round the main loop while the helicopter is in room 07. Moves 
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="d17b"></span>
+<div class="comments">
+<div class="paragraph">
+These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Sweep_Falling_Beam</td>
 <td class="address-2"><span id="d17b"></span>D17B</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="2">These are the last two bytes of a call to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0D6B.html">CLS</a>, which this entry point skips; they do nothing useful here.</td>
+<td class="comment-1" rowspan="2">These instructions do nothing useful here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -623,6 +633,19 @@ The beam is crossing the room, so work out where this part of it starts.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d22b"></span>D22B</td>
 <td class="instruction">LD ($EC34),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d22e"></span>
+<div class="comments">
+<div class="paragraph">
+The part of the beam which starts at column 1C is one square shorter. The rest join here with nothing to change.
+</div>
+<div class="paragraph">
+Choose what to print: the beam itself while it is being drawn, or spaces while it is being rubbed out.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Sweep_Falling_Beam_Choose_Character</td>

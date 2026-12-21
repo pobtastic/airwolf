@@ -99,7 +99,7 @@ Next: <a href="61981.html">61981</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="35587.html">Room_Fourteen_Handler</a>, <a href="37457.html">Add_To_Score</a>, <a href="44382.html">Main_Loop</a>, <a href="45017.html">New_Game</a>, <a href="45958.html">Lose_Life</a>, <a href="46037.html">Game_Over</a>, <a href="46312.html">Hit_Target</a>, <a href="46547.html">Change_Room</a>, <a href="46823.html">Set_Room_Handlers</a>, <a href="47300.html">Pick_Up_Scientist</a>, <a href="47390.html">Land_At_Base</a>, <a href="48017.html">Change_Room_Walls</a>, <a href="49322.html">Draw_Control_Panel</a>, <a href="49637.html">Room_Ten_Handler</a>, <a href="50452.html">Show_Glow_Frame</a>, <a href="50695.html">Clear_Glow</a>, <a href="50821.html">Print_Glow_Diagonal</a>, <a href="50937.html">Fire_Gun</a>, <a href="51931.html">Draw_Gun</a>, <a href="52407.html">Room_Sixteen_Handler</a>, <a href="53132.html">Sweep_Rising_Beam</a>, <a href="53627.html">Sweep_Falling_Beam</a>, <a href="54687.html">Destroy_Target</a>, <a href="54947.html">Flash_Vertical_Beam</a>, <a href="55125.html">Draw_Vertical_Beam</a>, <a href="55247.html">Flash_Horizontal_Beam</a>, <a href="55425.html">Draw_Horizontal_Beam</a>, <a href="55557.html">Flash_Lights</a>, <a href="55827.html">Move_Missiles</a>, <a href="57257.html">Move_Helicopter</a>, <a href="58588.html">Turn_Helicopter</a>, <a href="58813.html">Climb_Or_Dive</a> and <a href="59607.html">Print_Message</a>.
+Used by the routines at <a href="35587.html">Handle_Room_Fourteen</a>, <a href="37457.html">Add_To_Score</a>, <a href="44382.html">Main_Loop</a>, <a href="45017.html">New_Game</a>, <a href="45958.html">Lose_Life</a>, <a href="46037.html">Game_Over</a>, <a href="46312.html">Hit_Target</a>, <a href="46547.html">Change_Room</a>, <a href="46823.html">Set_Room_Handlers</a>, <a href="47300.html">Pick_Up_Scientist</a>, <a href="47390.html">Land_At_Base</a>, <a href="48017.html">Change_Room_Walls</a>, <a href="49322.html">Draw_Control_Panel</a>, <a href="49637.html">Handle_Room_Ten</a>, <a href="50452.html">Show_Glow_Frame</a>, <a href="50695.html">Clear_Glow</a>, <a href="50821.html">Print_Glow_Diagonal</a>, <a href="50937.html">Fire_Gun</a>, <a href="51931.html">Draw_Gun</a>, <a href="52407.html">Handle_Room_Sixteen</a>, <a href="53132.html">Sweep_Rising_Beam</a>, <a href="53627.html">Sweep_Falling_Beam</a>, <a href="54687.html">Destroy_Target</a>, <a href="54947.html">Flash_Vertical_Beam</a>, <a href="55125.html">Draw_Vertical_Beam</a>, <a href="55247.html">Flash_Horizontal_Beam</a>, <a href="55425.html">Draw_Horizontal_Beam</a>, <a href="55557.html">Flash_Lights</a>, <a href="55827.html">Move_Missiles</a>, <a href="57257.html">Move_Helicopter</a>, <a href="58588.html">Turn_Helicopter</a>, <a href="58813.html">Climb_Or_Dive</a> and <a href="59607.html">Print_Message</a>.
 </div>
 <div class="paragraph">
 Compares two numbers.
@@ -183,6 +183,16 @@ Compares two numbers.
 <td class="instruction">DEC BC</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="61968"></span>
+<div class="comments">
+<div class="paragraph">
+The comparison is "=".
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Compare_Numbers_Equal</td>
 <td class="address-2"><span id="61968"></span>61968</td>
 <td class="instruction">SBC HL,DE</td>
@@ -202,12 +212,13 @@ Compares two numbers.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61972"></span>61972</td>
 <td class="instruction">CCF</td>
-<td class="comment-1" rowspan="2">Otherwise return with the carry flag reset.</td>
+<td class="comment-1" rowspan="1">The numbers aren't equal, so reset the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61973"></span>61973</td>
 <td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -224,6 +235,16 @@ This is the same as "&gt;" with the numbers the other way round.
 <td class="address-2"><span id="61974"></span>61974</td>
 <td class="instruction">EX DE,HL</td>
 <td class="comment-1" rowspan="1">Switch the numbers over.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61975"></span>
+<div class="comments">
+<div class="paragraph">
+The comparison is "&gt;", or it was "&lt;" and the numbers have been switched over.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Compare_Numbers_Greater</td>
@@ -245,12 +266,13 @@ This is the same as "&gt;" with the numbers the other way round.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61979"></span>61979</td>
 <td class="instruction">CCF</td>
-<td class="comment-1" rowspan="2">Otherwise return with the carry flag reset.</td>
+<td class="comment-1" rowspan="1">The first number isn't bigger, so reset the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61980"></span>61980</td>
 <td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 </table>
 <table class="asm-navigation">

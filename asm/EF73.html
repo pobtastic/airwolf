@@ -163,6 +163,19 @@ Divides one number by another.
 <td class="instruction">DEC B</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="ef7b"></span>
+<div class="comments">
+<div class="paragraph">
+The number to divide by isn't zero, so it is safe to carry on.
+</div>
+<div class="paragraph">
+Deal with the signs first, so the division only has to handle positive numbers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Divide_Numbers_Signs</td>
 <td class="address-2"><span id="ef7b"></span>EF7B</td>
 <td class="instruction">CALL <a href="F05E.html">Make_Numbers_Positive</a></td>

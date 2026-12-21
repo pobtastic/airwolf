@@ -679,7 +679,7 @@ Room 2.
 <td class="asm-label">Set_Room_Handlers_Room_Two</td>
 <td class="address-2"><span id="47029"></span>47029</td>
 <td class="instruction">LD HL,43330</td>
-<td class="comment-1" rowspan="2">Write <a href="43330.html">Room_Two_Handler</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="43330.html">Handle_Room_Two</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -768,7 +768,7 @@ Room 3.
 <td class="asm-label">Set_Room_Handlers_Room_Three</td>
 <td class="address-2"><span id="47056"></span>47056</td>
 <td class="instruction">LD HL,43402</td>
-<td class="comment-1" rowspan="2">Write <a href="43402.html">Room_Three_Handler</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="43402.html">Handle_Room_Three</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -944,7 +944,7 @@ Room 10.
 <td class="asm-label">Set_Room_Handlers_Room_Ten</td>
 <td class="address-2"><span id="47119"></span>47119</td>
 <td class="instruction">LD HL,49637</td>
-<td class="comment-1" rowspan="2">Write <a href="49637.html">Room_Ten_Handler</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="49637.html">Handle_Room_Ten</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1151,7 +1151,7 @@ Room 14, which also has a third sprite.
 <td class="asm-label"></td>
 <td class="address-1"><span id="47194"></span>47194</td>
 <td class="instruction">LD HL,35587</td>
-<td class="comment-1" rowspan="2">Write <a href="35587.html">Room_Fourteen_Handler</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="35587.html">Handle_Room_Fourteen</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1195,6 +1195,16 @@ Room 16, which also blanks out tiles in room 12.
 <td class="asm-label"></td>
 <td class="address-1"><span id="47212"></span>47212</td>
 <td class="instruction">LD (60716),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47215"></span>
+<div class="comments">
+<div class="paragraph">
+This loop blanks out one entry of the room data at a time, as both an attribute and a tile.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Set_Room_Handlers_Tiles</td>
@@ -1385,7 +1395,7 @@ The tiles have all been blanked out, so set the handlers for room 16.
 <td class="asm-label">Set_Room_Handlers_Room_Sixteen_Store</td>
 <td class="address-2"><span id="47276"></span>47276</td>
 <td class="instruction">LD HL,52407</td>
-<td class="comment-1" rowspan="2">Write <a href="52407.html">Room_Sixteen_Handler</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="52407.html">Handle_Room_Sixteen</a> to *<a href="60000.html#60564">Room_Handler_One</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
