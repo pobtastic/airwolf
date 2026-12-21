@@ -1964,7 +1964,19 @@ D $A8EC Changes six tiles in the data for #R$7AF5(room #N$0A) back to the
   $A914,$01 Return.
 
 u $A915
-  $A915,$2D
+  $A915,$05
+
+b $A91A Graphics: Scientist
+@ $A91A label=Graphics_Scientist
+D $A91A The third sprite, two bytes wide and #N$10 pixel lines high, which waits
+. in room #N$0E for #R$B8C4 to pick it up.
+N $A91A #UDGTABLE
+. { #UDGARRAY2,$45,$04,$02($A91A-$A92B-$01-$10)(scientist) }
+. UDGTABLE#
+  $A91A,$20,$02
+
+u $A93A
+  $A93A,$08
 
 c $A942 Handle Room Two
 @ $A942 label=Handle_Room_Two
@@ -2039,19 +2051,43 @@ N $A9C9 Keep it for next time.
   $A9CC,$01 Return.
 
 u $A9CD
-  $A9CD,$012B
+  $A9CD,$23
+
+b $A9F0 Graphics: Room Ten Animation
+@ $A9F0 label=Graphics_Room_Ten_Animation
+D $A9F0 Eight frames of four tiles each, drawn by #R$C1E5 as characters #N$21 to
+. #N$40 with *#SKOOLKID$5C36(CHARS) pointing #N$0108 bytes before them.
+N $A9F0 #UDGTABLE(default,centre,centre,centre,centre)
+. { #UDGARRAY2,$07,$04($A9F0-$AA08-$08)(room-ten-1)
+. | #UDGARRAY2,$07,$04($AA10-$AA28-$08)(room-ten-2)
+. | #UDGARRAY2,$07,$04($AA30-$AA48-$08)(room-ten-3)
+. | #UDGARRAY2,$07,$04($AA50-$AA68-$08)(room-ten-4) }
+. { #UDGARRAY2,$07,$04($AA70-$AA88-$08)(room-ten-5)
+. | #UDGARRAY2,$07,$04($AA90-$AAA8-$08)(room-ten-6)
+. | #UDGARRAY2,$07,$04($AAB0-$AAC8-$08)(room-ten-7)
+. | #UDGARRAY2,$07,$04($AAD0-$AAE8-$08)(room-ten-8) }
+. UDGTABLE#
+  $A9F0,$08 #N((#PC-$A9F0)/$08+$21): #UDG(#PC)
+L $A9F0,$08,$20,$02
+
+u $AAF0
+  $AAF0,$08
 
 b $AAF8 Graphics: Control Panel
 @ $AAF8 label=Graphics_Control_Panel
 D $AAF8 The tiles for #R$5B00, for characters #N$20 to #N($60), which #R$C0AA
 . prints with *#SKOOLKID$5C36(CHARS) pointing #N$0100 bytes before them. The
-. digits, at #R$ACA8, are also used by #R$9251 to print the score.
+. digits, at #R$AAF8(#N$AC50), are also used by #R$9251 to print the score.
 N $AAF8 #UDGTABLE { #SIM(start=$C0AA,stop=$C1E0,iy=$5C3A,sp=$5DC0)#SCR$02,$00,$10,$20,$06(control-panel-tiles) } UDGTABLE#
   $AAF8,$08 #UDG(#PC) Character #N((#PC-$AAF8)/$08+$20).
-L $AAF8,$08,$36,$02
-@ $ACA8 label=Graphics_Control_Panel_Digits
-  $ACA8,$08 #UDG(#PC) Character #N((#PC-$AAF8)/$08+$20).
-L $ACA8,$08,$0B
+L $AAF8,$08,$2B,$02
+N $AC50 The digits #N$00 to #N$09.
+@ $AC50 label=Graphics_Control_Panel_Digits
+  $AC50,$08 #UDG(#PC) Character #N((#PC-$AAF8)/$08+$20).
+L $AC50,$08,$0A,$02
+N $ACA0 The rest of the control panel.
+  $ACA0,$08 #UDG(#PC) Character #N((#PC-$AAF8)/$08+$20).
+L $ACA0,$08,$0C,$02
 
 u $AD00
   $AD00,$3F
@@ -2287,7 +2323,8 @@ N $B2A4 Print the score.
   $B316,$0A Write #N$01 to *#R$E7FB.
   $B320,$0D Write *#R$E810 to *#R$920D.
   $B32D,$0D Write *#R$E810(#N$E811) to *#R$920E.
-N $B33A Print the number of lives left, using the digits at #R$ACA8.
+N $B33A Print the number of lives left, using the digits at
+. #R$AAF8(#N$AC50).
   $B33A,$0A Write #N$AB to *#SKOOLKID$5C36(CHARS)+#N$01.
   $B344,$0A Write #N$28 to *#SKOOLKID$5C36(CHARS).
   $B34E,$35 Print at row #N($14), column #N($0A), INK #INK($04), character
@@ -5188,8 +5225,7 @@ b $F578 Graphics: Helicopter
 @ $F578 label=Graphics_Helicopter
 D $F578 Eighteen frames, each four bytes wide and #N$10 pixel lines high, which
 . #R$DFA9 picks between for the way the helicopter is facing, turning and
-. tilting. Each frame is followed by the same frame with the rotor in its other
-. position.
+. tilting. Most of them are in pairs, with the rotor in a different position.
 N $F578 Frame #N$01.
   $F578,$40,$04 #UDGARRAY4,$47,$02,$04($F578-$F59B-$01-$20)(helicopter-01)
 N $F5B8 Frame #N$02.
@@ -5227,8 +5263,19 @@ N $F978 Frame #N$11.
 N $F9B8 Frame #N$12.
   $F9B8,$40,$04 #UDGARRAY4,$47,$02,$04($F9B8-$F9DB-$01-$20)(helicopter-18)
 
-u $F9F8
-  $F9F8,$3A
+b $F9F8 Graphics: Flying Saucer
+@ $F9F8 label=Graphics_Flying_Saucer
+D $F9F8 Three frames, each two bytes wide and #N$08 pixel lines high, for the
+. second sprite, which #R$8B03 bounces around room #N$0E.
+N $F9F8 Frame #N$01.
+  $F9F8,$10,$02 #UDGARRAY2,$46,$04,$02($F9F8-$F9F9-$01)(flying-saucer-1)
+N $FA08 Frame #N$02.
+  $FA08,$10,$02 #UDGARRAY2,$46,$04,$02($FA08-$FA09-$01)(flying-saucer-2)
+N $FA18 Frame #N$03.
+  $FA18,$10,$02 #UDGARRAY2,$46,$04,$02($FA18-$FA19-$01)(flying-saucer-3)
+
+u $FA28
+  $FA28,$0A
 
 b $FA32 Graphics: Message Characters
 @ $FA32 label=Graphics_Message_Characters

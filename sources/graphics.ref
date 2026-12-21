@@ -1,31 +1,35 @@
 ; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Graphics:helicopter:Helicopter]
-The eighteen frames at #R$F578. Each pair is the same frame with the rotor in
-its two positions; the last picture in each row shows the first pair animated.
+The eighteen frames at #R$F578. The last picture in each row shows the rest of
+that row animated.
 
-#UDGTABLE(default,centre,centre,centre,centre,centre,centre,centre)
+#UDGTABLE(default,centre,centre,centre,centre)
 { #UDGARRAY4,$47,$02,$04($F578-$F59B-$01-$20)(helicopter-01*)
 | #UDGARRAY4,$47,$02,$04($F5B8-$F5DB-$01-$20)(helicopter-02*)
-| #UDGARRAY4,$47,$02,$04($F5F8-$F61B-$01-$20)(helicopter-03*)
+| #FRAMES(helicopter-01,$08;helicopter-02)(helicopter-animated-1) }
+{ #UDGARRAY4,$47,$02,$04($F5F8-$F61B-$01-$20)(helicopter-03*)
 | #UDGARRAY4,$47,$02,$04($F638-$F65B-$01-$20)(helicopter-04*)
 | #UDGARRAY4,$47,$02,$04($F678-$F69B-$01-$20)(helicopter-05*)
-| #UDGARRAY4,$47,$02,$04($F6B8-$F6DB-$01-$20)(helicopter-06*)
-| #FRAMES(helicopter-01,$08;helicopter-02)(helicopter-animated-1) }
-{ #UDGARRAY4,$47,$02,$04($F6F8-$F71B-$01-$20)(helicopter-07*)
-| #UDGARRAY4,$47,$02,$04($F738-$F75B-$01-$20)(helicopter-08*)
-| #UDGARRAY4,$47,$02,$04($F778-$F79B-$01-$20)(helicopter-09*)
+| #FRAMES(helicopter-03,$08;helicopter-04;helicopter-05)(helicopter-animated-2) }
+{ #UDGARRAY4,$47,$02,$04($F6B8-$F6DB-$01-$20)(helicopter-06*)
+| #UDGARRAY4,$47,$02,$04($F6F8-$F71B-$01-$20)(helicopter-07*)
+| #FRAMES(helicopter-06,$08;helicopter-07)(helicopter-animated-3) }
+{ #UDGARRAY4,$47,$02,$04($F738-$F75B-$01-$20)(helicopter-08*) }
+{ #UDGARRAY4,$47,$02,$04($F778-$F79B-$01-$20)(helicopter-09*)
 | #UDGARRAY4,$47,$02,$04($F7B8-$F7DB-$01-$20)(helicopter-10*)
-| #UDGARRAY4,$47,$02,$04($F7F8-$F81B-$01-$20)(helicopter-11*)
+| #FRAMES(helicopter-09,$08;helicopter-10)(helicopter-animated-4) }
+{ #UDGARRAY4,$47,$02,$04($F7F8-$F81B-$01-$20)(helicopter-11*)
 | #UDGARRAY4,$47,$02,$04($F838-$F85B-$01-$20)(helicopter-12*)
-| #FRAMES(helicopter-07,$08;helicopter-08)(helicopter-animated-2) }
+| #FRAMES(helicopter-11,$08;helicopter-12)(helicopter-animated-5) }
 { #UDGARRAY4,$47,$02,$04($F878-$F89B-$01-$20)(helicopter-13*)
 | #UDGARRAY4,$47,$02,$04($F8B8-$F8DB-$01-$20)(helicopter-14*)
 | #UDGARRAY4,$47,$02,$04($F8F8-$F91B-$01-$20)(helicopter-15*)
-| #UDGARRAY4,$47,$02,$04($F938-$F95B-$01-$20)(helicopter-16*)
-| #UDGARRAY4,$47,$02,$04($F978-$F99B-$01-$20)(helicopter-17*)
+| #FRAMES(helicopter-13,$08;helicopter-14;helicopter-15)(helicopter-animated-6) }
+{ #UDGARRAY4,$47,$02,$04($F938-$F95B-$01-$20)(helicopter-16*) }
+{ #UDGARRAY4,$47,$02,$04($F978-$F99B-$01-$20)(helicopter-17*)
 | #UDGARRAY4,$47,$02,$04($F9B8-$F9DB-$01-$20)(helicopter-18*)
-| #FRAMES(helicopter-13,$08;helicopter-14)(helicopter-animated-3) }
+| #FRAMES(helicopter-17,$08;helicopter-18)(helicopter-animated-7) }
 UDGTABLE#
 
 [Graphics:explosion:Explosion]
@@ -46,6 +50,97 @@ The two frames at #R$FE3A, drawn by #R$DA13.
 { #UDGARRAY1,$45,$04($FE3A)(missile-1*)
 | #UDGARRAY1,$45,$04($FE42)(missile-2*)
 | #FRAMES(missile-1,$08;missile-2)(missile) }
+UDGTABLE#
+
+[Graphics:scientist:Scientist]
+The scientist at #R$A91A, who waits in room #N$0E to be picked up.
+
+#UDGTABLE { #UDGARRAY2,$45,$04,$02($A91A-$A92B-$01-$10)(scientist) } UDGTABLE#
+
+[Graphics:flying-saucer:Flying Saucer]
+The three frames at #R$F9F8, which #R$8B03 bounces around room #N$0E.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ #UDGARRAY2,$46,$04,$02($F9F8-$F9F9-$01)(flying-saucer-1*)
+| #UDGARRAY2,$46,$04,$02($FA08-$FA09-$01)(flying-saucer-2*)
+| #UDGARRAY2,$46,$04,$02($FA18-$FA19-$01)(flying-saucer-3*)
+| #FRAMES(flying-saucer-1,$08;flying-saucer-2;flying-saucer-3)(flying-saucer) }
+UDGTABLE#
+
+[Graphics:gun:Gun]
+The three directions the gun in rooms #N$0B and #N$0C can face, drawn by #R$CADB.
+
+#UDGTABLE(default,centre,centre,centre)
+{ =h Left
+| =h Diagonal
+| =h Up }
+{ #UDGARRAY3,$05,$04($A128x$03;$A670;$A678;$A210)(gun-left)
+| #UDGARRAY3,$05,$04($A640;$A648;$A128;$A650;$A658;$A210)(gun-diagonal)
+| #UDGARRAY3,$05,$04($A128x$02;$A660;$A128;$A208;$A668)(gun-up) }
+UDGTABLE#
+
+[Graphics:bullet:Bullet]
+Fired by the gun, and drawn by #R$C6F9 for each of its three directions.
+
+#UDGTABLE(default,centre,centre,centre)
+{ =h Left
+| =h Diagonal
+| =h Up }
+{ #UDG$A6A8,$07(bullet-left)
+| #UDG$A6A0,$07(bullet-diagonal)
+| #UDG$A6B0,$07(bullet-up) }
+UDGTABLE#
+
+[Graphics:target:Target]
+What the missiles have to hit. The first is from room #N$06 and the second is from
+rooms #N$0B and #N$10.
+
+#UDGTABLE(default,centre,centre)
+{ #UDGARRAY2,,$04($9F88,$70;$9F90,$60;$9F98,$78;$9FA0,$68)(target-1)
+| #UDGARRAY2,,$04($A420,$70;$A428,$60;$A430,$78;$A438,$68)(target-2) }
+UDGTABLE#
+
+[Graphics:beams:Beams]
+The horizontal and vertical beams are drawn by #R$D881 and #R$D755, and change
+colour as they flash. The rising and falling beams sweep across room #N($07), and
+are drawn by #R$CF8C and #R$D17B.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Horizontal
+| =h Vertical
+| =h Rising
+| =h Falling }
+{ #UDGARRAY4,$04,$04($9C50x$04)(beam-horizontal)
+| #UDGARRAY1,$04,$04($9C58x$04)(beam-vertical)
+| #UDGARRAY4,$06,$04($A128x$03;$9E00;$A128x$02;$9E00;$A128x$02;$9E00;$A128x$02;$9E00;$A128x$03)(beam-rising)
+| #UDGARRAY4,$06,$04($9E78;$A128x$04;$9E78;$A128x$04;$9E78;$A128x$04;$9E78)(beam-falling) }
+UDGTABLE#
+
+[Graphics:room-sixteen-beam:Room Sixteen Beam]
+The four frames of the pair of beams which #R$CCB7 grows across room #N$10.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre)
+{ #UDGARRAY4,$04,$04($A3A8x$03;$A3C0)(room-sixteen-beam-1*)
+| #UDGARRAY4,$05,$04($A3B0x$03;$A3C8)(room-sixteen-beam-2*)
+| #UDGARRAY4,$06,$04($A3B8x$03;$A3D0)(room-sixteen-beam-3*)
+| #UDGARRAY4,$07,$04($A3C0x$03;$A3D8)(room-sixteen-beam-4*)
+| #FRAMES(room-sixteen-beam-1,$08;room-sixteen-beam-2;room-sixteen-beam-3;room-sixteen-beam-4)(room-sixteen-beam) }
+UDGTABLE#
+
+[Graphics:room-ten:Room Ten Animation]
+The eight frames at #R$A9F0, which #R$C1E5 plays forwards then backwards in room
+#N$0A.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ #UDGARRAY2,$07,$04($A9F0-$AA08-$08)(room-ten-1*)
+| #UDGARRAY2,$07,$04($AA10-$AA28-$08)(room-ten-2*)
+| #UDGARRAY2,$07,$04($AA30-$AA48-$08)(room-ten-3*)
+| #UDGARRAY2,$07,$04($AA50-$AA68-$08)(room-ten-4*) }
+{ #UDGARRAY2,$07,$04($AA70-$AA88-$08)(room-ten-5*)
+| #UDGARRAY2,$07,$04($AA90-$AAA8-$08)(room-ten-6*)
+| #UDGARRAY2,$07,$04($AAB0-$AAC8-$08)(room-ten-7*)
+| #UDGARRAY2,$07,$04($AAD0-$AAE8-$08)(room-ten-8*) }
+{ #FRAMES(room-ten-1,$08;room-ten-2;room-ten-3;room-ten-4;room-ten-5;room-ten-6;room-ten-7;room-ten-8;room-ten-7;room-ten-6;room-ten-5;room-ten-4;room-ten-3;room-ten-2)(room-ten) }
 UDGTABLE#
 
 [Graphics:glow:Glow]
@@ -70,26 +165,32 @@ Drawn by #R$C0AA from the layout at #R$5B00 and the tiles at #R$AAF8.
 
 #UDGTABLE { #SIM(start=$C0AA,stop=$C1E0,iy=$5C3A,sp=$5DC0)#SCR$02,$00,$10,$20,$06(control-panel) } UDGTABLE#
 
-[Graphics:tile-set-1:Tile Set One]
-The tiles at #R$9538, used for rooms #N($01), #N($02), #N$03 and #N$04.
+[Graphics:digits:Digits]
+The digits at #R$AAF8(#N$AC50), used for the score, the bonus and the number of
+lives.
 
-#UDGTABLE { #UDGARRAY16,$38,$02($9538-$9B28-$08)(tile-set-1) } UDGTABLE#
+#UDGTABLE { #UDGARRAY10,$04,$04($AC50-$AC98-$08)(digits) } UDGTABLE#
 
-[Graphics:tile-set-2:Tile Set Two]
-The tiles at #R$9B30, used for rooms #N($05), #N($06), #N$07 and #N$08.
+[Graphics:messages:Messages]
+Printed by #R$E8D7.
 
-#UDGTABLE { #UDGARRAY16,$38,$02($9B30-$A120-$08)(tile-set-2) } UDGTABLE#
-
-[Graphics:tile-set-3:Tile Set Three]
-The tiles at #R$A128, used for rooms #N$09 to #N$11.
-
-#UDGTABLE { #UDGARRAY16,$38,$02($A128-$A718-$08)(tile-set-3) } UDGTABLE#
-
-[Graphics:message-characters:Message Characters]
-The pieces which #R$E8D7 uses to make up the messages. The first set is at
-#R$FA32, and the second set is at #R$FD32.
-
-#UDGTABLE
-{ #UDGARRAY16,$38,$02($FA32-$FD2A-$08)(message-characters) }
-{ #UDGARRAY11,$38,$02($FD32-$FE32-$08)(title-characters) }
+#UDGTABLE(default,centre)
+{ =h Title }
+{ #MESSAGE($FE9C,$03,$01,$06)(message-title) }
+{ =h Licence }
+{ #MESSAGE($FEA0,$0D,$01,$06)(message-licensed) }
+{ =h Logo }
+{ #MESSAGE($FEAE,$1E,$03,$07,$05)(message-airwolf-logo) }
+{ =h Credits }
+{ #MESSAGE($FF0B,$1F,$01,$06)(message-credits) }
+{ =h Instructions }
+{ #MESSAGE($FF2B,$0C,$02,$07,$06)(message-shoot) }
+{ =h High Score }
+{ #MESSAGE($FF49,$07,$02,$07,$06)(message-high-score) }
+{ =h Score (unused) }
+{ #MESSAGE($FF59,$05,$02,$07,$06)(message-score) }
+{ =h Game Complete }
+{ #MESSAGE($FF65,$0F,$02,$07,$05)(message-complete) }
+{ =h Game Complete (second line) }
+{ #MESSAGE($FF85,$05,$02,$07,$05)(message-complete-two) }
 UDGTABLE#

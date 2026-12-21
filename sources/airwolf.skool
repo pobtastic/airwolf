@@ -421,6 +421,7 @@ c$5DC9 LD A,$00      ; {Write #N$00 to *#R$6134.
  $5E66 CALL $5DD3    ; Call #R$5DD3 to scroll the screen by one character.
 ; Draw the new column from top to bottom.
  $5E69 LD B,$10      ; Set a row counter in #REGb.
+; This loop draws one tile at a time, moving down the column.
 @label=Scroll_Columns_Tile
 *$5E6B PUSH BC       ; Stash the row counter on the stack.
  $5E6C LD HL,($613A) ; {Fetch the next tile from the buffer, using the pointer
@@ -787,8 +788,8 @@ c$5DC9 LD A,$00      ; {Write #N$00 to *#R$6134.
 @label=Decode_Room
 c$602D LD HL,$EA60   ; {Point *#R$6135 at the start of the buffer (#R$EA60).
  $6030 LD ($6135),HL ; }
-; Make the printing colours black on black, so the tiles can't be seen on
-; the screen until they're coloured at the end.
+; Set INK and PAPER to #INK($00), so the tiles can't be seen on the
+; screen until they're coloured at the end.
  $6033 LD A,$00      ; {Write #COLOUR$00 to *#SKOOLKID$5C8F(ATTR_T) and
  $6035 LD ($5C8F),A  ; *#SKOOLKID$5C8D(ATTR_P).
  $6038 LD ($5C8D),A  ; }
@@ -1039,6 +1040,7 @@ c$613D LD B,$10      ; Set a row counter in #REGb.
  $6140 CALL $5DD3    ; Call #R$5DD3 to scroll the screen by one character.
 ; Draw the new row from left to right.
  $6143 LD B,$20      ; Set a column counter in #REGb.
+; This loop draws one tile at a time, moving along the row.
 @label=Scroll_Rows_Tile
 *$6145 PUSH BC       ; Stash the column counter on the stack.
  $6146 LD HL,($613A) ; {Fetch the next tile from the buffer, using the pointer
@@ -4846,7 +4848,7 @@ b$885B DEFB $10,$20,$02 ; #ROOMTILE$A128
 
 ; Room Data: Room #N$11
 ;
-; Room #N$11 is empty: two runs of #N$0100 blank black cells.
+; Room #N$11 is empty: two runs of #N$0100 blank cells.
 ;
 ; .
 ;
@@ -4861,14 +4863,19 @@ b$8AEF DEFB $00,$00,$00 ; #COLOUR(#PEEK(#PC)), tile #N(#PEEK(#PC+$01)), repeated
 u$8AF5 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $8AFD DEFB $3E,$02,$CD,$01,$16,$CD
 
-; Room Fourteen Handler
+; Handle Room Fourteen
 ;
 ; Called every frame while the helicopter is in room #N$0E. Animates the
 ; second sprite and bounces it around a box whose top left corner is held at
 ; #R$E80E.
-@label=Room_Fourteen_Handler
-c$8B03 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $8B04 DEC C         ; this entry point skips; they do nothing useful here.}
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
+@label=Handle_Room_Fourteen
+c$8B03 LD L,E        ; {These instructions do nothing useful here.
+ $8B04 DEC C         ; }
  $8B05 LD A,$02      ; {Open channel #N$02 (the upper screen) using
  $8B07 CALL $1601    ; #SKOOLKID$1601(CHAN_OPEN).}
  $8B0A LD HL,($EDE7) ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -4904,7 +4911,12 @@ c$8B03 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $8B41 POP DE        ;
  $8B42 LD A,L        ;
  $8B43 LD (DE),A     ; }
-@label=Room_Fourteen_Handler_Frame
+; The frame number is now between #N$01 and #N($03), whether or not it
+; had to start again.
+; .
+; Point the second sprite at the graphic for the first frame, then
+; change it if this is one of the others.
+@label=Handle_Room_Fourteen_Frame
 *$8B44 LD HL,$9226   ; {Write #N$F8 to *#R$9226.
  $8B47 PUSH HL       ;
  $8B48 LD HL,$00F8   ;
@@ -4956,7 +4968,11 @@ c$8B03 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $8B96 POP DE        ;
  $8B97 LD A,L        ;
  $8B98 LD (DE),A     ; }
-@label=Room_Fourteen_Handler_Move
+; The graphic is ready, whichever frame it is.
+; .
+; Move the sprite across and up or down, using the two directions it is
+; bouncing in.
+@label=Handle_Room_Fourteen_Move
 *$8B99 LD HL,$E80B   ; {Write *#R$E80B minus #N($0002,$04,$04) to *#R$ED34.
  $8B9C LD L,(HL)     ;
  $8B9D LD H,$00      ;
@@ -5034,7 +5050,11 @@ c$8B03 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $8C10 POP DE        ;
  $8C11 LD A,L        ;
  $8C12 LD (DE),A     ; }
-@label=Room_Fourteen_Handler_Test_Right
+; The left edge of the box has been checked.
+; .
+; Now check the right edge, and send the sprite back to the left if it
+; has gone past.
+@label=Handle_Room_Fourteen_Test_Right
 *$8C13 LD HL,$922A   ; {Jump to #R$8C3D if *#R$922A is less than or equal to *#R$E80E plus
  $8C16 LD L,(HL)     ; #N$32.
  $8C17 LD H,$00      ;
@@ -5060,7 +5080,11 @@ c$8B03 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $8C3A POP DE        ;
  $8C3B LD A,L        ;
  $8C3C LD (DE),A     ; }
-@label=Room_Fourteen_Handler_Test_Top
+; The left and right edges have been checked.
+; .
+; Now check the top edge, and send the sprite back down if it has gone
+; past.
+@label=Handle_Room_Fourteen_Test_Top
 *$8C3D LD HL,$922B   ; {Jump to #R$8C5D if *#R$922B is less than or equal to
  $8C40 LD L,(HL)     ; *#R$E80F.
  $8C41 LD H,$00      ;
@@ -5078,7 +5102,10 @@ c$8B03 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $8C5A POP DE        ;
  $8C5B LD A,L        ;
  $8C5C LD (DE),A     ; }
-@label=Room_Fourteen_Handler_Test_Bottom
+; Only the bottom edge is left.
+; .
+; Send the sprite back up if it has gone past.
+@label=Handle_Room_Fourteen_Test_Bottom
 *$8C5D LD HL,$922B   ; {Jump to #R$8C8A if *#R$922B is greater than or equal to *#R$E80F
  $8C60 LD L,(HL)     ; minus #N$23.
  $8C61 LD H,$00      ;
@@ -5106,7 +5133,7 @@ c$8B03 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $8C87 POP DE        ;
  $8C88 LD A,L        ;
  $8C89 LD (DE),A     ; }
-@label=Room_Fourteen_Handler_Return
+@label=Handle_Room_Fourteen_Return
 *$8C8A RET           ; Return.
 
 ; Unused
@@ -5323,6 +5350,9 @@ c$8DB1 LD HL,($91CD) ; {Copy the width and height from *#R$91CD to the counters
  $8DDD RR A          ; }
  $8DDF DJNZ $8DDC    ; Decrease the pixel offset by one and loop back to #R$8DDC until it
                      ; is zero.
+; A pixel offset of #N$00 needs no shifting, so it joins here.
+; .
+; Store the mask, along with its opposite.
 @label=Make_Masks_Store
 *$8DE1 LD ($91EA),A  ; Write the mask to *#R$91EA.
  $8DE4 CPL           ; {Write the inverted mask to *#R$91EB.
@@ -5345,6 +5375,10 @@ c$8DB1 LD HL,($91CD) ; {Copy the width and height from *#R$91CD to the counters
  $8E01 XOR D         ;
  $8E02 LD (HL),A     ; }
  $8E03 LD ($91C4),HL ; Move *#R$91C4 on.
+; There is no old frame to remove when only the new one is being drawn,
+; so that case joins here.
+; .
+; Draw a byte of the new frame.
 @label=Draw_Sprite_Pair_New
 *$8E06 LD HL,($91E5) ; {Shift the next byte of the new frame at *#R$91E5 by the new pixel
  $8E09 LD A,($91E9)  ; offset at *#R$91E9, using #R$9109.
@@ -5391,7 +5425,7 @@ c$8DB1 LD HL,($91CD) ; {Copy the width and height from *#R$91CD to the counters
  $8E62 LD ($91E7),HL ; }
  $8E65 JR $8DE9      ; Jump to #R$8DE9.
 
-; Next Pixel Line
+; Find Next Pixel Line
 ;
 ; Used by the routines at #R$8DB1, #R$8E89 and #R$90CA.
 ; .
@@ -5399,7 +5433,7 @@ c$8DB1 LD HL,($91CD) ; {Copy the width and height from *#R$91CD to the counters
 ;
 ;   HL Screen buffer address
 ; O:HL The address one pixel line below
-@label=Next_Pixel_Line
+@label=Find_Next_Pixel_Line
 c$8E67 LD A,H        ; Fetch the high byte of the screen address.
  $8E68 AND %00000111 ; Keep only bits 0-2 (the pixel line within the
                      ; character).
@@ -5409,7 +5443,7 @@ c$8E67 LD A,H        ; Fetch the high byte of the screen address.
  $8E6F RET           ; Return.
 ; This is the last pixel line of a character, so go to the top line of
 ; the character below.
-@label=Next_Pixel_Line_Row
+@label=Find_Next_Pixel_Line_Row
 *$8E70 LD A,H        ; Fetch the high byte again.
  $8E71 AND %11111000 ; Keep only bits 3-7, the top pixel line.
  $8E73 LD H,A        ; Write it back to #REGh.
@@ -5423,7 +5457,7 @@ c$8E67 LD A,H        ; Fetch the high byte of the screen address.
  $8E7F RET           ; Return.
 ; This is the last row in this third of the screen, so go to the top row
 ; of the next third.
-@label=Next_Pixel_Line_Third
+@label=Find_Next_Pixel_Line_Third
 *$8E80 LD A,L        ; Fetch the low byte again.
  $8E81 AND %00011111 ; Keep only bits 0-4, the top row.
  $8E83 LD L,A        ; Write it back to #REGl.
@@ -5784,7 +5818,7 @@ c$9109 LD E,(HL)     ; {Fetch the byte into #REGe, and clear #REGd.
                      ; zero.
  $9116 RET           ; Return.
 
-; Sprite Attribute Address
+; Find Sprite Attribute Address
 ;
 ; Used by the routine at #R$8CD1.
 ; .
@@ -5792,7 +5826,7 @@ c$9109 LD E,(HL)     ; {Fetch the byte into #REGe, and clear #REGd.
 ;
 ;   BC Pixel position (#REGb up from the bottom, #REGc across)
 ; O:HL Attribute buffer address
-@label=Sprite_Attribute_Address
+@label=Find_Sprite_Attribute_Address
 c$9117 SRL C         ; {Convert the pixel column into a character column.
  $9119 SRL C         ;
  $911B SRL C         ; }
@@ -5835,6 +5869,9 @@ c$913A LD A,($91CE)  ; {Convert the height at *#R$91CE into character rows.
  $9147 CP $07        ; {Jump to #R$914D if the sprite lines up with the rows.
  $9149 JP Z,$914D    ; }
  $914C INC B         ; Colour an extra row.
+; The number of rows to colour is now known.
+; .
+; This loop colours one row at a time.
 @label=Colour_Sprite_Row
 *$914D PUSH BC       ; Stash the row counter on the stack.
  $914E LD A,($91CD)  ; {Fetch the width from *#R$91CD into #REGb.
@@ -5843,6 +5880,10 @@ c$913A LD A,($91CE)  ; {Convert the height at *#R$91CE into character rows.
  $9153 AND %00000111 ; Keep only bits 0-2.
  $9155 JR Z,$9158    ; Jump to #R$9158 if the sprite lines up with the columns.
  $9157 INC B         ; Colour an extra column.
+; The number of columns to colour is now known.
+; .
+; This loop colours one character square at a time, moving along the
+; row.
 @label=Colour_Sprite_Column
 *$9158 PUSH BC       ; Stash the column counter on the stack.
  $9159 LD A,($91DA)  ; {Fetch the colour from *#R$91DA into #REGc.
@@ -5864,6 +5905,10 @@ c$913A LD A,($91CE)  ; {Convert the height at *#R$91CE into character rows.
  $9171 AND %00000111 ; Keep only bits 0-2.
  $9173 JR Z,$9176    ; Jump to #R$9176 if the sprite lines up with the columns.
  $9175 INC BC        ; Add the extra column.
+; The width of the row is now in #REGbc, including the extra column if
+; there was one.
+; .
+; Take it away, ready to start the next row.
 @label=Colour_Sprite_Next_Row
 *$9176 SBC HL,BC     ; Move back to the start of the row.
  $9178 POP BC        ; Restore the row counter from the stack.
@@ -5897,7 +5942,7 @@ c$917C LD B,H        ; {Copy the second number into #REGbc.
  $918E JR NZ,$9181   ; }
  $9190 RET           ; Return.
 
-; Previous Pixel Line
+; Find Previous Pixel Line
 ;
 ; Used by the routine at #R$8E89.
 ; .
@@ -5905,7 +5950,7 @@ c$917C LD B,H        ; {Copy the second number into #REGbc.
 ;
 ;   HL Screen buffer address
 ; O:HL The address one pixel line above
-@label=Previous_Pixel_Line
+@label=Find_Previous_Pixel_Line
 c$9191 LD A,H        ; Fetch the high byte of the screen address.
  $9192 AND %00000111 ; Keep only bits 0-2 (the pixel line within the
                      ; character).
@@ -5915,7 +5960,7 @@ c$9191 LD A,H        ; Fetch the high byte of the screen address.
  $9197 RET           ; Return.
 ; This is the top pixel line of a character, so go to the bottom line of
 ; the character above.
-@label=Previous_Pixel_Line_Row
+@label=Find_Previous_Pixel_Line_Row
 *$9198 LD A,H        ; Fetch the high byte again.
  $9199 OR %00000111  ; Set bits 0-2, the bottom pixel line.
  $919B LD H,A        ; Write it back to #REGh.
@@ -5929,7 +5974,7 @@ c$9191 LD A,H        ; Fetch the high byte of the screen address.
  $91A5 RET           ; Return.
 ; This is the top row in this third of the screen, so go to the bottom
 ; row of the previous third.
-@label=Previous_Pixel_Line_Third
+@label=Find_Previous_Pixel_Line_Third
 *$91A6 LD A,L        ; Fetch the low byte again.
  $91A7 OR %11100000  ; Set bits 5-7, the bottom row.
  $91A9 LD L,A        ; Write it back to #REGl.
@@ -5938,7 +5983,7 @@ c$9191 LD A,H        ; Fetch the high byte of the screen address.
  $91AD LD H,A        ; }
  $91AE RET           ; Return.
 
-; Screen Order
+; Calculate Screen Order
 ;
 ; Used by the routine at #R$8E89.
 ; .
@@ -5947,7 +5992,7 @@ c$9191 LD A,H        ; Fetch the high byte of the screen address.
 ;
 ;   HL Pixel position (#REGh up from the bottom, #REGl across)
 ; O:HL The row down from the top multiplied by #N($20), plus the column
-@label=Screen_Order
+@label=Calculate_Screen_Order
 c$91AF LD B,$03      ; Set a counter in #REGb.
  $91B1 LD E,L        ; {Copy the column into #REGde.
  $91B2 LD L,$00      ;
@@ -5955,7 +6000,7 @@ c$91AF LD B,$03      ; Set a counter in #REGb.
  $91B6 LD A,$AF      ; {Count the row down from the top of the screen, in
  $91B8 SUB H         ; #REGh.
  $91B9 LD H,A        ; }
-@label=Screen_Order_Loop
+@label=Calculate_Screen_Order_Loop
 *$91BA SRL H         ; {Divide #REGhl by two.
  $91BC RR L          ; }
  $91BE DJNZ $91BA    ; Decrease the counter by one and loop back to #R$91BA until it is
@@ -6224,9 +6269,12 @@ u$924B DEFB $3E,$02,$CD,$01,$16,$CD
 ; The score is kept in #SKOOLKID$5C80(PR_CC), and the bonus in
 ; #SKOOLKID$5C38(RASP) and #SKOOLKID$5C39(PIP), as the game makes no other use
 ; of them.
+; .
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Add_To_Score
-c$9251 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $9252 DEC C          ; this entry point skips; they do nothing useful here.}
+c$9251 LD L,E         ; {These instructions do nothing useful here.
+ $9252 DEC C          ; }
  $9253 LD A,$02       ; {Open channel #N$02 (the upper screen) using
  $9255 CALL $1601     ; #SKOOLKID$1601(CHAN_OPEN).}
  $9258 LD HL,($EDE7)  ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -6248,6 +6296,11 @@ c$9251 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
 @label=Add_To_Score_Score
 *$927A LD HL,$5C80    ; {Write #SKOOLKID$5C80(PR_CC) to *#R$ECFC.
  $927D LD ($ECFC),HL  ; }
+; The score and the bonus both continue here, with *#R$ECFC holding the
+; address of the one to change.
+; .
+; Add the points to it and store the new total, then get ready to print
+; it.
 @label=Add_To_Score_Add
 *$9280 LD HL,($EC2C)  ; {Increase *#R$EC2C by the byte at *#R$ECFC plus (*(*#R$ECFC plus
  $9283 PUSH HL        ; #N($0001,$04,$04)) multiplied by #N$0100).
@@ -6339,6 +6392,7 @@ c$9251 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $930A LD ($EC34),HL  ; }
  $930D LD HL,$03E8    ; {Write #N$03E8 to *#R$EC3C.
  $9310 LD ($EC3C),HL  ; }
+; This loop prints one digit at a time, starting with the thousands.
 @label=Add_To_Score_Digit
 *$9313 LD HL,($EC2C)  ; {Write *#R$EC2C divided by *#R$EC3C to *#R$EC44.
  $9316 PUSH HL        ;
@@ -7686,8 +7740,8 @@ b$A128 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #N((#PC-$A128)/$08+$20):
 ;
 ; .
 ;
-; #UDGTABLE {
-; #UDGARRAY3,$4D,$04($A71C;$A71C;$A71C;$A71C;$A71C;$A71C)(moving-wall) }
+; #UDGTABLE
+; { #UDGARRAY3,$4D,$04($A71C;$A71C;$A71C;$A71C;$A71C;$A71C)(moving-wall) }
 ; UDGTABLE#
 @label=Graphics_Moving_Wall
 b$A71C DEFB %10100001
@@ -7793,6 +7847,7 @@ u$A7A2 DEFB $7E,$83,$FC,$FF,$83,$FC,$FF,$7E
 @label=Clear_Playing_Area
 c$A7AD LD HL,$5800   ; {Set a pointer to #N$5800 (attribute buffer) and a
  $A7B0 LD BC,$0000   ; counter in #REGbc.}
+; This loop clears one attribute at a time.
 @label=Clear_Playing_Area_Attributes
 *$A7B3 LD (HL),$00   ; Write #COLOUR$00 to the attribute buffer.
  $A7B5 INC BC        ; {Increase the counter and move on to the next attribute.
@@ -7803,6 +7858,7 @@ c$A7AD LD HL,$5800   ; {Set a pointer to #N$5800 (attribute buffer) and a
  $A7BC NOP           ; No operation.
  $A7BD LD HL,$4000   ; {Set a pointer to #N$4000 (screen buffer) and a counter
  $A7C0 LD BC,$0000   ; in #REGbc.}
+; This loop clears one byte of the screen at a time.
 @label=Clear_Playing_Area_Screen
 *$A7C3 LD (HL),$00   ; Write #N$00 to the screen buffer.
  $A7C5 INC BC        ; {Increase the counter and move on to the next byte.
@@ -7833,9 +7889,11 @@ u$A7CE DEFB $00,$A4,$D1,$7E,$00,$00,$00,$00
 @label=Cycle_Lights
 c$A7F8 LD HL,$5937   ; Point #REGhl at #N$5937 (attribute buffer).
  $A7FB LD B,$02      ; Set a row counter in #REGb.
+; This loop changes one row of lights at a time.
 @label=Cycle_Lights_Row
 *$A7FD PUSH BC       ; Stash the row counter on the stack.
  $A7FE LD B,$03      ; Set a column counter in #REGb.
+; This loop changes one light at a time, moving along the row.
 @label=Cycle_Lights_Column
 *$A800 LD A,(HL)     ; {Fetch the attribute and increase it by one.
  $A801 INC A         ; }
@@ -7893,6 +7951,9 @@ c$A7F8 LD HL,$5937   ; Point #REGhl at #N$5937 (attribute buffer).
  $A844 PUSH HL       ; }
  $A845 OUT ($FE),A   ; {Send it to the speaker.
  $A847 LD B,A        ; }
+; Wait with the speaker on.
+; .
+; The length of the wait sets the pitch.
 @label=Cycle_Lights_Tone_On
 *$A848 DEC HL        ; Decrease the delay by one.
  $A849 LD A,L        ; {Jump to #R$A848 until the delay is zero.
@@ -7904,6 +7965,8 @@ c$A7F8 LD HL,$5937   ; Point #REGhl at #N$5937 (attribute buffer).
  $A851 PUSH HL       ; }
  $A852 OUT ($FE),A   ; {Send it to the speaker.
  $A854 LD B,A        ; }
+; Wait for the same time again with the speaker off, to finish the
+; cycle.
 @label=Cycle_Lights_Tone_Off
 *$A855 DEC HL        ; Decrease the delay by one.
  $A856 LD A,L        ; {Jump to #R$A855 until the delay is zero.
@@ -7936,6 +7999,7 @@ u$A865 DEFB $00,$CC,$00,$00,$00,$83,$FC,$FF
 @label=Wait_For_Key
 c$A88E LD B,$32      ; Set a counter in #REGb for #N$32 frames.
  $A890 EI            ; Enable interrupts.
+; This loop waits for a second, whether or not a key is pressed.
 @label=Wait_For_Key_Delay
 *$A891 HALT          ; Wait for the next frame.
  $A892 DJNZ $A891    ; Decrease the counter by one and loop back to #R$A891 until it is
@@ -8025,20 +8089,46 @@ c$A8EC LD A,$4D      ; {Write #COLOUR$4D to the attribute of each tile.
  $A914 RET           ; Return.
 
 ; Unused
-u$A915 DEFB $00,$00,$00,$00,$00,$03,$80,$07
- $A91D DEFB $C0,$06,$C0,$04,$40,$02,$80,$0D
- $A925 DEFB $60,$16,$D0,$2F,$E8,$36,$D8,$20
- $A92D DEFB $08,$06,$C0,$07,$C0,$06,$C0,$06
- $A935 DEFB $C0,$0A,$A0,$0C,$60,$00,$00,$32
- $A93D DEFB $D1,$A4,$40,$2A,$00
+u$A915 DEFB $00,$00,$00,$00,$00
 
-; Room Two Handler
+; Graphics: Scientist
+;
+; The third sprite, two bytes wide and #N$10 pixel lines high, which waits
+; in room #N$0E for #R$B8C4 to pick it up.
+;
+; .
+;
+; #UDGTABLE
+; { #UDGARRAY2,$45,$04,$02($A91A-$A92B-$01-$10)(scientist) }
+; UDGTABLE#
+@label=Graphics_Scientist
+b$A91A DEFB $03,$80
+ $A91C DEFB $07,$C0
+ $A91E DEFB $06,$C0
+ $A920 DEFB $04,$40
+ $A922 DEFB $02,$80
+ $A924 DEFB $0D,$60
+ $A926 DEFB $16,$D0
+ $A928 DEFB $2F,$E8
+ $A92A DEFB $36,$D8
+ $A92C DEFB $20,$08
+ $A92E DEFB $06,$C0
+ $A930 DEFB $07,$C0
+ $A932 DEFB $06,$C0
+ $A934 DEFB $06,$C0
+ $A936 DEFB $0A,$A0
+ $A938 DEFB $0C,$60
+
+; Unused
+u$A93A DEFB $00,$00,$32,$D1,$A4,$40,$2A,$00
+
+; Handle Room Two
 ;
 ; Called every frame while the helicopter is in room #N$02. Every
 ; third time, draws another row of #R$A71C, five tiles wide at column
-; #N($0E), one row higher than the last, from row #N$09 up to row #N$04. Then,
-; after a long pause, it starts again from row #N$09.
-@label=Room_Two_Handler
+; #N($0E), one row higher than the last, from row #N$0A up to row #N$04. Then,
+; after a long pause, it starts again from row #N$0A.
+@label=Handle_Room_Two
 c$A942 LD HL,$A61C   ; {Point *#SKOOLKID$5C36(CHARS) #N$0100 bytes before #R$A71C, so a
  $A945 LD ($5C36),HL ; space
                      ; prints it.}
@@ -8049,7 +8139,7 @@ c$A942 LD HL,$A61C   ; {Point *#SKOOLKID$5C36(CHARS) #N$0100 bytes before #R$A71
  $A950 LD ($FFFD),A  ; }
  $A953 RET           ; Return.
 ; Draw the next row.
-@label=Room_Two_Handler_Draw
+@label=Handle_Room_Two_Draw
 *$A954 LD A,$02      ; {Write #N$02 to *#R$FFFD.
  $A956 LD ($FFFD),A  ; }
  $A959 LD A,$16      ; {Print AT *#R$FFFC, #N$0E.
@@ -8061,7 +8151,7 @@ c$A942 LD HL,$A61C   ; {Point *#SKOOLKID$5C36(CHARS) #N$0100 bytes before #R$A71
  $A963 LD B,$05      ; Set a counter in #REGb for #N$05 tiles.
  $A965 LD A,$4D      ; {Write #COLOUR$4D to *#SKOOLKID$5C8F(ATTR_T).
  $A967 LD ($5C8F),A  ; }
-@label=Room_Two_Handler_Loop
+@label=Handle_Room_Two_Loop
 *$A96A PUSH BC       ; Stash the counter on the stack.
  $A96B LD A,$20      ; {Print a space.
  $A96D RST $10       ; }
@@ -8075,20 +8165,24 @@ c$A942 LD HL,$A61C   ; {Point *#SKOOLKID$5C36(CHARS) #N$0100 bytes before #R$A71
  $A979 LD A,$DC      ; {Write #N$DC to *#R$FFFD.
  $A97B LD ($FFFD),A  ; }
  $A97E LD A,$0A      ; Start again from row #N$0A.
-@label=Room_Two_Handler_Row
+; The next row has been chosen, whether it is one higher or back at the
+; start.
+; .
+; Keep it for next time, and put the font back to normal.
+@label=Handle_Room_Two_Row
 *$A980 LD ($FFFC),A  ; Write the row to *#R$FFFC.
  $A983 LD HL,$3C00   ; {Point *#SKOOLKID$5C36(CHARS) back at #N$3C00.
  $A986 LD ($5C36),HL ; }
  $A989 RET           ; Return.
 
-; Room Three Handler
+; Handle Room Three
 ;
 ; Called every frame while the helicopter is in room #N$03. Every
 ; other time, draws another column of #R$A71C, three tiles high at rows
 ; #N($07), #N$08 and #N($09), one column further right than the last, from
 ; column #N$00 across to column #N$1F. Then, after a long pause, it starts
 ; again from column #N$00.
-@label=Room_Three_Handler
+@label=Handle_Room_Three
 c$A98A LD HL,$A61C   ; {Point *#SKOOLKID$5C36(CHARS) #N$0100 bytes before #R$A71C, so a
  $A98D LD ($5C36),HL ; space
                      ; prints it.}
@@ -8099,13 +8193,13 @@ c$A98A LD HL,$A61C   ; {Point *#SKOOLKID$5C36(CHARS) #N$0100 bytes before #R$A71
  $A998 LD ($FFFB),A  ; }
  $A99B RET           ; Return.
 ; Draw the next column.
-@label=Room_Three_Handler_Draw
+@label=Handle_Room_Three_Draw
 *$A99C LD A,$01      ; {Write #N$01 to *#R$FFFB.
  $A99E LD ($FFFB),A  ; }
  $A9A1 LD B,$03      ; Set a counter in #REGb for #N$03 tiles.
  $A9A3 LD A,$4D      ; {Write #COLOUR$4D to *#SKOOLKID$5C8F(ATTR_T).
  $A9A5 LD ($5C8F),A  ; }
-@label=Room_Three_Handler_Loop
+@label=Handle_Room_Three_Loop
 *$A9A8 PUSH BC       ; Stash the counter on the stack.
  $A9A9 LD A,$16      ; {Print AT #N$0A-#REGb, *#R$FFFA.
  $A9AB RST $10       ;
@@ -8126,7 +8220,11 @@ c$A98A LD HL,$A61C   ; {Point *#SKOOLKID$5C36(CHARS) #N$0100 bytes before #R$A71
  $A9C2 LD A,$96      ; {Write #N$96 to *#R$FFFB.
  $A9C4 LD ($FFFB),A  ; }
  $A9C7 LD A,$00      ; Start again from column #N$00.
-@label=Room_Three_Handler_Column
+; The next column has been chosen, whether it is one further right or
+; back at the start.
+; .
+; Keep it for next time.
+@label=Handle_Room_Three_Column
 *$A9C9 LD ($FFFA),A  ; Write the column to *#R$FFFA.
  $A9CC RET           ; Return.
 
@@ -8135,46 +8233,99 @@ u$A9CD DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $A9D5 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $A9DD DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $A9E5 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $A9ED DEFB $00,$00,$00,$C0,$80,$C0,$B0,$88
- $A9F5 DEFB $16,$2F,$59,$00,$00,$00,$00,$00
- $A9FD DEFB $00,$80,$C0,$B0,$BE,$5F,$2F,$17
- $AA05 DEFB $0A,$05,$02,$E0,$60,$D8,$A8,$44
- $AA0D DEFB $84,$0A,$3A,$C0,$80,$C0,$B0,$88
- $AA15 DEFB $10,$2C,$5F,$00,$00,$00,$00,$00
- $AA1D DEFB $00,$00,$00,$B3,$A1,$5C,$2F,$17
- $AA25 DEFB $0A,$05,$02,$80,$C0,$D8,$A8,$44
- $AA2D DEFB $84,$0A,$3A,$C0,$80,$C0,$B0,$88
- $AA35 DEFB $10,$20,$58,$00,$00,$00,$00,$00
- $AA3D DEFB $00,$00,$00,$BE,$A7,$43,$29,$17
- $AA45 DEFB $0A,$05,$02,$00,$00,$98,$A8,$44
- $AA4D DEFB $84,$0A,$3A,$C0,$80,$C0,$B0,$88
- $AA55 DEFB $10,$20,$40,$00,$00,$00,$00,$00
- $AA5D DEFB $00,$00,$00,$B0,$BC,$4E,$27,$13
- $AA65 DEFB $0A,$05,$02,$00,$00,$18,$28,$44
- $AA6D DEFB $84,$0A,$3A,$C0,$80,$C0,$B0,$88
- $AA75 DEFB $10,$20,$40,$00,$00,$00,$00,$00
- $AA7D DEFB $00,$00,$00,$80,$80,$40,$20,$10
- $AA85 DEFB $08,$05,$02,$00,$00,$18,$28,$44
- $AA8D DEFB $84,$0A,$3A,$C0,$80,$C0,$B0,$88
- $AA95 DEFB $10,$20,$40,$00,$00,$00,$00,$00
- $AA9D DEFB $00,$00,$00,$80,$80,$5E,$2D,$15
- $AAA5 DEFB $0A,$05,$02,$00,$00,$18,$28,$44
- $AAAD DEFB $84,$0A,$3A,$C0,$80,$C0,$B0,$88
- $AAB5 DEFB $10,$20,$40,$00,$00,$00,$00,$00
- $AABD DEFB $00,$00,$00,$80,$8F,$5D,$2D,$13
- $AAC5 DEFB $0A,$05,$02,$00,$00,$18,$28,$44
- $AACD DEFB $84,$0A,$3A,$C0,$80,$C0,$B0,$88
- $AAD5 DEFB $10,$20,$40,$00,$00,$00,$00,$00
- $AADD DEFB $00,$00,$00,$8F,$BD,$5D,$2B,$16
- $AAE5 DEFB $0A,$05,$02,$00,$00,$18,$28,$44
- $AAED DEFB $84,$0A,$3A,$01,$03,$06,$0C,$18
- $AAF5 DEFB $30,$60,$C0
+ $A9ED DEFB $00,$00,$00
+
+; Graphics: Room Ten Animation
+;
+; Eight frames of four tiles each, drawn by #R$C1E5 as characters #N$21 to
+; #N$40 with *#SKOOLKID$5C36(CHARS) pointing #N$0108 bytes before them.
+;
+; .
+;
+; #UDGTABLE(default,centre,centre,centre,centre)
+; { #UDGARRAY2,$07,$04($A9F0-$AA08-$08)(room-ten-1)
+; | #UDGARRAY2,$07,$04($AA10-$AA28-$08)(room-ten-2)
+; | #UDGARRAY2,$07,$04($AA30-$AA48-$08)(room-ten-3)
+; | #UDGARRAY2,$07,$04($AA50-$AA68-$08)(room-ten-4) }
+; { #UDGARRAY2,$07,$04($AA70-$AA88-$08)(room-ten-5)
+; | #UDGARRAY2,$07,$04($AA90-$AAA8-$08)(room-ten-6)
+; | #UDGARRAY2,$07,$04($AAB0-$AAC8-$08)(room-ten-7)
+; | #UDGARRAY2,$07,$04($AAD0-$AAE8-$08)(room-ten-8) }
+; UDGTABLE#
+@label=Graphics_Room_Ten_Animation
+b$A9F0 DEFB $C0,$80,$C0,$B0,$88,$16,$2F,$59 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $A9F8 DEFB $00,$00,$00,$00,$00,$00,$80,$C0 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA00 DEFB $B0,$BE,$5F,$2F,$17,$0A,$05,$02 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA08 DEFB $E0,$60,$D8,$A8,$44,$84,$0A,$3A ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA10 DEFB $C0,$80,$C0,$B0,$88,$10,$2C,$5F ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA18 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA20 DEFB $B3,$A1,$5C,$2F,$17,$0A,$05,$02 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA28 DEFB $80,$C0,$D8,$A8,$44,$84,$0A,$3A ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA30 DEFB $C0,$80,$C0,$B0,$88,$10,$20,$58 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA38 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA40 DEFB $BE,$A7,$43,$29,$17,$0A,$05,$02 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA48 DEFB $00,$00,$98,$A8,$44,$84,$0A,$3A ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA50 DEFB $C0,$80,$C0,$B0,$88,$10,$20,$40 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA58 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA60 DEFB $B0,$BC,$4E,$27,$13,$0A,$05,$02 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA68 DEFB $00,$00,$18,$28,$44,$84,$0A,$3A ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA70 DEFB $C0,$80,$C0,$B0,$88,$10,$20,$40 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA78 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA80 DEFB $80,$80,$40,$20,$10,$08,$05,$02 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA88 DEFB $00,$00,$18,$28,$44,$84,$0A,$3A ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA90 DEFB $C0,$80,$C0,$B0,$88,$10,$20,$40 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AA98 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAA0 DEFB $80,$80,$5E,$2D,$15,$0A,$05,$02 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAA8 DEFB $00,$00,$18,$28,$44,$84,$0A,$3A ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAB0 DEFB $C0,$80,$C0,$B0,$88,$10,$20,$40 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAB8 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAC0 DEFB $80,$8F,$5D,$2D,$13,$0A,$05,$02 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAC8 DEFB $00,$00,$18,$28,$44,$84,$0A,$3A ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAD0 DEFB $C0,$80,$C0,$B0,$88,$10,$20,$40 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAD8 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAE0 DEFB $8F,$BD,$5D,$2B,$16,$0A,$05,$02 ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+ $AAE8 DEFB $00,$00,$18,$28,$44,$84,$0A,$3A ; #N((#PC-$A9F0)/$08+$21):
+                                            ; #UDG(#PC)
+
+; Unused
+u$AAF0 DEFB $01,$03,$06,$0C,$18,$30,$60,$C0
 
 ; Graphics: Control Panel
 ;
 ; The tiles for #R$5B00, for characters #N$20 to #N($60), which #R$C0AA
 ; prints with *#SKOOLKID$5C36(CHARS) pointing #N$0100 bytes before them. The
-; digits, at #R$ACA8, are also used by #R$9251 to print the score.
+; digits, at #R$AAF8(#N$AC50), are also used by #R$9251 to print the score.
 ;
 ; .
 ;
@@ -8270,6 +8421,8 @@ b$AAF8 DEFB $01,$07,$0F,$1C,$38,$30,$71,$63 ; #UDG(#PC) Character
                                             ; #N((#PC-$AAF8)/$08+$20).
  $AC48 DEFB $FE,$C0,$C0,$C0,$80,$7C,$FE,$00 ; #UDG(#PC) Character
                                             ; #N((#PC-$AAF8)/$08+$20).
+; The digits #N$00 to #N$09.
+@label=Graphics_Control_Panel_Digits
  $AC50 DEFB $7C,$BA,$C6,$C6,$C6,$BA,$7C,$00 ; #UDG(#PC) Character
                                             ; #N((#PC-$AAF8)/$08+$20).
  $AC58 DEFB $10,$18,$18,$08,$10,$18,$18,$00 ; #UDG(#PC) Character
@@ -8290,9 +8443,9 @@ b$AAF8 DEFB $01,$07,$0F,$1C,$38,$30,$71,$63 ; #UDG(#PC) Character
                                             ; #N((#PC-$AAF8)/$08+$20).
  $AC98 DEFB $7C,$82,$86,$7E,$06,$C2,$FC,$00 ; #UDG(#PC) Character
                                             ; #N((#PC-$AAF8)/$08+$20).
+; The rest of the control panel.
  $ACA0 DEFB $FE,$7C,$82,$C6,$C6,$C6,$C2,$DC ; #UDG(#PC) Character
                                             ; #N((#PC-$AAF8)/$08+$20).
-@label=Graphics_Control_Panel_Digits
  $ACA8 DEFB $FE,$7C,$08,$18,$18,$18,$18,$18 ; #UDG(#PC) Character
                                             ; #N((#PC-$AAF8)/$08+$20).
  $ACB0 DEFB $7C,$BA,$C6,$C6,$C6,$C6,$C6,$C6 ; #UDG(#PC) Character
@@ -8374,6 +8527,10 @@ c$AD5E LD HL,($EC8C) ; {Call the routine whose address is held at *#R$EC8C.
  $AD86 CALL $F201    ;
  $AD89 JP NC,$AD8F   ; }
  $AD8C CALL $B8C4    ; Call #R$B8C4.
+; Room #N$0E is the only one where the scientist can be picked up, so
+; the other rooms skip straight to here.
+; .
+; Now check for room #N($01), where the helicopter can land at the base.
 @label=Main_Loop_Test_Base
 *$AD8F LD HL,$E809   ; {Jump to #R$ADA5 if *#R$E809 is not equal to #N$01.
  $AD92 LD L,(HL)     ;
@@ -8440,8 +8597,10 @@ c$AD5E LD HL,($EC8C) ; {Call the routine whose address is held at *#R$EC8C.
  $ADFF CALL $F201    ;
  $AE02 JP NC,$AE08   ; }
  $AE05 JP $B386      ; Jump to #R$B386.
-; Play the sound of the engine, its pitch set by the speed of the
-; helicopter.
+; Play the sound of the engine. Its length is set by the frame of the
+; rotor, so it buzzes on one frame and only clicks on the other.
+; .
+; #HTML(#AUDIO0(engine.wav)(#INCLUDE(Engine)))
 @label=Main_Loop_Engine
 *$AE08 LD HL,$E7FC   ; {Sound the speaker for *#R$E7FC multiplied by #N$14 cycles with a
  $AE0B LD L,(HL)     ; pitch delay of #N$05.
@@ -8801,6 +8960,8 @@ c$AFD9 LD HL,$FFF9   ; {Write #N$01 to *#R$FFF9.
  $B06D LD (DE),A     ; }
  $B06E LD HL,$84C1   ; {Write #R$84C1 to *#R$ED2C.
  $B071 LD ($ED2C),HL ; }
+; This loop puts back one entry of the room data at a time, as both an
+; attribute and a tile.
 @label=New_Game_Tiles
 *$B074 LD HL,($ED2C) ; {Write #N$4D to the address held in *#R$ED2C.
  $B077 PUSH HL       ;
@@ -9179,7 +9340,8 @@ c$B260 LD HL,$91C3    ; {Write #N$01 to *#R$91C3.
  $B337 POP DE         ;
  $B338 LD A,L         ;
  $B339 LD (DE),A      ; }
-; Print the number of lives left, using the digits at #R$ACA8.
+; Print the number of lives left, using the digits at
+; #R$AAF8(#N$AC50).
  $B33A LD HL,$5C37    ; {Write #N$AB to *#SKOOLKID$5C36(CHARS)+#N$01.
  $B33D PUSH HL        ;
  $B33E LD HL,$00AB    ;
@@ -9366,6 +9528,9 @@ c$B3D5 LD HL,$A7AD   ; {Call #R$A7AD.
  $B46D JP NC,$B476   ; }
  $B470 LD HL,($ED94) ; {Write *#R$ED94 to *#R$ECB4.
  $B473 LD ($ECB4),HL ; }
+; *#R$ECB4 now holds the higher of the score and the old high score.
+; .
+; Store it as the high score, then get ready to print it.
 @label=Game_Over_High_Score
 *$B476 LD HL,$5C38   ; {Write *#R$ECB4 minus (#N$0100 multiplied by the high byte of
  $B479 PUSH HL       ; *#R$ECB4) to *#SKOOLKID$5C38(RASP).
@@ -9663,6 +9828,10 @@ c$B5D3 LD HL,$E7F2   ; {Write *#R$9211 to *#R$E7F2.
  $B666 POP DE        ;
  $B667 LD A,L        ;
  $B668 LD (DE),A     ; }
+; The helicopter didn't leave to the left.
+; .
+; Check whether it left to the right. If so, it comes in at the left
+; edge of the next room.
 @label=Change_Room_Right
 *$B669 LD HL,($EC2C) ; {Jump to #R$B690 if *#R$EC2C is not equal to minus
  $B66C PUSH HL       ; #N$01.
@@ -9684,6 +9853,10 @@ c$B5D3 LD HL,$E7F2   ; {Write *#R$9211 to *#R$E7F2.
  $B68D POP DE        ;
  $B68E LD A,L        ;
  $B68F LD (DE),A     ; }
+; The helicopter didn't leave to the right.
+; .
+; Check whether it left at the bottom. If so, it comes in at the top of
+; the next room.
 @label=Change_Room_Down
 *$B690 LD HL,($EC2C) ; {Jump to #R$B6B4 if *#R$EC2C is not equal to
  $B693 PUSH HL       ; #N($0004,$04,$04).
@@ -9704,6 +9877,10 @@ c$B5D3 LD HL,$E7F2   ; {Write *#R$9211 to *#R$E7F2.
  $B6B1 POP DE        ;
  $B6B2 LD A,L        ;
  $B6B3 LD (DE),A     ; }
+; The helicopter didn't leave at the bottom.
+; .
+; Check whether it left at the top. If so, it comes in at the bottom of
+; the next room.
 @label=Change_Room_Up
 *$B6B4 LD HL,($EC2C) ; {Jump to #R$B6DB if *#R$EC2C is not equal to minus
  $B6B7 PUSH HL       ; #N$04.
@@ -9725,6 +9902,10 @@ c$B5D3 LD HL,$E7F2   ; {Write *#R$9211 to *#R$E7F2.
  $B6D8 POP DE        ;
  $B6D9 LD A,L        ;
  $B6DA LD (DE),A     ; }
+; All four directions have been checked, so the start position and the
+; scroll direction are set.
+; .
+; Scroll the new room on to the screen, then carry on playing in it.
 @label=Change_Room_Scroll
 *$B6DB LD HL,$5DC9   ; {Call #R$5DC9.
  $B6DE CALL $F4A9    ;
@@ -9946,6 +10127,8 @@ c$B6E7 LD HL,$E7E4   ; {Write #N$00 to *#R$E7E4.
 @label=Set_Room_Handlers_Room_Sixteen
 *$B869 LD HL,$84C1   ; {Write #R$84C1 to *#R$ED2C.
  $B86C LD ($ED2C),HL ; }
+; This loop blanks out one entry of the room data at a time, as both an
+; attribute and a tile.
 @label=Set_Room_Handlers_Tiles
 *$B86F LD HL,($ED2C) ; {Write #N$07 to the address held in *#R$ED2C.
  $B872 PUSH HL       ;
@@ -10194,9 +10377,13 @@ c$B91E LD HL,$FFFF   ; {Jump to #R$B934 if *#R$FFFF is not equal to #N$01.
  $B9F1 POP DE        ;
  $B9F2 LD A,L        ;
  $B9F3 LD (DE),A     ; }
-; Play a rising tone.
+; Play a falling tone.
+; .
+; #HTML(#AUDIO0(rescue.wav)(#INCLUDE(Rescue)))
  $B9F4 LD HL,$0001   ; {Write #N($0001,$04,$04) to *#R$ED14.
  $B9F7 LD ($ED14),HL ; }
+; This loop plays one short note at a time, with each one lower than the
+; last.
 @label=Land_At_Base_Tone
 *$B9FA LD HL,$0032   ; {Sound the speaker for #N$32 cycles with a pitch delay
  $B9FD PUSH HL       ; of *#R$ED14.
@@ -10418,9 +10605,12 @@ u$BB7A DEFB $C9,$D9,$AF,$C9,$00,$00,$00,$00
 ; TABLE#
 ;
 ; EC34 Which change to make
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Change_Room_Walls
-c$BB91 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $BB92 DEC C         ; this entry point skips; they do nothing useful here.}
+c$BB91 LD L,E        ; {These instructions do nothing useful here.
+ $BB92 DEC C         ; }
  $BB93 LD A,$02      ; {Open channel #N$02 (the upper screen) using
  $BB95 CALL $1601    ; #SKOOLKID$1601(CHAN_OPEN).}
  $BB98 LD HL,($EDE7) ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -11107,9 +11297,14 @@ u$C080 DEFB $C0,$21,$DC,$E7,$E5,$21,$6E,$00
 ;
 ; Prints the tiles at #R$5B00 to the bottom third of the screen, then
 ; colours them using the runs of attributes at #R$5BC8.
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Draw_Control_Panel
-c$C0AA LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $C0AB DEC C          ; this entry point skips; they do nothing useful here.}
+c$C0AA LD L,E         ; {These instructions do nothing useful here.
+ $C0AB DEC C          ; }
  $C0AC LD A,$02       ; {Open channel #N$02 (the upper screen) using
  $C0AE CALL $1601     ; #SKOOLKID$1601(CHAN_OPEN).}
  $C0B1 LD HL,($EDE7)  ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -11140,6 +11335,10 @@ c$C0AA LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C0DF RST $10        ;
  $C0E0 CALL $0D4D     ;
  $C0E3 RES 1,(IY+$01) ; }
+; This loop prints one tile at a time.
+; .
+; The tiles are printed with the same INK and PAPER, so they can't be
+; seen until they're coloured.
 @label=Draw_Control_Panel_Tiles
 *$C0E7 LD A,$11       ; {Print PAPER #INK($00), INK #INK($00), character the byte at *#R$ED2C
  $C0E9 RST $10        ; plus #N$07.
@@ -11202,6 +11401,9 @@ c$C0AA LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C14C LD (DE),A      ; }
  $C14D LD HL,$5A00    ; {Write #N$5A00 (attribute buffer) to *#R$ED2C.
  $C150 LD ($ED2C),HL  ; }
+; This loop handles one run of attributes at a time.
+; .
+; Each run is a colour, followed by the number of squares to give it.
 @label=Draw_Control_Panel_Run
 *$C153 LD HL,$5BC8    ; {Write *(#R$5BC8 plus *#R$ED3C) to *#R$ECF4.
  $C156 PUSH HL        ;
@@ -11290,14 +11492,19 @@ c$C0AA LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
 ; Unused
 u$C1E1 DEFB $C9,$01,$16,$CD
 
-; Room Ten Handler
+; Handle Room Ten
 ;
 ; Called every time round the main loop while the helicopter is in room
 ; #N$0A. Animates the tiles at row #N($08), column #N($0B), and every so often
-; plays the glow from #R$93A8 with a rising and falling tone.
-@label=Room_Ten_Handler
-c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $C1E6 DEC C          ; this entry point skips; they do nothing useful here.}
+; plays the glow from #R$93A8 with a falling and rising tone.
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
+@label=Handle_Room_Ten
+c$C1E5 LD L,E         ; {These instructions do nothing useful here.
+ $C1E6 DEC C          ; }
  $C1E7 LD A,$02       ; {Open channel #N$02 (the upper screen) using
  $C1E9 CALL $1601     ; #SKOOLKID$1601(CHAN_OPEN).}
  $C1EC LD HL,($EDE7)  ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -11313,7 +11520,7 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C202 JP NC,$C208    ; }
  $C205 JP $C225       ; Jump to #R$C225.
 ; The animation is paused, so just count down the delay.
-@label=Room_Ten_Handler_Wait
+@label=Handle_Room_Ten_Wait
 *$C208 LD HL,$E7D9    ; {Decrease *#R$E7D9 by one.
  $C20B PUSH HL        ;
  $C20C LD HL,$E7D9    ;
@@ -11335,7 +11542,7 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C222 JP $C3A3       ; Jump to #R$C3A3.
 ; The animation is running. This counter can skip a frame when it gets
 ; down to #N($01), but it is set back to #N$03 every time a frame is drawn.
-@label=Room_Ten_Handler_Animate
+@label=Handle_Room_Ten_Animate
 *$C225 LD HL,$E7DB    ; {Decrease *#R$E7DB by one.
  $C228 PUSH HL        ;
  $C229 LD HL,$E7DB    ;
@@ -11365,7 +11572,7 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C24F JP NC,$C255    ; }
  $C252 JP $C3A3       ; Jump to #R$C3A3.
 ; Draw the current frame of the animation.
-@label=Room_Ten_Handler_Draw_Tiles
+@label=Handle_Room_Ten_Draw_Tiles
 *$C255 LD HL,$E7DB    ; {Write #N$03 to *#R$E7DB.
  $C258 PUSH HL        ;
  $C259 LD HL,$0003    ;
@@ -11490,7 +11697,7 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C30E JP $C355       ; Jump to #R$C355.
 ; The animation is running forwards, so move on a frame. After the last
 ; one, turn it round and play the glow.
-@label=Room_Ten_Handler_Next_Frame
+@label=Handle_Room_Ten_Next_Frame
 *$C311 LD HL,$E7D7    ; {Increase *#R$E7D7 by #N$04.
  $C314 PUSH HL        ;
  $C315 LD HL,$E7D7    ;
@@ -11529,11 +11736,11 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C34D LD A,L         ;
  $C34E LD (DE),A      ; }
  $C34F CALL $C3A4     ; Call #R$C3A4.
-@label=Room_Ten_Handler_Next_Frame_Done
+@label=Handle_Room_Ten_Next_Frame_Done
 *$C352 JP $C3A3       ; Jump to #R$C3A3.
 ; The animation is running backwards, so move back a frame. After the
 ; first one, turn it round and start the pause.
-@label=Room_Ten_Handler_Previous_Frame
+@label=Handle_Room_Ten_Previous_Frame
 *$C355 LD HL,$E7D7    ; {Decrease *#R$E7D7 by #N$04.
  $C358 PUSH HL        ;
  $C359 LD HL,$E7D7    ;
@@ -11581,11 +11788,13 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C3A0 POP DE         ;
  $C3A1 LD A,L         ;
  $C3A2 LD (DE),A      ; }
-@label=Room_Ten_Handler_Return
+@label=Handle_Room_Ten_Return
 *$C3A3 RET            ; Return.
 ; Play the glow. This is only called from the end of the animation
 ; above.
-@label=Room_Ten_Handler_Glow
+; .
+; #HTML(#AUDIO0(glow.wav)(#INCLUDE(Glow)))
+@label=Handle_Room_Ten_Glow
 *$C3A4 LD HL,$0041    ; {Write #N($0041,$04,$04) to *#R$EC64.
  $C3A7 LD ($EC64),HL  ; }
  $C3AA LD HL,$0001    ; {Loop *#R$EC2C from #N($0001,$04,$04) to #N($0007,$04,$04) in steps
@@ -11619,7 +11828,7 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C3EA BIT 7,B        ;
  $C3EC JR Z,$C3EF     ;
  $C3EE EX DE,HL       ;
-@label=Room_Ten_Handler_Glow_Rise_Test_Limit
+@label=Handle_Room_Ten_Glow_Rise_Test_Limit
 *$C3EF SBC HL,DE      ;
  $C3F1 LD HL,($EC30)  ;
  $C3F4 PUSH HL        ;
@@ -11659,7 +11868,7 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C43C BIT 7,B        ;
  $C43E JR Z,$C441     ;
  $C440 EX DE,HL       ;
-@label=Room_Ten_Handler_Glow_Fall_Test_Limit
+@label=Handle_Room_Ten_Glow_Fall_Test_Limit
 *$C441 SBC HL,DE      ;
  $C443 LD HL,($EC30)  ;
  $C446 PUSH HL        ;
@@ -11746,7 +11955,7 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C4E8 BIT 7,B        ;
  $C4EA JR Z,$C4ED     ;
  $C4EC EX DE,HL       ;
-@label=Room_Ten_Handler_Glow_Frames_Test_Limit
+@label=Handle_Room_Ten_Glow_Frames_Test_Limit
 *$C4ED SBC HL,DE      ;
  $C4EF LD HL,($EC30)  ;
  $C4F2 PUSH HL        ;
@@ -11768,7 +11977,7 @@ c$C1E5 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C510 POP DE         ;
  $C511 LD A,L         ;
  $C512 LD (DE),A      ; }
-@label=Room_Ten_Handler_Glow_Return
+@label=Handle_Room_Ten_Glow_Return
 *$C513 RET            ; Return.
 
 ; Show Glow Frame
@@ -11863,6 +12072,10 @@ c$C514 LD HL,$0001   ; {Write #N($0001,$04,$04) to *#R$ED54.
 ; Used by the routine at #R$C514.
 ; .
 ; Plays forty random clicks, each followed by a fixed one.
+;
+; .
+;
+; #HTML(#AUDIO0(glow-noise.wav)(#INCLUDE(GlowNoise)))
 @label=Play_Glow_Sound
 c$C5A6 LD HL,$0001   ; {Loop *#R$EC3C from #N($0001,$04,$04) to #N($0028,$04,$04) in steps
  $C5A9 PUSH HL       ; of #N($0001,$04,$04).
@@ -12068,9 +12281,14 @@ u$C6F4 DEFB $C9,$CD,$01,$16,$CD
 ;
 ; Called every time round the main loop while the helicopter is in room
 ; #N$0B or #N$0C. Turns the gun to face the helicopter and fires a bullet at it.
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Fire_Gun
-c$C6F9 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $C6FA DEC C          ; this entry point skips; they do nothing useful here.}
+c$C6F9 LD L,E         ; {These instructions do nothing useful here.
+ $C6FA DEC C          ; }
  $C6FB LD A,$02       ; {Open channel #N$02 (the upper screen) using
  $C6FD CALL $1601     ; #SKOOLKID$1601(CHAN_OPEN).}
  $C700 LD HL,($EDE7)  ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -12169,6 +12387,8 @@ c$C6F9 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C7A0 JP $C816       ; Jump to #R$C816.
 ; The bullet has hit something or reached the edge, so remove it with a
 ; click.
+; .
+; #HTML(#AUDIO0(bullet-click.wav)(#INCLUDE(BulletClick)))
 @label=Fire_Gun_Remove_Bullet
 *$C7A3 LD HL,$0001    ; {Sound the speaker for #N$01 cycles with a pitch delay
  $C7A6 PUSH HL        ; of #N$64.
@@ -12225,6 +12445,10 @@ c$C6F9 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C7F4 RST $10        ;
  $C7F5 CALL $0D4D     ;
  $C7F8 RES 1,(IY+$01) ; }
+; The gun also comes here after turning, so it has to wait before it can
+; fire.
+; .
+; Start the delay, and make sure that there is no bullet.
 @label=Fire_Gun_Reset
 *$C7FC LD HL,$E7CB    ; {Write *#R$E7CA to *#R$E7CB.
  $C7FF PUSH HL        ;
@@ -12312,6 +12536,9 @@ c$C6F9 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $C87C RST $10        ;
  $C87D CALL $0D4D     ;
  $C880 RES 1,(IY+$01) ; }
+; A new bullet has nothing to rub out, so it joins here.
+; .
+; Draw the bullet, then work out where it goes next.
 @label=Fire_Gun_Draw_Bullet
 *$C884 LD HL,$5C36    ; {Write #N$28 to *#SKOOLKID$5C36(CHARS).
  $C887 PUSH HL        ;
@@ -12993,15 +13220,19 @@ c$CADB LD HL,$E7D2          ; {Print at row *#R$E7D2, column *#R$E7D1, PAPER #IN
 u$CCAD DEFB $C9,$80,$C3,$10,$3E,$02,$CD,$01
  $CCB5 DEFB $16,$CD
 
-; Room Sixteen Handler
+; Handle Room Sixteen
 ;
 ; Called every time round the main loop while the helicopter is in room
 ; #N$10. Grows a pair of beams across the room, one on row #N$06 and one on row
 ; #N($0B), a character at a time.
-@label=Room_Sixteen_Handler
-c$CCB7 LD L,E                               ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $CCB8 DEC C                                ; this entry point skips; they do nothing useful here.
-                                            ; }
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
+@label=Handle_Room_Sixteen
+c$CCB7 LD L,E                               ; {These instructions do nothing
+ $CCB8 DEC C                                ; useful here.}
  $CCB9 LD A,$02                             ; {Open channel #N$02 (the upper screen) using
  $CCBB CALL $1601                           ; #SKOOLKID$1601(CHAN_OPEN).}
  $CCBE LD HL,($EDE7)                        ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -13018,7 +13249,7 @@ c$CCB7 LD L,E                               ; {These are the last two bytes of a
  $CCD7 JP $CD1E                             ; Jump to #R$CD1E.
 ; The beams are waiting to start again, so count down the delay. When it
 ; runs out, set them back to the first column.
-@label=Room_Sixteen_Handler_Wait
+@label=Handle_Room_Sixteen_Wait
 *$CCDA LD HL,$E7C6                          ; {Decrease *#R$E7C6 by one.
  $CCDD PUSH HL                              ;
  $CCDE LD HL,$E7C6                          ;
@@ -13058,11 +13289,11 @@ c$CCB7 LD L,E                               ; {These are the last two bytes of a
  $CD18 POP DE                               ;
  $CD19 LD A,L                               ;
  $CD1A LD (DE),A                            ; }
-@label=Room_Sixteen_Handler_Wait_Done
+@label=Handle_Room_Sixteen_Wait_Done
 *$CD1B JP $CECB                             ; Jump to #R$CECB.
 ; The beams are growing, so check whether they have reached the last
 ; column.
-@label=Room_Sixteen_Handler_Test_End
+@label=Handle_Room_Sixteen_Test_End
 *$CD1E LD HL,$E7C4                          ; {Jump to #R$CD34 if *#R$E7C4 is
  $CD21 LD L,(HL)                            ; not equal to #N$11.
  $CD22 LD H,$00                             ;
@@ -13075,7 +13306,7 @@ c$CCB7 LD L,E                               ; {These are the last two bytes of a
  $CD31 JP $CECC                             ; Jump to #R$CECC.
 ; There is further to go, so draw both of the beams as far as they have
 ; reached.
-@label=Room_Sixteen_Handler_Grow
+@label=Handle_Room_Sixteen_Grow
 *$CD34 LD HL,$5C36                          ; {Write #N$28 to
  $CD37 PUSH HL                              ; *#SKOOLKID$5C36(CHARS).
  $CD38 LD HL,$0028                          ;
@@ -13101,7 +13332,7 @@ c$CCB7 LD L,E                               ; {These are the last two bytes of a
  $CD5E JP NC,$CD64                          ; }
  $CD61 JP $CDF3                             ; Jump to #R$CDF3.
 ; Draw the body of both beams, one column at a time.
-@label=Room_Sixteen_Handler_Beam_Loop
+@label=Handle_Room_Sixteen_Beam_Loop
 *$CD64 LD HL,$0006                          ; {Print at row #N($06), column *#R$EC34, PAPER #INK($00), INK (#N$03
  $CD67 PUSH HL                              ; plus *#R$E7C5), character #N$6F plus *#R$E7C5, at row #N($0B), column *#R$EC34
  $CD68 LD HL,($EC34)                        ; plus #N($02), character #N$6F plus *#R$E7C5.
@@ -13191,7 +13422,9 @@ c$CCB7 LD L,E                               ; {These are the last two bytes of a
  $CDED JP NC,$CDF3                          ; }
  $CDF0 JP $CD64                             ; Jump to #R$CD64.
 ; Draw the tips of both beams, which have four frames for each column.
-@label=Room_Sixteen_Handler_Beam_Tip
+; .
+; #HTML(#AUDIO0(beam-grow.wav)(#INCLUDE(BeamGrow)))
+@label=Handle_Room_Sixteen_Beam_Tip
 *$CDF3 LD HL,$0001                          ; {Sound the speaker for #N$01
  $CDF6 PUSH HL                              ; cycles with a pitch delay of
  $CDF7 LD HL,$E7C5                          ; *#R$E7C5.
@@ -13316,7 +13549,10 @@ c$CCB7 LD L,E                               ; {These are the last two bytes of a
  $CEB4 POP DE                               ;
  $CEB5 LD A,L                               ;
  $CEB6 LD (DE),A                            ; }
-@label=Room_Sixteen_Handler_Reset_Font
+; The tips are drawn, and the next frame for them has been chosen.
+; .
+; Put the font back to normal.
+@label=Handle_Room_Sixteen_Reset_Font
 *$CEB7 LD HL,$5C36                          ; {Write #N$00 to
  $CEBA PUSH HL                              ; *#SKOOLKID$5C36(CHARS).
  $CEBB LD HL,$0000                          ;
@@ -13329,11 +13565,11 @@ c$CCB7 LD L,E                               ; {These are the last two bytes of a
  $CEC8 POP DE                               ;
  $CEC9 LD A,L                               ;
  $CECA LD (DE),A                            ; }
-@label=Room_Sixteen_Handler_Return
+@label=Handle_Room_Sixteen_Return
 *$CECB RET                                  ; Return.
 ; The beams have reached the last column, so rub them out and start the
 ; delay.
-@label=Room_Sixteen_Handler_Clear_Beams
+@label=Handle_Room_Sixteen_Clear_Beams
 *$CECC CALL $CF47                           ; Call #R$CF47.
  $CECF LD HL,$5C36                          ; {Write #N$00 to
  $CED2 PUSH HL                              ; *#SKOOLKID$5C36(CHARS).
@@ -13398,10 +13634,12 @@ c$CCB7 LD L,E                               ; {These are the last two bytes of a
  $CF44 JP $CECB                             ; Jump to #R$CECB.
 ; Play a series of tones, each one higher than the last, before the
 ; beams disappear.
-@label=Room_Sixteen_Handler_Sound
+; .
+; #HTML(#AUDIO0(beams-disappear.wav)(#INCLUDE(BeamsDisappear)))
+@label=Handle_Room_Sixteen_Sound
 *$CF47 LD HL,$001E                          ; {Write #N($001E,$04,$04) to
  $CF4A LD ($EC2C),HL                        ; *#R$EC2C.}
-@label=Room_Sixteen_Handler_Sound_Loop
+@label=Handle_Room_Sixteen_Sound_Loop
 *$CF4D LD HL,($EC2C)                        ; {Sound the speaker for *#R$EC2C cycles with a pitch delay of
  $CF50 PUSH HL                              ; *#R$EC2C.
  $CF51 LD HL,($EC2C)                        ;
@@ -13431,7 +13669,7 @@ c$CCB7 LD L,E                               ; {These are the last two bytes of a
  $CF81 JP NC,$CF87                          ; }
  $CF84 JP $CF4D                             ; Jump to #R$CF4D.
 ; The last tone has been played.
-@label=Room_Sixteen_Handler_Sound_Return
+@label=Handle_Room_Sixteen_Sound_Return
 *$CF87 RET                                  ; Return.
 
 ; Unused
@@ -13441,9 +13679,14 @@ u$CF88 DEFB $C9,$01,$16,$CD
 ;
 ; Called every time round the main loop while the helicopter is in room
 ; #N$07. Moves a diagonal beam, which rises to the right, across the room.
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Sweep_Rising_Beam
-c$CF8C LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $CF8D DEC C          ; this entry point skips; they do nothing useful here.}
+c$CF8C LD L,E         ; {These instructions do nothing useful here.
+ $CF8D DEC C          ; }
  $CF8E LD A,$02       ; {Open channel #N$02 (the upper screen) using
  $CF90 CALL $1601     ; #SKOOLKID$1601(CHAN_OPEN).}
  $CF93 LD HL,($EDE7)  ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -13557,6 +13800,11 @@ c$CF8C LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $D04D EX DE,HL       ;
  $D04E SBC HL,DE      ;
  $D050 LD ($EC34),HL  ; }
+; The part of the beam which starts at column #N$03 is one square
+; shorter. The rest join here with nothing to change.
+; .
+; Choose what to print: the beam itself while it is being drawn, or
+; spaces while it is being rubbed out.
 @label=Sweep_Rising_Beam_Choose_Character
 *$D053 LD A,$10       ; {Set INK to #INK$07.
  $D055 RST $10        ;
@@ -13738,9 +13986,14 @@ u$D175 DEFB $C9,$02,$CD,$01,$16,$CD
 ;
 ; Called every time round the main loop while the helicopter is in room
 ; #N$07. Moves a diagonal beam, which falls to the right, across the room.
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Sweep_Falling_Beam
-c$D17B LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $D17C DEC C          ; this entry point skips; they do nothing useful here.}
+c$D17B LD L,E         ; {These instructions do nothing useful here.
+ $D17C DEC C          ; }
  $D17D LD A,$02       ; {Open channel #N$02 (the upper screen) using
  $D17F CALL $1601     ; #SKOOLKID$1601(CHAN_OPEN).}
  $D182 LD HL,($EDE7)  ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -13842,6 +14095,11 @@ c$D17B LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $D229 POP DE         ;
  $D22A ADD HL,DE      ;
  $D22B LD ($EC34),HL  ; }
+; The part of the beam which starts at column #N$1C is one square
+; shorter. The rest join here with nothing to change.
+; .
+; Choose what to print: the beam itself while it is being drawn, or
+; spaces while it is being rubbed out.
 @label=Sweep_Falling_Beam_Choose_Character
 *$D22E LD HL,$5C36    ; {Write #N$00 to *#SKOOLKID$5C36(CHARS).
  $D231 PUSH HL        ;
@@ -14239,13 +14497,19 @@ u$D503 DEFB $00,$12,$21,$37,$5C,$E5,$21,$3C
 ;
 ; Flashes the target at the position held at #R$E7B8 through the colours
 ; from #INK$07 down to #INK($01), with a burst of noise for each colour.
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Destroy_Target
-c$D59F LD L,E           ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $D5A0 DEC C            ; this entry point skips; they do nothing useful here.}
+c$D59F LD L,E           ; {These instructions do nothing useful here.
+ $D5A0 DEC C            ; }
  $D5A1 LD A,$02         ; {Open channel #N$02 (the upper screen) using
  $D5A3 CALL $1601       ; #SKOOLKID$1601(CHAN_OPEN).}
  $D5A6 LD HL,($EDE7)    ; {Copy *#R$EDE7 to *#R$EDE9.
  $D5A9 LD ($EDE9),HL    ; }
+; #HTML(#AUDIO0(target-destroyed.wav)(#INCLUDE(TargetDestroyed)))
  $D5AC LD HL,$0007      ; {Write #N($0007,$04,$04) to *#R$EC2C.
  $D5AF LD ($EC2C),HL    ; }
 @label=Destroy_Target_Loop
@@ -14388,9 +14652,14 @@ u$D692 DEFB $C9,$C6,$1E,$98,$D5,$76,$1B,$03
 ; #N$08 or #N$0B. Counts down *#R$E7B6; while it is #N$07 or less the beam held
 ; at #R$E7B3 is drawn in that INK, and when it reaches zero the beam is removed
 ; and the count starts again.
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Flash_Vertical_Beam
-c$D6A3 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $D6A4 DEC C         ; this entry point skips; they do nothing useful here.}
+c$D6A3 LD L,E        ; {These instructions do nothing useful here.
+ $D6A4 DEC C         ; }
  $D6A5 LD A,$02      ; {Open channel #N$02 (the upper screen) using
  $D6A7 CALL $1601    ; #SKOOLKID$1601(CHAN_OPEN).}
  $D6AA LD HL,($EDE7) ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -14498,6 +14767,8 @@ c$D6A3 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
 ; EC2C Column
 ; EC34 Top row
 ; ED2C Character code
+;
+; #HTML(#AUDIO0(vertical-beam.wav)(#INCLUDE(VerticalBeam)))
 @label=Draw_Vertical_Beam
 c$D755 LD HL,($EC34)  ; {Print at row *#R$EC34, column *#R$EC2C, PAPER #INK($00), character
  $D758 PUSH HL        ; *#R$ED2C.
@@ -14571,9 +14842,14 @@ u$D7BB DEFB $C9,$0D,$21,$17,$C6,$1E,$9C,$D6
 ; #N($08), #N($0A), #N$0C or #N$0E. Counts down *#R$E7B1; while it is #N$07 or
 ; less the beam held at #R$E7AE is drawn in that INK, and when it reaches zero
 ; the beam is removed and the count starts again.
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Flash_Horizontal_Beam
-c$D7CF LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $D7D0 DEC C         ; this entry point skips; they do nothing useful here.}
+c$D7CF LD L,E        ; {These instructions do nothing useful here.
+ $D7D0 DEC C         ; }
  $D7D1 LD A,$02      ; {Open channel #N$02 (the upper screen) using
  $D7D3 CALL $1601    ; #SKOOLKID$1601(CHAN_OPEN).}
  $D7D6 LD HL,($EDE7) ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -14681,6 +14957,8 @@ c$D7CF LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
 ; EC2C Left column
 ; EC34 Row
 ; ED2C Character code
+;
+; #HTML(#AUDIO0(horizontal-beam.wav)(#INCLUDE(HorizontalBeam)))
 @label=Draw_Horizontal_Beam
 c$D881 LD HL,($EC34)  ; {Print at row *#R$EC34, column *#R$EC2C, PAPER #INK($00), character
  $D884 PUSH HL        ; *#R$ED2C.
@@ -14754,9 +15032,14 @@ u$D8E7 DEFB $C9,$D8,$C3,$7C,$D8,$C9,$C9,$57
 ; Called every time round the main loop while the helicopter is in room
 ; #N$07 or #N$10. Colours the two squares held at #R$E7E0 with the INK at
 ; *#R$E7DE, which counts up to #INK$07 and back down to #INK$01.
+;
+; .
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Flash_Lights
-c$D905 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $D906 DEC C         ; this entry point skips; they do nothing useful here.}
+c$D905 LD L,E        ; {These instructions do nothing useful here.
+ $D906 DEC C         ; }
  $D907 LD A,$02      ; {Open channel #N$02 (the upper screen) using
  $D909 CALL $1601    ; #SKOOLKID$1601(CHAN_OPEN).}
  $D90C LD HL,($EDE7) ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -14925,9 +15208,11 @@ u$DA01 DEFB $C9,$17,$C6,$1E,$FE,$D8,$76,$1B
 ; Each missile has four bytes: its column and row (#N$FF in the column
 ; if it isn't in flight), and the distance it moves across and down each
 ; time, plus two.
+; .
+; This is the last byte of a call to #SKOOLKID$0D6B(CLS), which this entry
+; point skips.
 @label=Move_Missiles
-c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), which this
-                      ; entry point skips; it does nothing useful here.
+c$DA13 DEC C          ; This instruction does nothing useful here.
  $DA14 LD A,$02       ; {Open channel #N$02 (the upper screen) using
  $DA16 CALL $1601     ; #SKOOLKID$1601(CHAN_OPEN).}
  $DA19 LD HL,($EDE7)  ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -15324,6 +15609,7 @@ c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), 
  $DCC0 LD B,$3D       ;
  $DCC2 CALL $F201     ;
  $DCC5 JP NC,$DCDB    ; }
+; #HTML(#AUDIO0(missile-move.wav)(#INCLUDE(MissileMove)))
  $DCC8 LD HL,($EDA4)  ; {Sound the speaker for *#R$EDA4 plus *#R$EDAC cycles with a pitch
  $DCCB PUSH HL        ; delay of #N$01.
  $DCCC LD HL,($EDAC)  ;
@@ -15335,6 +15621,10 @@ c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), 
  $DCD4 LD HL,$0001    ;
  $DCD7 POP DE         ;
  $DCD8 CALL $03B5     ; }
+; If neither missile moved there is no sound, so that case joins here.
+; .
+; Keep the frame which was drawn, so the same one can be used to remove
+; the missiles next time.
 @label=Move_Missiles_Store_Frame
 *$DCDB LD HL,$E81D    ; {Write *#R$E7FC to *#R$E81D.
  $DCDE PUSH HL        ;
@@ -15346,7 +15636,7 @@ c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), 
  $DCE7 LD (DE),A      ; }
  $DCE8 RET            ; Return.
 ; The missile has hit a wall that can be destroyed, so remove it with
-; a falling tone.
+; a rising tone.
 @label=Move_Missiles_Destroy_Wall
 *$DCE9 LD HL,($EDAC)  ; {Print at row *#R$EDAC, column *#R$EDA4, PAPER #INK($00), INK
  $DCEC PUSH HL        ; #INK($07), then the string that follows.
@@ -15374,8 +15664,11 @@ c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), 
  $DD0F RST $10        ;
  $DD10 CALL $0D4D     ;
  $DD13 RES 1,(IY+$01) ; }
+; #HTML(#AUDIO0(wall-destroyed.wav)(#INCLUDE(WallDestroyed)))
  $DD17 LD HL,$0096    ; {Write #N($0096,$04,$04) to *#R$EC34.
  $DD1A LD ($EC34),HL  ; }
+; This loop plays one short click at a time, with each one higher than
+; the last.
 @label=Move_Missiles_Destroy_Tone
 *$DD1D LD HL,$0001    ; {Sound the speaker for #N$01 cycles with a pitch delay
  $DD20 PUSH HL        ; of *#R$EC34.
@@ -15401,6 +15694,8 @@ c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), 
  $DD46 JP NC,$DD4C    ; }
  $DD49 JP $DD1D       ; Jump to #R$DD1D.
 ; The missile has hit something, or gone off the screen, so remove it.
+; .
+; #HTML(#AUDIO0(missile-explode.wav)(#INCLUDE(MissileExplode)))
 @label=Move_Missiles_Explode
 *$DD4C LD HL,$000A    ; {Sound the speaker for #N$0A cycles with a pitch delay
  $DD4F PUSH HL        ; of #N$C8.
@@ -15436,6 +15731,9 @@ c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), 
  $DD82 JP NC,$DD8B    ; }
  $DD85 LD HL,$0004    ; {Write #N($0004,$04,$04) to *#R$ED34.
  $DD88 LD ($ED34),HL  ; }
+; The first missile is used if it is free, and otherwise the second.
+; .
+; The helicopter can't fire while it is turning, so check for that next.
 @label=Move_Missiles_Fire_Test
 *$DD8B LD HL,$E7FF    ; {Jump to #R$DDA1 if *#R$E7FF is less than or equal to
  $DD8E LD L,(HL)      ; #N$03.
@@ -15625,6 +15923,11 @@ c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), 
  $DEC1 POP DE         ;
  $DEC2 LD A,L         ;
  $DEC3 LD (DE),A      ; }
+; The missile is set to go left or right, to match the way the
+; helicopter is facing.
+; .
+; If the helicopter is hovering, and isn't climbing or diving, make the
+; missile go up as well.
 @label=Move_Missiles_Fire_Up
 *$DEC4 LD HL,$E7FE    ; {Jump to #R$DF0D if *#R$E7FE is not equal to #N$01.
  $DEC7 LD L,(HL)      ;
@@ -15666,6 +15969,10 @@ c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), 
  $DF07 EX DE,HL       ;
  $DF08 SBC HL,DE      ;
  $DF0A LD ($EDAC),HL  ; }
+; The missile isn't going up, or that has already been set.
+; .
+; If the helicopter is flying left or right, make the missile go down as
+; well.
 @label=Move_Missiles_Fire_Down
 *$DF0D LD HL,$E7F9    ; {Jump to #R$DF40 if *#R$E7F9 is greater than or equal
  $DF10 LD L,(HL)      ; to #N$07.
@@ -15696,6 +16003,10 @@ c$DA13 DEC C          ; This is the last byte of a call to #SKOOLKID$0D6B(CLS), 
  $DF3B POP DE         ;
  $DF3C ADD HL,DE      ;
  $DF3D LD ($EDAC),HL  ; }
+; The direction and the start position of the missile are set, whichever
+; way the helicopter is facing.
+; .
+; Only launch it if there is empty space in front of the helicopter.
 @label=Move_Missiles_Fire_Launch
 *$DF40 LD HL,($EDAC)  ; {Jump to #R$DF85 if the attribute at row *#R$EDAC, column *#R$EDA4 is
  $DF43 PUSH HL        ; not equal to #N$07.
@@ -15778,9 +16089,12 @@ u$DF9A DEFB $C9,$00,$C9,$76,$1B,$03,$13,$7D
 ; { #N$04 | Turning between left and the screen }
 ; { #N$05 | Turning between right and the screen }
 ; TABLE#
+; .
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Move_Helicopter
-c$DFA9 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $DFAA DEC C         ; this entry point skips; they do nothing useful here.}
+c$DFA9 LD L,E        ; {These instructions do nothing useful here.
+ $DFAA DEC C         ; }
  $DFAB LD A,$02      ; {Open channel #N$02 (the upper screen) using
  $DFAD CALL $1601    ; #SKOOLKID$1601(CHAN_OPEN).}
  $DFB0 LD HL,($EDE7) ; {Copy *#R$EDE7 to *#R$EDE9.
@@ -15832,6 +16146,10 @@ c$DFA9 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $E007 POP DE        ;
  $E008 LD A,L        ;
  $E009 LD (DE),A     ; }
+; The rotor frame is now #N$00 or #N($01), whether or not it had to
+; start again.
+; .
+; Check for up and down.
 @label=Move_Helicopter_Vertical
 *$E00A LD HL,$E7FA   ; {Jump to #R$E020 if *#R$E7FA is greater than or equal to
  $E00D LD L,(HL)     ; #N$03.
@@ -16013,6 +16331,9 @@ c$DFA9 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $E13D POP DE        ;
  $E13E LD A,L        ;
  $E13F LD (DE),A     ; }
+; The frame has been chosen to match the rotor.
+; .
+; Move left, building up speed until it reaches #N$04.
 @label=Move_Helicopter_Left_Speed
 *$E140 LD HL,$9211   ; {Decrease *#R$9211 by *#R$E7FD.
  $E143 PUSH HL       ;
@@ -16215,6 +16536,9 @@ c$DFA9 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $E285 POP DE        ;
  $E286 LD A,L        ;
  $E287 LD (DE),A     ; }
+; The frame has been chosen to match the rotor.
+; .
+; Move right, building up speed until it reaches #N$04.
 @label=Move_Helicopter_Right_Speed
 *$E288 LD HL,$9211   ; {Increase *#R$9211 by *#R$E7FD.
  $E28B PUSH HL       ;
@@ -16292,6 +16616,10 @@ c$DFA9 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $E2FD POP DE        ;
  $E2FE LD A,L        ;
  $E2FF LD (DE),A     ; }
+; If the helicopter is facing the screen its frame has been set. The
+; others are set below.
+; .
+; Check whether it was already hovering last time.
 @label=Move_Helicopter_Hover_Test_Sink
 *$E300 LD HL,$E7FE   ; {Jump to #R$E316 if *#R$E7FE is less than or equal to
  $E303 LD L,(HL)     ; #N$00.
@@ -16333,6 +16661,9 @@ c$DFA9 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $E344 POP DE        ;
  $E345 LD A,L        ;
  $E346 LD (DE),A     ; }
+; The helicopter isn't facing left, or its frame has been set.
+; .
+; If it is facing right, set the level frame for that instead.
 @label=Move_Helicopter_Hover_Level_Right
 *$E347 LD HL,$E7FF   ; {Jump to #R$E36E if *#R$E7FF is not equal to #N$03.
  $E34A LD L,(HL)     ;
@@ -16381,6 +16712,9 @@ c$DFA9 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $E395 POP DE        ;
  $E396 LD A,L        ;
  $E397 LD (DE),A     ; }
+; The helicopter isn't facing left, or its frame has been set.
+; .
+; If it is facing right, set the hovering frame for that instead.
 @label=Move_Helicopter_Sink_Right
 *$E398 LD HL,$E7FF   ; {Jump to #R$E3BF if *#R$E7FF is not equal to #N$03.
  $E39B LD L,(HL)     ;
@@ -16479,6 +16813,10 @@ c$DFA9 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $E438 POP DE        ;
  $E439 LD A,L        ;
  $E43A LD (DE),A     ; }
+; The low byte of the graphic address is ready, whether or not the rotor
+; frame changed it.
+; .
+; Store it, so the right graphic is drawn.
 @label=Move_Helicopter_Rotor_Store
 *$E43B LD HL,$920D   ; {Write *#R$EC34 to *#R$920D.
  $E43E PUSH HL       ;
@@ -16522,6 +16860,10 @@ c$DFA9 LD L,E        ; {These are the last two bytes of a call to #SKOOLKID$0D6B
  $E478 POP DE        ;
  $E479 LD A,L        ;
  $E47A LD (DE),A     ; }
+; The position of the helicopter is final, whether or not it had to be
+; held on the landing pad.
+; .
+; Draw it, and check whether it touched anything.
 @label=Move_Helicopter_Draw_Sprite
 *$E47B LD HL,$91E2   ; {Write #N$FF to *#R$91E2.
  $E47E PUSH HL       ;
@@ -16935,6 +17277,9 @@ c$E6DC LD A,$01      ; {Write #N$01 to *#R$E7FB (not firing).
 ; There is no joystick, so make it look as if nothing is being pressed.
 @label=Read_Joystick_And_Keys_None
 *$E6F3 LD D,$00      ; Write #N$00 to #REGd, as there's no joystick.
+; #REGd holds the joystick reading, or #N$00 if there isn't one.
+; .
+; Check for left.
 @label=Read_Joystick_And_Keys_Read
 *$E6F5 LD BC,$FEFE   ; {Read from the keyboard;
  $E6F8 IN A,(C)      ; #TABLE(default,centre,centre,centre,centre,centre,centre)
@@ -16952,6 +17297,9 @@ c$E6DC LD A,$01      ; {Write #N$01 to *#R$E7FB (not firing).
 @label=Read_Joystick_And_Keys_Left
 *$E705 LD A,$01      ; {Write #N$01 to *#R$E7F9.
  $E707 LD ($E7F9),A  ; }
+; Left has been dealt with.
+; .
+; Check for right.
 @label=Read_Joystick_And_Keys_Test_Right
 *$E70A BIT 2,C       ; {Jump to #R$E714 if X is pressed.
  $E70C JR Z,$E714    ; }
@@ -16962,6 +17310,9 @@ c$E6DC LD A,$01      ; {Write #N$01 to *#R$E7FB (not firing).
 @label=Read_Joystick_And_Keys_Right
 *$E714 LD A,$02      ; {Write #N$02 to *#R$E7F9.
  $E716 LD ($E7F9),A  ; }
+; Left and right have been dealt with.
+; .
+; Check for fire.
 @label=Read_Joystick_And_Keys_Test_Fire
 *$E719 BIT 3,C       ; {Jump to #R$E723 if C is pressed.
  $E71B JR Z,$E723    ; }
@@ -16972,6 +17323,9 @@ c$E6DC LD A,$01      ; {Write #N$01 to *#R$E7FB (not firing).
 @label=Read_Joystick_And_Keys_Fire
 *$E723 LD A,$02      ; {Write #N$02 to *#R$E7FB.
  $E725 LD ($E7FB),A  ; }
+; Fire has been dealt with.
+; .
+; Check for up, starting from neither up nor down being pressed.
 @label=Read_Joystick_And_Keys_Test_Up
 *$E728 LD A,$03      ; {Write #N$03 to *#R$E7FA (not moving up or down).
  $E72A LD ($E7FA),A  ; }
@@ -16991,6 +17345,9 @@ c$E6DC LD A,$01      ; {Write #N$01 to *#R$E7FB (not firing).
 @label=Read_Joystick_And_Keys_Up
 *$E73E LD A,$01      ; {Write #N$01 to *#R$E7FA.
  $E740 LD ($E7FA),A  ; }
+; Up has been dealt with.
+; .
+; Check for down.
 @label=Read_Joystick_And_Keys_Test_Down
 *$E743 LD BC,$FDFE   ; {Read from the keyboard;
  $E746 IN A,(C)      ; #TABLE(default,centre,centre,centre,centre,centre,centre)
@@ -17008,6 +17365,10 @@ c$E6DC LD A,$01      ; {Write #N$01 to *#R$E7FB (not firing).
 @label=Read_Joystick_And_Keys_Down
 *$E754 LD A,$02      ; {Write #N$02 to *#R$E7FA.
  $E756 LD ($E7FA),A  ; }
+; All of the controls have been read.
+; .
+; Remember the last direction pressed, as #R$E4DC uses it to finish a
+; turn.
 @label=Read_Joystick_And_Keys_Store
 *$E759 LD A,($E7F9)  ; {Jump to #R$E766 if *#R$E7F9 shows that neither left nor right is
  $E75C CP $07        ; being pressed.
@@ -17225,8 +17586,8 @@ g$E7FB DEFB $01
 
 ; Rotor Frame
 ;
-; Toggled by #R$DFA9 to animate the rotor; also sets the pitch of the
-; engine sound.
+; Toggled by #R$DFA9 to animate the rotor; also sets the length of
+; the engine sound.
 @label=Rotor_Frame
 g$E7FC DEFB $00
 
@@ -17471,15 +17832,21 @@ u$E8B0 DEFB $00,$00,$00,$00,$00,$00,$00,$00
 ; EC34 Row
 ; EC2C Column
 ; ED34 Address of the message
+;
+; These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
+; this entry point skips.
 @label=Print_Message
-c$E8D7 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6B(CLS), which
- $E8D8 DEC C          ; this entry point skips; they do nothing useful here.}
+c$E8D7 LD L,E         ; {These instructions do nothing useful here.
+ $E8D8 DEC C          ; }
  $E8D9 LD A,$02       ; {Open channel #N$02 (the upper screen) using
  $E8DB CALL $1601     ; #SKOOLKID$1601(CHAN_OPEN).}
  $E8DE LD HL,($EDE7)  ; {Copy *#R$EDE7 to *#R$EDE9.
  $E8E1 LD ($EDE9),HL  ; }
  $E8E4 LD HL,$0000    ; {Write #N($0000,$04,$04) to *#R$EC3C.
  $E8E7 LD ($EC3C),HL  ; }
+; The code comes back here for each new line of the message.
+; .
+; Set the print position and the colour for this line.
 @label=Print_Message_Line
 *$E8EA LD HL,($EC34)  ; {Print at row *#R$EC34 plus *#R$EC3C, column *#R$EC2C.
  $E8ED PUSH HL        ;
@@ -17597,6 +17964,9 @@ c$E8D7 LD L,E         ; {These are the last two bytes of a call to #SKOOLKID$0D6
  $E9AF POP DE         ;
  $E9B0 LD A,L         ;
  $E9B1 LD (DE),A      ; }
+; Codes from either set are now in the same range.
+; .
+; Print the character, then move on to the next code in the message.
 @label=Print_Message_Print
 *$E9B2 LD A,$11       ; {Print PAPER #INK($00), character *#R$ED2C plus #N$20.
  $E9B4 RST $10        ;
@@ -18035,12 +18405,12 @@ u$EF18 DEFB $21,$00,$00,$FE,$3A,$D2,$64,$EE
 ; O:HL The result
 @label=Multiply_Numbers
 c$EF5F LD B,$10      ; Set a counter in #REGb for the #N$10 bits.
- $EF61 LD C,D        ; {Copy the first number into #REGca.
+ $EF61 LD C,D        ; {Copy the first number into #REGc and #REGa.
  $EF62 LD A,E        ; }
  $EF63 EX DE,HL      ; {Move the second number into #REGde, and clear the
  $EF64 LD HL,$0000   ; result.}
 @label=Multiply_Numbers_Loop
-*$EF67 SRL C         ; {Shift the lowest bit out of #REGca.
+*$EF67 SRL C         ; {Shift the lowest bit out of #REGc and #REGa.
  $EF69 RRA           ; }
  $EF6A JR NC,$EF6D   ; Jump to #R$EF6D if the bit wasn't set.
  $EF6C ADD HL,DE     ; Add the second number to the result.
@@ -18069,6 +18439,10 @@ c$EF73 EX DE,HL      ; Swap the numbers over.
  $EF76 JP NZ,$EF7B   ; }
  $EF79 RST $08       ; {Report "Number too big" using #SKOOLKID$0008(ERROR_1).
  $EF7A DEC B         ; }
+; The number to divide by isn't zero, so it is safe to carry on.
+; .
+; Deal with the signs first, so the division only has to handle positive
+; numbers.
 @label=Divide_Numbers_Signs
 *$EF7B CALL $F05E    ; Call #R$F05E to make both numbers positive, and work out the sign
                      ; of the result.
@@ -18256,21 +18630,24 @@ c$F201 LD A,B        ; {Jump to #R$F210 if the comparison is "=".
  $F20C JR Z,$F217    ; }
  $F20E RST $08       ; {Report "Nonsense in BASIC" using
  $F20F DEC BC        ; #SKOOLKID$0008(ERROR_1).}
+; The comparison is "=".
 @label=Compare_Numbers_Equal
 *$F210 SBC HL,DE     ; {Return with the carry flag set if the numbers are
  $F212 SCF           ; equal.
  $F213 RET Z         ; }
- $F214 CCF           ; {Otherwise return with the carry flag reset.
- $F215 RET           ; }
+ $F214 CCF           ; The numbers aren't equal, so reset the carry flag.
+ $F215 RET           ; Return.
 ; This is the same as ">" with the numbers the other way round.
 @label=Compare_Numbers_Less
 *$F216 EX DE,HL      ; Switch the numbers over.
+; The comparison is ">", or it was "<" and the numbers have been
+; switched over.
 @label=Compare_Numbers_Greater
 *$F217 SBC HL,DE     ; {Return with the carry flag set if the first number is
  $F219 SCF           ; bigger.
  $F21A RET M         ; }
- $F21B CCF           ; {Otherwise return with the carry flag reset.
- $F21C RET           ; }
+ $F21B CCF           ; The first number isn't bigger, so reset the carry flag.
+ $F21C RET           ; Return.
 
 ; Unused
 u$F21D DEFB $CD,$22,$EE,$FE,$3B,$28,$F9,$FE
@@ -18344,7 +18721,7 @@ u$F28E DEFB $E5,$2A,$E9,$ED,$7C,$B5,$20,$02
  $F386 DEFB $21,$C8,$00,$CD,$B5,$03,$F1,$C1
  $F38E DEFB $D1,$C9
 
-; Attribute At Position
+; Find Attribute At Position
 ;
 ; Used by the routines at #R$C6F9 and #R$DA13.
 ; .
@@ -18353,7 +18730,7 @@ u$F28E DEFB $E5,$2A,$E9,$ED,$7C,$B5,$20,$02
 ;   E Column
 ;   L Row
 ; O:HL The attribute
-@label=Attribute_At_Position
+@label=Find_Attribute_At_Position
 c$F390 LD C,E        ; {Copy the column into #REGc and the row into #REGb.
  $F391 LD B,L        ; }
  $F392 CALL $2583    ; Find the attribute using #SKOOLKID$2583(S_ATTR_S).
@@ -18363,14 +18740,14 @@ c$F390 LD C,E        ; {Copy the column into #REGc and the row into #REGb.
  $F39A LD L,A        ; }
  $F39B RET           ; Return.
 
-; Pixel At Position
+; Test Pixel At Position
 ;
 ; Tests whether a pixel is set.
 ;
 ;   E Pixel column
 ;   L Pixel line
 ; O:HL #N$01 if the pixel is set, #N$00 otherwise
-@label=Pixel_At_Position
+@label=Test_Pixel_At_Position
 c$F39C LD C,E        ; {Copy the column into #REGc and the line into #REGb.
  $F39D LD B,L        ; }
  $F39E CALL $22CE    ; Test the pixel using #SKOOLKID$22CE(POINT_SUB).
@@ -18405,7 +18782,7 @@ c$F3A8 CALL $028E    ; Scan the keyboard using #SKOOLKID$028E(KEY_SCAN).
  $F3BF LD L,$00      ; }
  $F3C1 RET           ; Return.
 
-; Character At Position
+; Find Character At Position
 ;
 ; Used by the routine at #R$DA13.
 ; .
@@ -18414,7 +18791,7 @@ c$F3A8 CALL $028E    ; Scan the keyboard using #SKOOLKID$028E(KEY_SCAN).
 ;   E Column
 ;   L Row
 ; O:HL The character code
-@label=Character_At_Position
+@label=Find_Character_At_Position
 c$F3C2 LD C,E        ; {Copy the column into #REGc and the row into #REGb.
  $F3C3 LD B,L        ; }
  $F3C4 CALL $2538    ; Find the character using #SKOOLKID$2538(S_SCRN_S).
@@ -18429,14 +18806,14 @@ c$F3C2 LD C,E        ; {Copy the column into #REGc and the row into #REGb.
  $F3D2 POP HL        ; Restore the character code from the stack.
  $F3D3 RET           ; Return.
 
-; Random Number
+; Make Random Number
 ;
 ; Used by the routines at #R$C5A6 and #R$D59F.
 ; .
 ; Makes a random number.
 ;
 ; O:HL The random number (#N($0000,$04,$04) to #N$7FFF)
-@label=Random_Number
+@label=Make_Random_Number
 c$F3D4 LD HL,($5C76) ; Fetch the seed from *#SKOOLKID$5C76(SEED).
  $F3D7 PUSH HL       ; Stash it on the stack.
  $F3D8 ADD HL,HL     ; {Multiply it by #N$0100.
@@ -18574,8 +18951,7 @@ u$F563 DEFB $C2,$55,$9C,$C9,$F9,$B7,$C9,$79
 ;
 ; Eighteen frames, each four bytes wide and #N$10 pixel lines high, which
 ; #R$DFA9 picks between for the way the helicopter is facing, turning and
-; tilting. Each frame is followed by the same frame with the rotor in its other
-; position.
+; tilting. Most of them are in pairs, with the rotor in a different position.
 ;
 ; .
 ;
@@ -18887,14 +19263,44 @@ b$F578 DEFB $00,$00,$00,$00 ; {#UDGARRAY4,$47,$02,$04($F578-$F59B-$01-$20)(helic
  $F9F0 DEFB $00,$03,$F0,$00 ;
  $F9F4 DEFB $00,$00,$00,$00 ; }
 
+; Graphics: Flying Saucer
+;
+; Three frames, each two bytes wide and #N$08 pixel lines high, for the
+; second sprite, which #R$8B03 bounces around room #N$0E.
+;
+; .
+;
+; Frame #N$01.
+@label=Graphics_Flying_Saucer
+b$F9F8 DEFB $03,$C0  ; {#UDGARRAY2,$46,$04,$02($F9F8-$F9F9-$01)(flying-saucer-1)
+ $F9FA DEFB $1F,$F8  ;
+ $F9FC DEFB $60,$06  ;
+ $F9FE DEFB $B6,$DB  ;
+ $FA00 DEFB $B6,$DB  ;
+ $FA02 DEFB $60,$06  ;
+ $FA04 DEFB $1F,$F8  ;
+ $FA06 DEFB $03,$C0  ; }
+; Frame #N$02.
+ $FA08 DEFB $03,$C0  ; {#UDGARRAY2,$46,$04,$02($FA08-$FA09-$01)(flying-saucer-2)
+ $FA0A DEFB $1F,$F8  ;
+ $FA0C DEFB $60,$06  ;
+ $FA0E DEFB $ED,$B7  ;
+ $FA10 DEFB $ED,$B7  ;
+ $FA12 DEFB $60,$06  ;
+ $FA14 DEFB $1F,$F8  ;
+ $FA16 DEFB $03,$C0  ; }
+; Frame #N$03.
+ $FA18 DEFB $03,$C0  ; {#UDGARRAY2,$46,$04,$02($FA18-$FA19-$01)(flying-saucer-3)
+ $FA1A DEFB $1F,$F8  ;
+ $FA1C DEFB $60,$06  ;
+ $FA1E DEFB $DB,$6D  ;
+ $FA20 DEFB $DB,$6D  ;
+ $FA22 DEFB $60,$06  ;
+ $FA24 DEFB $1F,$F8  ;
+ $FA26 DEFB $03,$C0  ; }
+
 ; Unused
-u$F9F8 DEFB $03,$C0,$1F,$F8,$60,$06,$B6,$DB
- $FA00 DEFB $B6,$DB,$60,$06,$1F,$F8,$03,$C0
- $FA08 DEFB $03,$C0,$1F,$F8,$60,$06,$ED,$B7
- $FA10 DEFB $ED,$B7,$60,$06,$1F,$F8,$03,$C0
- $FA18 DEFB $03,$C0,$1F,$F8,$60,$06,$DB,$6D
- $FA20 DEFB $DB,$6D,$60,$06,$1F,$F8,$03,$C0
- $FA28 DEFB $F9,$21,$80,$F2,$CD,$3C,$EE,$CD
+u$FA28 DEFB $F9,$21,$80,$F2,$CD,$3C,$EE,$CD
  $FA30 DEFB $31,$EE
 
 ; Graphics: Message Characters
@@ -19264,8 +19670,8 @@ b$FEAE DEFB $30,$31,$31,$31,$31,$31,$32,$36,$37,$38,$39,$41,$42,$43,$44,$45 ; {T
 
 ; Message: Credits
 ;
-; "Game Design and Production Richard MK(?) Wilcox", printed by #R$E8D7 for
-; the title page, from #R$AFD9. The name is in handwriting.
+; "Game Design and Production Richard MK(?) Wilcox", printed by #R$E8D7
+; for the title page, from #R$AFD9. The name is in handwriting.
 ;
 ; .
 ;
