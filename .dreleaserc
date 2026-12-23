@@ -1,4 +1,7 @@
 # Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 GAME=airwolf
-SRCFILES=$(echo airwolf.skool {analytics,bases,changelog,airwolf,pokes}.ref)
+SRCFILES=$(echo airwolf.skool {airwolf,analytics,bases,changelog,data,graphics,locations,pokes,sounds}.ref COPYING)
+DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"
+HEXCONFIG="-H -a --ini ListRefs=2 -T dark -T wide"
 SKOOL2BINOPTS="-i"
+WAVCONVERT="beam-grow.wav beams-disappear.wav bullet-click.wav cycle-lights.wav engine.wav explosion.wav glow-noise.wav glow.wav horizontal-beam.wav missile-explode.wav missile-move.wav rescue.wav target-destroyed.wav vertical-beam.wav wall-destroyed.wav"

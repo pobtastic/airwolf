@@ -67,6 +67,7 @@ u $5BD2 Unused
 i $5C00
 
 b $5CCB BASIC Program
+@ $5CCB org=$5CCB
 @ $5CCB label=Basic_Program
 D $5CCB The BASIC program from the start of the tape, which loads #R$E69B and
 . runs it.
@@ -76,6 +77,7 @@ B $5CFA,$22 Line 20: LOAD ""CODE #N$E69B: RANDOMIZE USR #N$E69B.
 i $5D1C
 
 c $5DC0 Draw Room
+@ $5DC0 org=$5DC0
 @ $5DC0 label=Draw_Room
 D $5DC0 Draws the current room straight on to the screen.
   $5DC0,$05 Write #N$01 to *#R$6134.

@@ -9,13 +9,15 @@
 ;   skool2html.py -H sources/airwolf.skool -T dark -T wide -toOa
 
 [Config]
+Expand=#INCLUDE(Expand)
 RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
 GameDir=airwolf
 
 [Game]
 Game=Airwolf
-Logo=#SCR$02,$01,$05,$1E,$03,$4000,$5800(/images/logo)
-Copyright=&copy; 1984 Elite Systems, Universal City Studios &copy; 2026 ArcadeGeek LTD.
+Logo=#LOGO0,0(logo)
+Release=The complete Airwolf RAM disassembly 20261221
+Copyright=&#169; 1984 Elite Systems, Universal City Studios &#169; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/airwolf/
 Canonical=https://skoolkit.arcadegeek.co.uk/airwolf/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/airwolf/
@@ -64,3 +66,9 @@ UnusedMap
 Graphics
 Locations
 Sounds
+
+[Expand]
+; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+#DEF(#LOGO(dark,trans)(fname)
+  #SCR$02,$01,$05,$1E,$03,$4000,$5800({ImagePath}/$fname)
+)
